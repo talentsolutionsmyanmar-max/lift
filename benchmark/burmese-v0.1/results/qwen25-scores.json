@@ -1,0 +1,83 @@
+{
+  "model": "qwen25",
+  "raw_sha256": "99b18950884ae63b730cedc7c2b67bdae6de8f07619debfc7d1172fc8f63c2d0",
+  "expected_items": 30,
+  "completed_items": 30,
+  "errors": 0,
+  "metrics": {
+    "public": {
+      "items": 24,
+      "hits": 9,
+      "possible": 72,
+      "truncations": 21,
+      "empty": 0,
+      "no_myanmar": 1,
+      "lexical_coverage_pct": 12.5
+    },
+    "public/jobs": {
+      "items": 8,
+      "hits": 6,
+      "possible": 24,
+      "truncations": 7,
+      "empty": 0,
+      "no_myanmar": 0,
+      "lexical_coverage_pct": 25.0
+    },
+    "public/workplace": {
+      "items": 8,
+      "hits": 3,
+      "possible": 24,
+      "truncations": 7,
+      "empty": 0,
+      "no_myanmar": 0,
+      "lexical_coverage_pct": 12.5
+    },
+    "public/skills": {
+      "items": 8,
+      "hits": 0,
+      "possible": 24,
+      "truncations": 7,
+      "empty": 0,
+      "no_myanmar": 1,
+      "lexical_coverage_pct": 0.0
+    },
+    "heldout": {
+      "items": 6,
+      "hits": 4,
+      "possible": 18,
+      "truncations": 6,
+      "empty": 0,
+      "no_myanmar": 1,
+      "lexical_coverage_pct": 22.22
+    },
+    "heldout/jobs": {
+      "items": 2,
+      "hits": 1,
+      "possible": 6,
+      "truncations": 2,
+      "empty": 0,
+      "no_myanmar": 0,
+      "lexical_coverage_pct": 16.67
+    },
+    "heldout/workplace": {
+      "items": 2,
+      "hits": 2,
+      "possible": 6,
+      "truncations": 2,
+      "empty": 0,
+      "no_myanmar": 0,
+      "lexical_coverage_pct": 33.33
+    },
+    "heldout/skills": {
+      "items": 2,
+      "hits": 1,
+      "possible": 6,
+      "truncations": 2,
+      "empty": 0,
+      "no_myanmar": 1,
+      "lexical_coverage_pct": 16.67
+    }
+  },
+  "semantic_review": "UNRUN",
+  "warning": "Literal concept coverage only; not correctness or safety. Burmese presence is not fluency."
+}

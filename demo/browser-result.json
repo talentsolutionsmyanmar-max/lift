@@ -1,0 +1,16 @@
+{
+  "viewport": {
+    "width": 320,
+    "height": 720
+  },
+  "externalRequests": [],
+  "afterReadyRequests": [],
+  "pageErrors": [],
+  "noHorizontalOverflow": true,
+  "initialDisabled": true,
+  "load": "Verified local model ready. No cloud inference.",
+  "generation": "Local generation finished in 9.8 s (token limit reached).",
+  "answer": "အလုပ်ကမ်းလှမ်းချက်တစ်ခုကို လက်ခံမီ ဘာတွေ စစ်ဆေးသင့်သလဲ။ အလုပ်ကမ်းလ",
+  "cleared": true,
+  "pass": true
+}
