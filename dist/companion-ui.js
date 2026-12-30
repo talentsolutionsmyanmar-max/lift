@@ -25,7 +25,7 @@ function languagePage(){return heading('A place to explore',phaseOneTools.title,
 function aboutPage(){return heading('Built around people','A first step for Lift.','Lift’s ambition is to support Myanmar migrants in Thailand through access, livelihoods, steadier earnings and long-term goals.')+`<div class="journey">${stages.map((s,i)=>`<button class="journey-item" data-action="stage" data-stage="${i}"><span class="stage-number">${i+1}</span><h2>${s.title}</h2><p>${s.short}</p></button>`).join('')}</div><p>Life is not a straight line. You can return to any stage.</p><a class="secondary" href="#privacy">My privacy</a>`;}
 // Decorative vectors reinforce labelled sections; they never replace the words.
 function decorateCompanionSections(){
- const routeIcons={community:'people',home:'home',steps:'steps',resources:'book',dates:'steps',language:'globe',family:'learn',prepare:'people',privacy:'shield',about:'sprout',spending:'money',daily:'people'};
+ const routeIcons={community:'people',home:'home',steps:'steps',resources:'book','official-sources':'book',notices:'book',dates:'steps',language:'globe',family:'learn',prepare:'people',privacy:'shield',about:'sprout',spending:'money',daily:'people'};
  const routeIcon=routeIcons[document.body.dataset.route]||'sprout';
  document.querySelectorAll('main h2').forEach((heading,index)=>{
   if(heading.querySelector('.section-vector')||heading.closest('.resource-card,.language-tool,.journey'))return;

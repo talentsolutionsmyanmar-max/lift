@@ -57,6 +57,8 @@ file under `tests/` when you change behaviour in `dist/`, `lib/`, `api/`, or
 | Path | What it is |
 | --- | --- |
 | `dist/` | Static app shell, styles, and client scripts |
+| `dist/data/` | Committed official-source and notice JSON served with the app |
+| `data/exa/` | Fixed Exa search queries and the official-domain allowlist |
 | `docs/` | Copy, fixtures, and draft designs used by build scripts |
 | `scripts/` | Small Node or Python helpers that generate copy or review builds |
 | `lib/` | Shared experimental backend logic |

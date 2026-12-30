@@ -14,7 +14,15 @@ test('synthetic fixture labels are unique and exact spans of their input',()=>{
  for(const fixture of fixtures)for(const span of [...fixture.expectedDates,...fixture.expectedAmounts])assert.ok(fixture.text.includes(span),fixture.id);
 });
 
-test('failed synthetic comparisons retain source states without returning partial model answers',async()=>{
+function withSourceReviewClock(run){
+ return async()=>{
+  const original=Date.now;
+  Date.now=()=>Date.parse('2026-10-21T12:00:00Z');
+  try{await run()}finally{Date.now=original}
+ };
+}
+
+test('failed synthetic comparisons retain source states without returning partial model answers',withSourceReviewClock(async()=>{
  const core=require('../lib/checker/core.cjs');let calls=0;
  const extracted={summary:'Synthetic notice only.',transcript:'',dates:[],amounts:[],documents:[],claims:[],uncertainty:[]};
  const fetcher=async url=>{
@@ -26,12 +34,12 @@ test('failed synthetic comparisons retain source states without returning partia
  assert.equal(res.code,503);assert.equal(res.body.stage,'compare');assert.equal(res.body.category,'invalid_json');assert.equal(res.body.result,undefined);
  assert.equal(res.body.sourceStates.length,3);assert.ok(res.body.sourceStates.every(s=>Object.keys(s).sort().join(',')==='id,state'));
  assert.equal(res.body.sourceStates.find(s=>s.id==='forms').state,'available');
-});
+}));
 
-test('authorised evaluation metadata checks fixed sources without invoking a model',async()=>{
+test('authorised evaluation metadata checks fixed sources without invoking a model',withSourceReviewClock(async()=>{
  const core=require('../lib/checker/core.cjs');let calls=0;
  const fetcher=async url=>{assert.ok(!url.includes('ai-gateway'));calls++;return {ok:true,text:async()=>core.sources.flatMap(s=>[...s.markers,s.excerpt.replace(/\n/g,' ')]).join(' ')}};
  const env={VERCEL_ENV:'preview',LIFT_EVAL_TOKEN:'synthetic-test-token',LIFT_EVAL_EXPIRES:String(Date.now()+60000)};
  const res=response();await makeHandler({env,fetcher})({...request(),method:'GET'},res);
  assert.equal(res.code,200);assert.equal(calls,3);assert.equal(res.body.sourceStates.length,3);assert.ok(res.body.sourceStates.every(s=>Object.keys(s).sort().join(',')==='id,state'));assert.equal(res.body.configured,false);
-});
+}));
