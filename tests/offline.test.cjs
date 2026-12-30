@@ -51,7 +51,7 @@ test('installation uses the canonical root and does not request the host-redirec
   assert.equal(h.writes.length,paths.length);
   const index=readFileSync(require.resolve('../dist/index.html'),'utf8');
   const linked=[...index.matchAll(/(?:src|href)="\.\/([^"]+\.(?:js|css))"/g)].map(match=>'/'+match[1]);
-  for(const path of [...linked,'/fonts/Padauk-Regular.ttf','/fonts/Padauk-Bold.ttf'])assert.ok(paths.includes(path),path);
+  for(const path of [...linked,'/fonts/Padauk-Regular.ttf','/fonts/Padauk-Bold.ttf','/data/official-sources.json','/data/notices-baseline.json','/lift-sunrise-lettering.png'])assert.ok(paths.includes(path),path);
 });
 
 test('offline root navigation with a query uses the canonical shell without saving query data',async()=>{

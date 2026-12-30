@@ -4,6 +4,13 @@ const fs=require('node:fs');
 const path=require('node:path');
 const {execFileSync}=require('node:child_process');
 const root=path.join(__dirname,'..');
+const committedOffline=fs.readFileSync(path.join(root,'dist/lift-offline.txt'),'utf8');
+const committedSources=fs.readFileSync(path.join(root,'dist/data/official-sources.json'),'utf8').trim();
+const committedNotices=fs.readFileSync(path.join(root,'dist/data/notices-baseline.json'),'utf8').trim();
+test('committed offline bundle still embeds the current official JSON',()=>{
+  assert.ok(committedOffline.includes(committedSources));
+  assert.ok(committedOffline.includes(committedNotices));
+});
 execFileSync(process.execPath,[path.join(root,'scripts/build-offline.cjs')]);
 const html=fs.readFileSync(path.join(root,'dist/lift-offline.txt'),'utf8');
 test('downloaded app contains its styling and scripts without external asset dependencies',()=>{
@@ -29,4 +36,15 @@ test('offline app bundles both Padauk fonts, their license and Myanmar catalogue
 test('downloaded app preserves the native-language browser-translation guard',()=>{
  assert.ok(html.includes('translate="no" class="notranslate"'));
  assert.ok(html.includes('<meta name="google" content="notranslate">'));
+});
+test('downloaded app embeds official source and notice JSON',()=>{
+ assert.ok(html.includes('window.LIFT_OFFICIAL_SOURCES='));
+ assert.ok(html.includes('window.LIFT_OFFICIAL_NOTICES='));
+ assert.ok(html.includes('https://'));
+});
+test('downloaded app embeds the sunrise wordmark without a separate image request',()=>{
+ assert.ok(html.includes('lift-sunrise'));
+ assert.ok(html.includes('data:image/png;base64,'));
+ assert.equal(html.includes('src="./lift-sunrise-lettering.png"'),false);
+ assert.equal(html.includes('src="./lift-sunrise.js"'),false);
 });

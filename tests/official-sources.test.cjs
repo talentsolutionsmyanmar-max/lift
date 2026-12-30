@@ -52,19 +52,36 @@ test('notice topic filter and empty states stay local',()=>{
  ],'thai-healthcare',now);
  assert.equal(filtered.length,1);
  assert.equal(filtered[0].topic,'thai-healthcare');
+ const preview=sources.renderNotices([
+  {topic:'thai-healthcare',title:'Health notice',url:'https://www.moph.go.th/n',publishedDate:'2026-12-20T00:00:00Z'},
+  {topic:'thai-work-permit',title:'Work notice',url:'https://www.mol.go.th/n',publishedDate:'2026-12-20T00:00:00Z'}
+ ],'thai-work-permit',now);
+ assert.match(preview,/Work notice/);
+ assert.doesNotMatch(preview,/Health notice/);
  const failed=sources.renderUnavailable();
  assert.match(failed,/Official sources could not be loaded/);
  assert.match(failed,/The rest of Lift still works/);
+ const ui=fs.readFileSync(path.join(__dirname,'../dist/official-sources-ui.js'),'utf8');
+ assert.match(ui,/renderNotices\(officialNoticesData,officialNoticeTopic\)/);
 });
 
 test('committed JSON is HTTPS allowlisted and the browser never calls Exa',()=>{
  for(const record of [...committedSources,...committedNotices]){
   assert.ok(sources.allowedHttpsUrl(record.url),record.url);
+  assert.equal(typeof record.topic,'string');
+  assert.ok(record.topic);
+  assert.equal(typeof record.title,'string');
+  assert.ok(record.title.trim());
  }
  assert.ok(committedSources.some(s=>s.topic==='thai-healthcare'));
  assert.ok(committedSources.some(s=>s.topic==='myanmar-overseas-employment'));
  assert.ok(committedSources.some(s=>s.topic==='thai-housing'));
- assert.ok(committedNotices.length>=3);
+ assert.ok(Array.isArray(committedNotices));
+ assert.ok(committedNotices.length>=1);
+ for(const notice of committedNotices){
+  assert.ok(Number.isFinite(Date.parse(notice.publishedDate)),notice.url);
+  assert.notEqual(notice.topic==='thai-child-education'&&/border health/i.test(notice.title),true);
+ }
  const frontend=fs.readFileSync(path.join(__dirname,'../dist/official-sources.js'),'utf8')+fs.readFileSync(path.join(__dirname,'../dist/official-sources-ui.js'),'utf8');
  assert.equal(frontend.includes('api.exa.ai'),false);
  assert.equal(frontend.includes('EXA_API_KEY'),false);
@@ -78,6 +95,17 @@ test('user-facing official copy avoids restricted words',()=>{
  assert.equal(sources.formatPublishedDate('not-a-date'),'Date not listed');
 });
 
+test('live sunrise branding stays in the app shell with official-sources scripts',()=>{
+ const html=fs.readFileSync(path.join(__dirname,'../dist/index.html'),'utf8');
+ assert.match(html,/src="\.\/lift-sunrise\.js"/);
+ assert.match(html,/src="\.\/lift-sunrise-lettering\.png"/);
+ assert.match(html,/class="lift-sunrise"/);
+ assert.match(html,/src="\.\/official-sources\.js"/);
+ assert.match(html,/src="\.\/official-sources-ui\.js"/);
+ assert.ok(fs.existsSync(path.join(__dirname,'../dist/lift-sunrise.js')));
+ assert.ok(fs.existsSync(path.join(__dirname,'../dist/lift-sunrise-lettering.png')));
+});
+
 test('topic labels stay English and the Myanmar-side note is not shown on the full catalogue',()=>{
  const all=sources.renderCatalog([],'','');
  assert.match(all,/data-user-content>Work permits and e-WorkPermit/);
@@ -86,4 +114,7 @@ test('topic labels stay English and the Myanmar-side note is not shown on the fu
  const leaving=sources.renderCatalog([],'','leaving');
  assert.match(leaving,/Information for people preparing in Myanmar/);
  assert.match(leaving,/Overseas worker identification cards/);
+ assert.match(leaving,/value="guide:leaving" selected/);
+ assert.match(leaving,/<option value="">All topics<\/option>/);
+ assert.doesNotMatch(leaving,/<option value="" selected>/);
 });

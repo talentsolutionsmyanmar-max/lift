@@ -1009,7 +1009,7 @@
       },
       {
         "topic": "thai-child-education",
-        "query": "Thailand Myanmar migrant children education health assistance",
+        "query": "Thailand Myanmar migrant children education school enrolment",
         "domainGroup": "notices"
       },
       {
@@ -1028,7 +1028,7 @@
         "domainGroup": "notices"
       },
       {
-        "topic": "thai-visa-stay",
+        "topic": "thai-90-day-reporting",
         "query": "Thailand immigration changes 90-day reporting foreign residents",
         "domainGroup": "notices"
       },

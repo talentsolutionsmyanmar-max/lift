@@ -14,6 +14,22 @@ const config={
 };
 const response=(results,status=200)=>new Response(JSON.stringify({results,costDollars:{total:0.007}}),{status});
 
+test('notice topic match drops a health-only result from a school query',async()=>{
+ const {refresh}=await import('../scripts/refresh-sources.mjs');
+ const education={
+  ...config,
+  topics:[{id:'school',label:'School and learning for children',domainGroup:'main',queries:['migrant children school'],match:'educat|school|learn|student'}],
+  notices:{days:90,queries:[{topic:'school',query:'migrant children education',domainGroup:'main'}]}
+ };
+ const result=await refresh(education,{now,apiKey:'test-key',wait:async()=>{},fetch:async()=>response([
+  {title:'Migrant workers health systems announcement',url:'https://www.ilo.org/health',publishedDate:'2026-12-20T00:00:00Z',highlights:['health systems partnership migrant workers announcement']},
+  {title:'Migrant children school enrolment notice',url:'https://www.mol.go.th/school',publishedDate:'2026-12-21T00:00:00Z',highlights:['school enrolment for migrant children']}
+ ])});
+ assert.equal(result.notices.length,1);
+ assert.equal(result.notices[0].url,'https://www.mol.go.th/school');
+ assert.ok(result.dropped.some(d=>d.reason==='notice-topic-mismatch'));
+});
+
 test('filters unofficial lookalikes, duplicates, and notice dates',async()=>{
  const {refresh,officialDomain}=await import('../scripts/refresh-sources.mjs');
  const seen=[];
@@ -83,6 +99,20 @@ test('successful refresh writes sources and notices',async()=>{
   assert.equal(hasMeaningfulChange(sources,[{...sources[0],title:'Other'},...sources.slice(1)],notices,notices),true);
   assert.equal(hasMeaningfulChange(sources,[{...sources[0],fetchedAt:'2099-01-01T00:00:00Z'},...sources.slice(1)],notices,notices),false);
  }finally{fs.rmSync(dir,{recursive:true,force:true});}
+});
+
+test('90-day reporting notices keep results that name the procedure without a form number',async()=>{
+ const {refresh}=await import('../scripts/refresh-sources.mjs');
+ const reporting={
+  ...config,
+  topics:[{id:'thai-90-day-reporting',label:'90-day reporting',domainGroup:'main',queries:['Thailand 90-day reporting'],match:'90|ninety|tm\\s?\\.?\\s?47|notification of.*(?:residence|address)|รายงานตัว|แจ้งที่พัก'}],
+  notices:{days:90,queries:[{topic:'thai-90-day-reporting',query:'Thailand immigration changes 90-day reporting foreign residents',domainGroup:'main'}]}
+ };
+ const result=await refresh(reporting,{now,apiKey:'test-key',wait:async()=>{},fetch:async()=>response([
+  {title:'Thailand Immigration Bureau announces new 90-day reporting rules for Myanmar nationals',url:'https://www.mol.go.th/90day',publishedDate:'2026-12-20T00:00:00Z',highlights:['90-day reporting for foreign residents announcement']}
+ ])});
+ assert.equal(result.notices.length,1);
+ assert.equal(result.notices[0].topic,'thai-90-day-reporting');
 });
 
 test('dry-run plans calls without contacting Exa',async()=>{

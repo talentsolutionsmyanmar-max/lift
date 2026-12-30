@@ -199,6 +199,10 @@ export function generateFiles(config, batches, now = new Date()) {
             /migrant workers?|migrants?|foreign workers?|foreign labou?r|work.?permits?|e.?workpermit|แรงงานต่างด้าว|คนต่างด้าว|ใบอนุญาตทำงาน/iu.test(primary);
         }
         if(!relevant){drop('notice-not-relevant');continue;}
+        if (topic.match) {
+          const re = new RegExp(topic.match, 'iu');
+          if (!re.test(noticeText)) { drop('notice-topic-mismatch'); continue; }
+        }
       }
 
       const scope = job.kind === 'source' ? 'source:' + job.topic : 'notice';
