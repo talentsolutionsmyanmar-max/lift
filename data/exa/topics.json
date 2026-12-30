@@ -1110,7 +1110,7 @@
       "queries": [
         "Thailand disaster warning flood storm migrant communities"
       ],
-      "match": "disaster|flood|storm|earthquake|warning|เตือนภัย"
+      "match": "disaster|flood|storm|earthquake|warning|เตือนภัย|พายุ|น้ำท่วม|อุตุ|ฝนตกหนัก"
     },
     {
       "id": "ngo-support-thailand",

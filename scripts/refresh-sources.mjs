@@ -29,6 +29,26 @@ export const COUNTRY_PRIORITY = {
 
 export const DEFAULT_SPEND_LIMITS = { dailyLimit: 18, cumulativeLimit: 2450 };
 
+export const COUNTRY_HOST = {
+  thailand: /(?:^|\.)(?:go\.th|or\.th)$/i,
+  malaysia: /(?:^|\.)gov\.my$/i,
+  singapore: /(?:^|\.)gov\.sg$/i,
+  japan: /(?:^|\.)go\.jp$/i,
+  korea: /(?:^|\.)(?:go\.kr|or\.kr)$/i,
+  uae: /(?:^|\.)(?:gov\.ae|u\.ae)$/i,
+  saudi: /(?:^|\.)gov\.sa$/i,
+  qatar: /(?:^|\.)gov\.qa$/i,
+  kuwait: /(?:^|\.)gov\.kw$/i,
+  oman: /(?:^|\.)gov\.om$/i,
+  bahrain: /(?:^|\.)gov\.bh$/i,
+  myanmar: /(?:^|\.)gov\.mm$/i
+};
+
+export function countryPublisher(host, country) {
+  const re = COUNTRY_HOST[country];
+  return Boolean(re && re.test(String(host || '').replace(/^www\./i, '')));
+}
+
 export const COUNTRY_MENTION = {
   thailand: /thailand|\bthai\b|bangkok|chiang mai|ranong|mae sot|samut|pathum|nonthaburi|ထိုင်း|ประเทศไทย|ไทย/iu,
   malaysia: /malaysia|\bkuala lumpur\b|selangor|johor|sabah|sarawak|penang|klang|မလေးရှား/iu,
@@ -336,7 +356,7 @@ export function generateFiles(config, batches, now = new Date()) {
         if (!actionable.test(noticeText)) { drop('notice-not-actionable'); continue; }
         let relevant=false;
         if(generalNotice){
-          relevant=myanmarMention.test(primary) || (destRe && destRe.test(noticeText));
+          relevant=myanmarMention.test(primary) || (destRe && destRe.test(noticeText)) || countryPublisher(host, topic.country);
         }else if(topic.country==='myanmar'){
           relevant=myanmarMention.test(primary) || /nationwide public|passport renewal|owic|နိုင်ငံကူးလက်မှတ်|ပင်လယ်ရပ်ခြား|overseas worker|overseas employment|remit/iu.test(primary);
         }else if(isMyanmarHost){

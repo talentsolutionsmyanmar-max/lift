@@ -241,6 +241,38 @@ test('general Myanmar disaster notices do not need migration keywords',async()=>
  assert.equal(result.notices[0].topic,'myanmar-disaster-alerts');
 });
 
+test('general notices keep local official alerts without naming the country',async()=>{
+ const {refresh}=await import('../scripts/refresh-sources.mjs');
+ const weather={
+  ...config,
+  officialDomains:{'tmd.go.th':'Thailand Meteorological Department','moi.gov.mm':'Myanmar Ministry of Information'},
+  domainGroups:{main:['tmd.go.th','moi.gov.mm']},
+  topics:[
+   {id:'thai-weather-disaster',label:'Weather',country:'thailand',noticeAudience:'general',domainGroup:'main',queries:['Thailand storm'],match:'disaster|flood|storm|earthquake|warning|เตือนภัย|พายุ|น้ำท่วม|อุตุ|ฝนตกหนัก'},
+   {id:'myanmar-hospitals',label:'Hospitals',country:'myanmar',noticeAudience:'general',domainGroup:'main',queries:['Myanmar hospital'],match:'hospital|clinic|health|mohs|ဆေး'}
+  ],
+  notices:{days:90,queries:[
+   {topic:'thai-weather-disaster',query:'Thailand disaster flood storm official warning announcement',domainGroup:'main'},
+   {topic:'myanmar-hospitals',query:'Myanmar hospital clinic health services official announcement',domainGroup:'main'}
+  ]}
+ };
+ const result=await refresh(weather,{now,apiKey:'test-key',wait:async()=>{},fetch:async(_url,init)=>{
+  const body=JSON.parse(init.body);
+  if(body.query.includes('hospital'))return response([
+   {title:'Outpatient services at Mandalay General Hospital',url:'https://www.moi.gov.mm/hospital',publishedDate:'2026-12-20T00:00:00Z',highlights:['Hospital announcement of clinic hours']}
+  ]);
+  if(body.query.includes('พายุ')||body.query.includes('storm')||body.query.includes('flood'))return response([
+   {title:'Flash flood warning for Songkhla and Nakhon Si Thammarat',url:'https://www.tmd.go.th/flood',publishedDate:'2026-12-20T00:00:00Z',highlights:['Official warning for coastal districts']},
+   {title:'ประกาศกรมอุตุนิยมวิทยา เรื่อง พายุฤดูร้อนบริเวณประเทศไทยตอนบน',url:'https://www.tmd.go.th/storm',publishedDate:'2026-12-21T00:00:00Z',highlights:['ประกาศกรมอุตุนิยมวิทยา พายุฤดูร้อน']}
+  ]);
+  return response([]);
+ }});
+ const notices=result.notices.map(n=>n.url).sort();
+ assert.ok(notices.includes('https://www.tmd.go.th/flood'));
+ assert.ok(notices.includes('https://www.tmd.go.th/storm'));
+ assert.ok(notices.includes('https://www.moi.gov.mm/hospital'));
+});
+
 test('NGO publishers are tagged ngo and excerpts come from highlights or text',async()=>{
  const {refresh}=await import('../scripts/refresh-sources.mjs');
  const ngo={
