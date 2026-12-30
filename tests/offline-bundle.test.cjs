@@ -4,6 +4,13 @@ const fs=require('node:fs');
 const path=require('node:path');
 const {execFileSync}=require('node:child_process');
 const root=path.join(__dirname,'..');
+const committedOffline=fs.readFileSync(path.join(root,'dist/lift-offline.txt'),'utf8');
+const committedSources=fs.readFileSync(path.join(root,'dist/data/official-sources.json'),'utf8').trim();
+const committedNotices=fs.readFileSync(path.join(root,'dist/data/notices-baseline.json'),'utf8').trim();
+test('committed offline bundle still embeds the current official JSON',()=>{
+  assert.ok(committedOffline.includes(committedSources));
+  assert.ok(committedOffline.includes(committedNotices));
+});
 execFileSync(process.execPath,[path.join(root,'scripts/build-offline.cjs')]);
 const html=fs.readFileSync(path.join(root,'dist/lift-offline.txt'),'utf8');
 test('downloaded app contains its styling and scripts without external asset dependencies',()=>{

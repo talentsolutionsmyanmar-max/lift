@@ -101,6 +101,20 @@ test('successful refresh writes sources and notices',async()=>{
  }finally{fs.rmSync(dir,{recursive:true,force:true});}
 });
 
+test('90-day reporting notices keep results that name the procedure without a form number',async()=>{
+ const {refresh}=await import('../scripts/refresh-sources.mjs');
+ const reporting={
+  ...config,
+  topics:[{id:'thai-90-day-reporting',label:'90-day reporting',domainGroup:'main',queries:['Thailand 90-day reporting'],match:'90|ninety|tm\\s?\\.?\\s?47|notification of.*(?:residence|address)|รายงานตัว|แจ้งที่พัก'}],
+  notices:{days:90,queries:[{topic:'thai-90-day-reporting',query:'Thailand immigration changes 90-day reporting foreign residents',domainGroup:'main'}]}
+ };
+ const result=await refresh(reporting,{now,apiKey:'test-key',wait:async()=>{},fetch:async()=>response([
+  {title:'Thailand Immigration Bureau announces new 90-day reporting rules for Myanmar nationals',url:'https://www.mol.go.th/90day',publishedDate:'2026-12-20T00:00:00Z',highlights:['90-day reporting for foreign residents announcement']}
+ ])});
+ assert.equal(result.notices.length,1);
+ assert.equal(result.notices[0].topic,'thai-90-day-reporting');
+});
+
 test('dry-run plans calls without contacting Exa',async()=>{
  const {main}=await import('../scripts/refresh-sources.mjs');
  const lines=[];
