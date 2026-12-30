@@ -27,5 +27,10 @@
     "api/check-evaluation.js": {
       "maxDuration": 120
     }
+  },
+  "git": {
+    "deploymentEnabled": {
+      "codex/lift-spiral-benchmark-20261228": false
+    }
   }
 }

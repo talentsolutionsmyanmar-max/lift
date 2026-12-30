@@ -1,9 +1,7 @@
 # Contributing to Lift
 
 Thank you for helping with Lift. Lift is a research and design-review prototype
-for Myanmar migrant workers in Thailand and their families. It is maintained by
-[Talent Resources Myanmar Co.,Ltd](https://www.refertrm.com/) in Yangon,
-Myanmar. See [GOVERNANCE.md](GOVERNANCE.md).
+for Myanmar migrant workers in Thailand and their families. The proposed maintainer for this non-commercial project is **Ko Ko Htike Aung** in Yangon, Myanmar. This is a maintainer attribution proposal for review; historical ownership and copyright notices remain unchanged pending reconciliation under [GOVERNANCE.md](GOVERNANCE.md).
 
 Please read the [code of conduct](CODE_OF_CONDUCT.md) before you take part.
 

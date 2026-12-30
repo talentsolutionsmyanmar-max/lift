@@ -4,7 +4,9 @@ Lift is a non-commercial open-source project for Myanmar migrant workers in Thai
 
 It is a mobile-first daily-life and community prototype. The work is designed around dignity, understandable next steps and family opportunity. There is no platform revenue. Lift does not locate or track workers. See [Do no harm](DO_NO_HARM.md).
 
-Related work: [www.refertrm.com](https://www.refertrm.com/)
+## Burmese open-intelligence research (draft v0.1)
+
+A separate non-commercial synthetic benchmark and browser-local helper for Burmese job readiness and skills learning. See the [benchmark, measured results and reproduction instructions](benchmark/burmese-v0.1/README.md), [per-item provenance](benchmark/burmese-v0.1/data/provenance.tsv), and [static browser-local helper source](demo/burmese-helper/README.md). This experimental research is not employment, legal or health advice; native-language review and browser/deployment qualification are required before public learner use. No learner data or commercial product content is used.
 
 ## Healthcare
 
