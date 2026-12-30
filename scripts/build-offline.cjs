@@ -16,7 +16,11 @@ html=html.replace('<link rel="stylesheet" href="./learning.css">','');
 html=html.replace(/\s*<link rel="manifest"[^>]+>/,'');
 html=html.replace('href="./icon.svg"',`href="data:image/svg+xml;base64,${Buffer.from(read('icon.svg')).toString('base64')}"`);
 for(const name of ['myanmar.js','i18n.js','dates.js','family.js','planner.js','spending.js','workflow-copy.js','workflow.js','community-intake-copy.js','app.js','extras.js','dates-ui.js','family-ui.js','spending-ui.js','everyday-ui.js','community.js','community-data.js','choice-copy.js','community-ui.js','community-choices.js','companion-ui.js','community-intake-client.js','community-receipt-store.js','community-intake-ui.js','community-intake-session.js','community-intake-availability.js','community-wall-copy.js','community-intake-route.js','community-wall-ui.js','cashflow.js','learning.js','learning-copy.js','cashflow-ui.js','cash-transfer-copy.js','cashflow-transfer.js','cashflow-transfer-ui.js','learning-ui.js','workflow-ui.js','official-sources.js','official-sources-ui.js']){
-  const code=read(name).replace(/<\/script/gi,'<\\/script');
+  let prefix='';
+  if(name==='official-sources-ui.js'){
+    prefix=`window.LIFT_OFFICIAL_SOURCES=${read('data/official-sources.json')};\nwindow.LIFT_OFFICIAL_NOTICES=${read('data/notices-baseline.json')};\n`;
+  }
+  const code=(prefix+read(name)).replace(/<\/script/gi,'<\\/script');
   html=html.replace(`<script src="./${name}" defer></script>`,`<script${name==='extras.js'?' data-offline-copy="true"':''}>${name==='extras.js'?'window.LIFT_DOWNLOADED_COPY=true;\n':''}${code}</script>`);
 }
 // Inline scripts run after the document exists, preserving the normal defer order.

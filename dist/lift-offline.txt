@@ -2117,7 +2117,10 @@ reserveWorkflowNavigation();
 function renderCatalog(sources,selectedTopic,selectedGuide){
   const topicId=selectedTopic&&topics.some(t=>t.id===selectedTopic)?selectedTopic:'';
   const guideId=!topicId&&selectedGuide&&guides.some(g=>g.id===selectedGuide)?selectedGuide:'';
-  const options=['<option value="">'+escapeText(copy.allTopics)+'</option>'].concat(topics.map(t=>`<option value="${escapeText(t.id)}" ${t.id===topicId?'selected':''}>${escapeText(t.label)}</option>`)).join('');
+  const guide=guideId?guides.find(g=>g.id===guideId):null;
+  const options=['<option value="">'+escapeText(copy.allTopics)+'</option>']
+   .concat(guide?[`<option value="guide:${escapeText(guide.id)}" selected>${escapeText(guide.label)}</option>`]:[])
+   .concat(topics.map(t=>`<option value="${escapeText(t.id)}" ${t.id===topicId?'selected':''}>${escapeText(t.label)}</option>`)).join('');
   const shown=topicId?topics.filter(t=>t.id===topicId):guideId?topicsForGuide(guideId):topics;
   const headingNote=guideId?guides.find(g=>g.id===guideId).label:copy.browseTopics;
   const myanmarNote=guideId==='leaving'?`<p class="dialog-note" data-user-content>${escapeText(copy.myanmarSide)}</p>`:'';
@@ -2135,7 +2138,2714 @@ function renderCatalog(sources,selectedTopic,selectedGuide){
  if(typeof module==='object'&&module.exports)module.exports=api;else root.LiftOfficialSources=api;
 })(typeof window==='undefined'?globalThis:window);
 </script>
-<script>'use strict';
+<script>window.LIFT_OFFICIAL_SOURCES=[
+  {
+    "topic": "thai-work-permit",
+    "title": "Thailand e-WorkPermit online service",
+    "url": "https://eworkpermit.doe.go.th/",
+    "domain": "eworkpermit.doe.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:41.886Z",
+    "query": "e-WorkPermit Myanmar foreign worker online registration"
+  },
+  {
+    "topic": "thai-work-permit",
+    "title": "W.P.5 (WORK PERMIT RENEWAL)",
+    "url": "https://www.doe.go.th/prd/assets/upload/files/alien_en/62e56eb1b3254bb33ca3bfe6935dc489.pdf",
+    "domain": "www.doe.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:27:57.589Z",
+    "query": "Renew work permit Thailand Myanmar workers documents fees"
+  },
+  {
+    "topic": "thai-work-permit",
+    "title": "Foreign Worker Management Committee Approves Extension of Work Permits for Over 300,000 Lao, Myanmar, and Vietnamese Workers in Thailand; Proposal to be Submitted to Cabinet for Approval. Labour Minister Instructs…",
+    "url": "https://www.mol.go.th/en/news/foreign-worker-management-committee-approves-extension-of-work-permits-for-over-300000-lao-myanmar-and-vietnamese-workers-in-thailand-proposal-to-be-submitted-to-cabinet-for-approval-labour-minister-instructs-doe-to-urgently-draft-ministerial-notification-to-prevent-impacts-on-the-production-sector-and-national-security",
+    "domain": "www.mol.go.th",
+    "publishedDate": "2026-03-09T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:27:57.578Z",
+    "query": "Thailand extension work permits foreign workers cabinet resolution"
+  },
+  {
+    "topic": "thai-work-permit",
+    "title": "Labour Minister Launches “e-WorkPermit” Online System for Foreign Worker Registration: 24-Hour Nationwide Service Begins October 13",
+    "url": "https://www.mol.go.th/en/news/labour-minister-launches-e-workpermit-online-system-for-foreign-worker-registration-24-hour-nationwide-service-begins-october-13",
+    "domain": "www.mol.go.th",
+    "publishedDate": "2025-10-24T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:27:57.565Z",
+    "query": "Thailand e-WorkPermit application migrant workers"
+  },
+  {
+    "topic": "thai-work-permit",
+    "title": "Labour Minister Presents Work Permits to Foreign Business Executives, Highlights e-WorkPermit as a Convenient, Transparent, and Accountable Solution for Migrant Workers",
+    "url": "https://www.mol.go.th/en/news/labour-minister-presents-work-permits-to-foreign-business-executives-highlights-e-workpermit-as-a-convenient-transparent-and-accountable-solution-for-migrant-workers",
+    "domain": "www.mol.go.th",
+    "publishedDate": "2025-10-24T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:27:57.565Z",
+    "query": "Thailand e-WorkPermit application migrant workers"
+  },
+  {
+    "topic": "thai-work-permit",
+    "title": "Work permits and e-WorkPermit — Thailand Department of Employment",
+    "url": "https://www.doe.go.th/prd/alien/news/param/site/152/cat/7/sub/0/pull/detail/view/detail/object_id/103830",
+    "domain": "www.doe.go.th",
+    "publishedDate": "2026-07-14T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:27:57.578Z",
+    "query": "Thailand extension work permits foreign workers cabinet resolution",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "thai-work-permit",
+    "title": "Work permits and e-WorkPermit — Thailand Department of Employment",
+    "url": "https://www.doe.go.th/prd/kanchanaburi/news/param/site/103/cat/7/sub/0/pull/detail/view/detail/object_id/94220",
+    "domain": "www.doe.go.th",
+    "publishedDate": "2025-08-14T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:41.634Z",
+    "query": "การต่ออายุใบอนุญาตทำงาน แรงงานเมียนมา",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "thai-work-permit",
+    "title": "Work permits and e-WorkPermit — Thailand Ministry of Labour",
+    "url": "https://www.mol.go.th/news/611752",
+    "domain": "www.mol.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:27:57.578Z",
+    "query": "Thailand extension work permits foreign workers cabinet resolution",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "thai-work-permit",
+    "title": "www.doe.go.th/alien",
+    "url": "https://www.doe.go.th/prd/assets/upload/files/alien_en/3943366d34828612fa9dccbe9502aefe.pdf",
+    "domain": "www.doe.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:27:57.340Z",
+    "query": "Change employer Thailand migrant worker work permit"
+  },
+  {
+    "topic": "thai-work-permit",
+    "title": "Work permits and e-WorkPermit — International Labour Organization",
+    "url": "https://www.ilo.org/sites/default/files/wcmsp5/groups/public/@asia/@ro-bangkok/documents/publication/wcms_219758.pdf",
+    "domain": "www.ilo.org",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:27:57.340Z",
+    "query": "Change employer Thailand migrant worker work permit",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "mou-recruitment",
+    "title": "Thailand - Myanmar Exchange MOU to Elevate Standards in Migrant Labour Management",
+    "url": "https://www.mol.go.th/en/news/thailand-myanmar-exchange-mou-to-elevate-standards-in-migrant-labour-management",
+    "domain": "www.mol.go.th",
+    "publishedDate": "2026-08-28T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:27:57.884Z",
+    "query": "MOU process Myanmar workers recruitment to Thailand"
+  },
+  {
+    "topic": "mou-recruitment",
+    "title": "Cabinet Approves Extension for Over 370,000 Migrant Workers of Three Nationalities - Laos, Myanmar, and Vietnam - Until March 31, 2026, Amid Concerns Over Economic Impact",
+    "url": "https://www.mol.go.th/en/news/cabinet-approves-extension-for-over-370000-migrant-workers-of-three-nationalities-laos-myanmar-and-vietnam-until-march-31-2026-amid-concerns-over-economic-impact",
+    "domain": "www.mol.go.th",
+    "publishedDate": "2026-03-22T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:27:58.099Z",
+    "query": "Myanmar Thailand MOU worker contract renewal"
+  },
+  {
+    "topic": "mou-recruitment",
+    "title": "Migrant Information Note",
+    "url": "https://thailand.iom.int/sites/g/files/tmzbdl1371/files/documents/MIN%20No.30_ENG_FINAL.pdf",
+    "domain": "thailand.iom.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:27:58.189Z",
+    "query": "Post-arrival and Oriental Training Centre migrant workers Thailand"
+  },
+  {
+    "topic": "mou-recruitment",
+    "title": "IOM Supports Thailand’s Plan to Reopen Borders to Migrant Workers",
+    "url": "https://thailand.iom.int/news/iom-supports-thailands-plan-reopen-borders-migrant-workers-through-trainings-coordination-department-employment-ministry-labour",
+    "domain": "thailand.iom.int",
+    "publishedDate": "2022-02-08T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:27:58.189Z",
+    "query": "Post-arrival and Oriental Training Centre migrant workers Thailand"
+  },
+  {
+    "topic": "mou-recruitment",
+    "title": "Thailand Labour Migration Profile Recruitment and Employment Trends and Risks of Migrant Workers",
+    "url": "https://thailand.iom.int/sites/g/files/tmzbdl1371/files/documents/2025-03/iom-labour-migration-profile-thailand.pdf",
+    "domain": "thailand.iom.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:27:57.884Z",
+    "query": "MOU process Myanmar workers recruitment to Thailand"
+  },
+  {
+    "topic": "mou-recruitment",
+    "title": "Labour migration governance in ASEAN",
+    "url": "https://www.ilo.org/sites/default/files/2026-01/ilo%20-%201%20Labour%20migration%20governance%20in%20ASEAN%20A4%202025-12-31_FV_1.pdf",
+    "domain": "www.ilo.org",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:27:58.189Z",
+    "query": "Post-arrival and Oriental Training Centre migrant workers Thailand"
+  },
+  {
+    "topic": "mou-recruitment",
+    "title": "MIGRANT WORKER GUIDELINES IN PRACTICE:",
+    "url": "https://thailand.iom.int/sites/g/files/tmzbdl1371/files/documents/2023-11/11.10-training-manual_en.pdf",
+    "domain": "thailand.iom.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:27:58.189Z",
+    "query": "Post-arrival and Oriental Training Centre migrant workers Thailand"
+  },
+  {
+    "topic": "mou-recruitment",
+    "title": "BRIDGING THE GAP:",
+    "url": "https://thailand.iom.int/sites/g/files/tmzbdl1371/files/documents/2025-02/pub-2023-115-r-bridging-the-gap-labour-migration-thailand-2.pdf",
+    "domain": "thailand.iom.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:27:58.099Z",
+    "query": "Myanmar Thailand MOU worker contract renewal"
+  },
+  {
+    "topic": "mou-recruitment",
+    "title": "MOU recruitment — Thailand Department of Employment",
+    "url": "https://www.doe.go.th/prd/assets/upload/files/alien_th/670e57cc84a2daa0aa612df9fe2b0a33.pdf",
+    "domain": "www.doe.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:27:58.115Z",
+    "query": "Thailand Myanmar memorandum of understanding workers steps documents",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "mou-recruitment",
+    "title": "MOU recruitment — Thailand Department of Employment",
+    "url": "https://www.doe.go.th/prd/ar4/news/param/site/148/cat/7/sub/0/pull/detail/view/detail/object_id/87135",
+    "domain": "www.doe.go.th",
+    "publishedDate": "2024-11-27T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:27:58.099Z",
+    "query": "Myanmar Thailand MOU worker contract renewal",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "thai-visa-stay",
+    "title": "Visa Extension (Migrant Workers )",
+    "url": "https://bangkok.immigration.go.th/en/visa-extension-mou/",
+    "domain": "bangkok.immigration.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:27:58.618Z",
+    "query": "Thailand extension of stay TM7 migrant workers"
+  },
+  {
+    "topic": "thai-visa-stay",
+    "title": "Public Handbook: Notification of Residence for the house-master, the owner or the possessor of a residence, or a hotel manager where an alien has stayed",
+    "url": "https://www.immigration.go.th/wp-content/uploads/2023/01/16-Public-Handbook-Notification-of-Residence-for-a-house-master-owner-or-possessor-of-residence-or-hotel-manager.pdf",
+    "domain": "www.immigration.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:27:58.505Z",
+    "query": "Thailand immigration document notification of residence TM30"
+  },
+  {
+    "topic": "thai-visa-stay",
+    "title": "Official Website of Thailand Electronic Visa",
+    "url": "https://www.thaievisa.go.th/",
+    "domain": "www.thaievisa.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:41.912Z",
+    "query": "Thailand e-Visa application Ministry of Foreign Affairs Yangon non-immigrant B"
+  },
+  {
+    "topic": "thai-visa-stay",
+    "title": "Public Handbook: Application for Extension of Stay in the Kingdom for a migrant worker (Nationality: Cambodia, Laos, Myanmar) who enters into the Kingdom to work under MoU on Labor Employment",
+    "url": "https://www.immigration.go.th/wp-content/uploads/2023/01/46-Public-Handbook-Application-for-Extension-of-Stay-in-case-of-migrant-worker-under-MOU.pdf",
+    "domain": "www.immigration.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:27:58.618Z",
+    "query": "Thailand extension of stay TM7 migrant workers"
+  },
+  {
+    "topic": "thai-visa-stay",
+    "title": "Work and Business Visas | Thailand e-Visa",
+    "url": "https://www.thaievisa.go.th/visa/business-investor-visa",
+    "domain": "www.thaievisa.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:41.912Z",
+    "query": "Thailand e-Visa application Ministry of Foreign Affairs Yangon non-immigrant B"
+  },
+  {
+    "topic": "thai-visa-stay",
+    "title": "Royal Thai Embassy Yangon 31 December B.E. 2567 (2024)",
+    "url": "https://image.mfa.go.th/mfa/0/BwVYVon5N0/Announcement_the_Reservation_System_for_the_E-visa_Payment_at_rev.pdf",
+    "domain": "image.mfa.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:41.912Z",
+    "query": "Thailand e-Visa application Ministry of Foreign Affairs Yangon non-immigrant B"
+  },
+  {
+    "topic": "thai-visa-stay",
+    "title": "1. Biodata page of Passport or Travel Document Erste Seite des Reisepasses oder Reisedokuments",
+    "url": "https://image.mfa.go.th/mfa/0/kjBTSaxCcf/Consular/VISA/Non-Immigrant-%E2%80%9CB%E2%80%9D-Employment-1.pdf",
+    "domain": "image.mfa.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:41.912Z",
+    "query": "Thailand e-Visa application Ministry of Foreign Affairs Yangon non-immigrant B"
+  },
+  {
+    "topic": "thai-visa-stay",
+    "title": "NotifyResidenceEN",
+    "url": "https://tm30.immigration.go.th/Foreigner/en/NotifyResidenceEN.html",
+    "domain": "tm30.immigration.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:27:58.505Z",
+    "query": "Thailand immigration document notification of residence TM30"
+  },
+  {
+    "topic": "thai-visa-stay",
+    "title": "Guide to Thailand E-Visa Application | Thai E-Visa Official Website Ministry of Foreign Affairs of the Kingdom of Thailand",
+    "url": "https://image.mfa.go.th/mfa/0/SkhASF0m67/%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A_E-Visa/EVisa_English-Manual.pdf",
+    "domain": "image.mfa.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:41.912Z",
+    "query": "Thailand e-Visa application Ministry of Foreign Affairs Yangon non-immigrant B"
+  },
+  {
+    "topic": "thai-visa-stay",
+    "title": "Public Handbook: Application for Extension of Stay for an alien who has been granted permission to temporarily stay in the Kingdom in accordance with the",
+    "url": "https://www.immigration.go.th/wp-content/uploads/2023/01/29-Public-Handbook-2.28-certification-or-request-made-by-an-embassy-or-consulate.pdf",
+    "domain": "www.immigration.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:27:58.618Z",
+    "query": "Thailand extension of stay TM7 migrant workers"
+  },
+  {
+    "topic": "thai-labour-rights-minimum-wage",
+    "title": "Notification of the Wage Committee on Minimum Wage Rate (No. 13)",
+    "url": "https://www.mol.go.th/wp-content/uploads/sites/2/2025/01/%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%81%E0%B8%B2%E0%B8%A8%E0%B8%84%E0%B9%88%E0%B8%B2%E0%B8%88%E0%B9%89%E0%B8%B2%E0%B8%87-%E0%B8%89.13-Eng2025.pdf",
+    "domain": "www.mol.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:27:59.013Z",
+    "query": "Thailand minimum wage migrant workers"
+  },
+  {
+    "topic": "thai-labour-rights-minimum-wage",
+    "title": "The Labour Protection Act B.E. 2541",
+    "url": "https://www.mol.go.th/wp-content/uploads/sites/2/1998/01/Labour%5FProtection%5FAct%5FBE2541.pdf",
+    "domain": "www.mol.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:27:59.229Z",
+    "query": "Thailand dismissal severance pay workers"
+  },
+  {
+    "topic": "thai-labour-rights-minimum-wage",
+    "title": "NATLEX - Thailand - Labour Protection Act, B.E. 2541 [1998].",
+    "url": "https://natlex.ilo.org/dyn/natlex2/r/natlex/fe/details?p3_isn=49727",
+    "domain": "natlex.ilo.org",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:27:59.027Z",
+    "query": "Thailand Labour Protection Act workers rights wages overtime holidays"
+  },
+  {
+    "topic": "thai-labour-rights-minimum-wage",
+    "title": "Labor Protection – e-Labour",
+    "url": "https://lb.mol.go.th/en/labor-protection",
+    "domain": "lb.mol.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:27:59.027Z",
+    "query": "Thailand Labour Protection Act workers rights wages overtime holidays"
+  },
+  {
+    "topic": "thai-labour-rights-minimum-wage",
+    "title": "Labour rights and minimum wage — Thailand Department of Labour Protection and Welfare",
+    "url": "https://osh8.labour.go.th/attachments/article/444/Termination_of_Employment_and_Severance_Pay.pdf",
+    "domain": "osh8.labour.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:27:59.229Z",
+    "query": "Thailand dismissal severance pay workers",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "thai-labour-rights-minimum-wage",
+    "title": "Labour rights and minimum wage — Thailand Ministry of Labour",
+    "url": "https://www.mol.go.th/%e0%b8%ad%e0%b8%b1%e0%b8%95%e0%b8%a3%e0%b8%b2%e0%b8%84%e0%b9%88%e0%b8%b2%e0%b8%88%e0%b9%89%e0%b8%b2%e0%b8%87%e0%b8%82%e0%b8%b1%e0%b9%89%e0%b8%99%e0%b8%95%e0%b9%88%e0%b8%b3",
+    "domain": "www.mol.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:27:59.013Z",
+    "query": "Thailand minimum wage migrant workers",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "thai-labour-rights-minimum-wage",
+    "title": "Starting July 1: Ministry of Labour Revises Minimum Wage to Align with Economy and Improve Workers’ Quality of Life",
+    "url": "https://www.mol.go.th/en/news/starting-july-1-ministry-of-labour-revises-minimum-wage-to-align-with-economy-and-improve-workers-quality-of-life",
+    "domain": "www.mol.go.th",
+    "publishedDate": "2025-07-17T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:27:59.013Z",
+    "query": "Thailand minimum wage migrant workers"
+  },
+  {
+    "topic": "thai-labour-rights-minimum-wage",
+    "title": "Towards fair seas:",
+    "url": "https://www.ilo.org/sites/default/files/2026-02/Towards%20fair%20sea%20-%20online%20version.pdf",
+    "domain": "www.ilo.org",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:27:59.017Z",
+    "query": "Thailand migrant workers unpaid wages deductions passport retention"
+  },
+  {
+    "topic": "thai-labour-rights-minimum-wage",
+    "title": "BRIDGING THE GAP:",
+    "url": "https://asiapacific.iom.int/sites/g/files/tmzbdl671/files/documents/2025-02/pub-2023-115-r-bridging-the-gap-labour-migration-thailand.pdf",
+    "domain": "asiapacific.iom.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:27:59.013Z",
+    "query": "Thailand minimum wage migrant workers"
+  },
+  {
+    "topic": "thai-labour-rights-minimum-wage",
+    "title": "Labour rights and minimum wage — Thailand Department of Labour Protection and Welfare",
+    "url": "https://kanchanaburi.labour.go.th/attachments/article/1070/1%E0%B8%9E%E0%B8%A3%E0%B8%9A%E0%B8%84%E0%B8%B8%E0%B9%89%E0%B8%A1%E0%B8%84%E0%B8%A3%E0%B8%AD%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%87%E0%B8%87%E0%B8%B2%E0%B8%99.pdf",
+    "domain": "kanchanaburi.labour.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:27:59.229Z",
+    "query": "Thailand dismissal severance pay workers",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "thai-social-security",
+    "title": "Social Security Fund – e-Labour",
+    "url": "https://lb.mol.go.th/en/social-security-fund",
+    "domain": "lb.mol.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:27:59.617Z",
+    "query": "Thailand social security refund or benefits when leaving work"
+  },
+  {
+    "topic": "thai-social-security",
+    "title": "Social protection for migrant workers and their families in Thailand",
+    "url": "https://publications.iom.int/system/files/pdf/Social-Protection-for-Migrant-Workers-in-Thailand.pdf",
+    "domain": "publications.iom.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:27:59.384Z",
+    "query": "Thailand social security migrant workers registration benefits"
+  },
+  {
+    "topic": "thai-social-security",
+    "title": "The Voluntarily Insured Person (Section 40)",
+    "url": "https://www.mol.go.th/wp-content/uploads/sites/2/2021/02/2-%E0%B9%81%E0%B8%9C%E0%B9%88%E0%B8%99%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%81%E0%B8%AD%E0%B8%87%E0%B8%97%E0%B8%B8%E0%B8%99%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%81%E0%B8%B1%E0%B8%99%E0%B8%AA%E0%B8%B1%E0%B8%87%E0%B8%84%E0%B8%A1-EN.pdf",
+    "domain": "www.mol.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:27:59.831Z",
+    "query": "Thailand voluntary social security section 39 insured persons"
+  },
+  {
+    "topic": "thai-social-security",
+    "title": "Unemployment Insurance Rights – e-Labour",
+    "url": "https://lb.mol.go.th/en/unemployment-insurance-rights",
+    "domain": "lb.mol.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:27:59.617Z",
+    "query": "Thailand social security refund or benefits when leaving work"
+  },
+  {
+    "topic": "thai-social-security",
+    "title": "SOCIAL PROTECTION",
+    "url": "https://thailand.iom.int/sites/g/files/tmzbdl1371/files/documents/IOM%20Info%20sheet_Joint%20SDG%20Programme.pdf",
+    "domain": "thailand.iom.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:27:59.574Z",
+    "query": "Thailand Social Security Office unemployment maternity sickness benefits foreign workers"
+  },
+  {
+    "topic": "thai-social-security",
+    "title": "Technical note on the extension of social security to the informal economy in Thailand",
+    "url": "https://www.ilo.org/sites/default/files/wcmsp5/groups/public/@asia/@ro-bangkok/documents/publication/wcms_bk_pb_274_en.pdf",
+    "domain": "www.ilo.org",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:27:59.831Z",
+    "query": "Thailand voluntary social security section 39 insured persons"
+  },
+  {
+    "topic": "thai-social-security",
+    "title": "Thai employers are piloting new approaches to expand social protection for migrant workers",
+    "url": "https://www.ilo.org/resource/news/thai-employers-are-piloting-new-approaches-expand-social-protection-migrant",
+    "domain": "www.ilo.org",
+    "publishedDate": "2025-09-18T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:27:59.384Z",
+    "query": "Thailand social security migrant workers registration benefits"
+  },
+  {
+    "topic": "thai-social-security",
+    "title": "Social protection assessment based national dialogue: Towards a nationally defined social protection floor in Thailand",
+    "url": "https://www.ilo.org/sites/default/files/wcmsp5/groups/public/@ed_protect/@soc_sec/documents/publication/wcms_213264.pdf",
+    "domain": "www.ilo.org",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:27:59.831Z",
+    "query": "Thailand voluntary social security section 39 insured persons"
+  },
+  {
+    "topic": "thai-social-security",
+    "title": "Social security — Thailand Social Security Office",
+    "url": "https://www.sso.go.th/wpr/main/service/%E0%B8%81%E0%B8%AD%E0%B8%87%E0%B8%97%E0%B8%B8%E0%B8%99%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%81%E0%B8%B1%E0%B8%99%E0%B8%AA%E0%B8%B1%E0%B8%87%E0%B8%84%E0%B8%A1_detail_detail_1_125_697/237_237",
+    "domain": "www.sso.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:27:59.831Z",
+    "query": "Thailand voluntary social security section 39 insured persons",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "thai-social-security",
+    "title": "Social security — Thailand Social Security Office",
+    "url": "https://www.sso.go.th/wpr/assets/upload/files_storage/sso_th/4ad53980e32abdec12fdfeff90970d82.pdf",
+    "domain": "www.sso.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:41.916Z",
+    "query": "Social Security Office foreign insured workers Myanmar benefits",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "thai-healthcare",
+    "title": "Thailand’s Ministry of Public Health and IOM Work to Promote",
+    "url": "https://thailand.iom.int/news/thailands-ministry-public-health-and-iom-work-promote-migrants-access-health-services",
+    "domain": "thailand.iom.int",
+    "publishedDate": "2025-12-12T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:00.199Z",
+    "query": "Myanmar migrants access healthcare hospital Thailand"
+  },
+  {
+    "topic": "thai-healthcare",
+    "title": "Migrant Health Program Model.pdf",
+    "url": "https://publications.iom.int/system/files/pdf/healthy_migrants_healthy_thailand.pdf",
+    "domain": "publications.iom.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:00.546Z",
+    "query": "Thailand migrant maternity vaccination children health services"
+  },
+  {
+    "topic": "thai-healthcare",
+    "title": "Improving Access of Migrants to Health Service in Thailand",
+    "url": "https://www.iom.int/sites/g/files/tmzbdl486/files/jahia/webdav/shared/shared/mainsite/events/docs/health/S2-2-Improving-Access-of-Migrants-to-Health-Services-in-Thailand.pdf",
+    "domain": "www.iom.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:42.584Z",
+    "query": "Migrant Health Insurance Scheme foreign workers Thailand 30 baht card registration"
+  },
+  {
+    "topic": "thai-healthcare",
+    "title": "Migrant and Non-National Population Health Program",
+    "url": "https://cdn.who.int/media/docs/default-source/thailand/country-cooperation-strategy/2022-2026/4.1.3-migrant-health_ccs_25102021-thaihealth--clear.pdf?sfvrsn=2fca743a_2",
+    "domain": "cdn.who.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:00.546Z",
+    "query": "Thailand migrant maternity vaccination children health services"
+  },
+  {
+    "topic": "thai-healthcare",
+    "title": "Healthcare — Thailand Ministry of Public Health",
+    "url": "https://dhes.moph.go.th/?p=12473",
+    "domain": "dhes.moph.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:00.123Z",
+    "query": "Thailand migrant workers health insurance Ministry of Public Health",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "thai-healthcare",
+    "title": "Healthcare — Thailand Ministry of Public Health",
+    "url": "https://ksk.moph.go.th/insure_dc/pdf/Health%20Insurance%20Manual%20for%20Foreigner%20Entrepreneurs.pdf",
+    "domain": "ksk.moph.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:42.517Z",
+    "query": "practical guide migrant workers visiting hospital in Thailand",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "thai-healthcare",
+    "title": "Report",
+    "url": "https://iris.who.int/server/api/core/bitstreams/ac76e2d8-ca18-454e-bbe7-4f4eb6dfebfc/content",
+    "domain": "iris.who.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:00.123Z",
+    "query": "Thailand migrant workers health insurance Ministry of Public Health"
+  },
+  {
+    "topic": "thai-healthcare",
+    "title": "MIGRATION HEALTH UNIT",
+    "url": "https://thailand.iom.int/sites/g/files/tmzbdl1371/files/documents/2026-05/mhd-infosheet-2025_0.pdf",
+    "domain": "thailand.iom.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:00.199Z",
+    "query": "Myanmar migrants access healthcare hospital Thailand"
+  },
+  {
+    "topic": "thai-healthcare",
+    "title": "Report joint mission to review health system capacity in addressing migrant health needs in Thailand",
+    "url": "https://www.who.int/publications/i/item/9789240080850",
+    "domain": "www.who.int",
+    "publishedDate": "2024-03-12T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:00.199Z",
+    "query": "Myanmar migrants access healthcare hospital Thailand"
+  },
+  {
+    "topic": "thai-healthcare",
+    "title": "Healthcare — Thailand National Health Security Office",
+    "url": "https://www.nhso.go.th/th/communicate-th/thnewsforperson/ucep",
+    "domain": "www.nhso.go.th",
+    "publishedDate": "2025-02-27T09:31:44.000Z",
+    "fetchedAt": "2026-12-30T10:27:59.960Z",
+    "query": "Thailand emergency medical services number 1669",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "myanmar-embassy-bangkok",
+    "title": "Myanmar Missions",
+    "url": "https://tourism.gov.mm/en/myanmar-missions",
+    "domain": "tourism.gov.mm",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:00.647Z",
+    "query": "Myanmar Embassy Bangkok passport renewal consular services"
+  },
+  {
+    "topic": "myanmar-embassy-bangkok",
+    "title": "Information on Consular Services for Myanmar Citizens",
+    "url": "https://www.mofa.gov.mm/information-on-consular-services-for-myanmar-citizens/",
+    "domain": "www.mofa.gov.mm",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:00.647Z",
+    "query": "Myanmar Embassy Bangkok passport renewal consular services"
+  },
+  {
+    "topic": "myanmar-embassy-bangkok",
+    "title": "Consular Services in Myanmar Embassies",
+    "url": "https://www.mofa.gov.mm/consular-information/consular-services-in-embassies-2/",
+    "domain": "www.mofa.gov.mm",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:42.936Z",
+    "query": "Myanmar Embassy in Bangkok notice to Myanmar citizens passport renewal mobile team"
+  },
+  {
+    "topic": "myanmar-embassy-bangkok",
+    "title": "Myanmar Missions Abroad",
+    "url": "https://www.mofa.gov.mm/mofa-3/myanmar-missions/",
+    "domain": "www.mofa.gov.mm",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:00.951Z",
+    "query": "ข้อมูล สถานเอกอัครราชทูตเมียนมา กรุงเทพฯ"
+  },
+  {
+    "topic": "myanmar-embassy-bangkok",
+    "title": "Myanmar Embassy in Bangkok — Myanmar Ministry of Foreign Affairs",
+    "url": "https://www.mofa.gov.mm/en/the-embassy-of-the-republic-of-the-union-of-myanmar-in-bangkok-held-discussions-with-officials-from-the-ministry-of-foreign-affairs-of-thailand-and-the-heads-of-foreign-embassies-based-in-bangkok-to-s/",
+    "domain": "www.mofa.gov.mm",
+    "publishedDate": "2026-01-15T08:30:27.000Z",
+    "fetchedAt": "2026-12-30T10:28:00.951Z",
+    "query": "ข้อมูล สถานเอกอัครราชทูตเมียนมา กรุงเทพฯ",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "myanmar-embassy-bangkok",
+    "title": "Myanmar Embassy in Bangkok — Myanmar Ministry of Foreign Affairs",
+    "url": "https://www.mofa.gov.mm/%e1%80%94%e1%80%ad%e1%80%af%e1%80%84%e1%80%ba%e1%80%84%e1%80%b6%e1%80%90%e1%80%b1%e1%80%ac%e1%80%ba%e1%80%9e%e1%80%99%e1%80%b9%e1%80%99%e1%80%90-%e1%80%a6%e1%80%b8%e1%80%99%e1%80%84%e1%80%ba-17/",
+    "domain": "www.mofa.gov.mm",
+    "publishedDate": "2026-08-07T09:08:26.000Z",
+    "fetchedAt": "2026-12-30T10:28:42.936Z",
+    "query": "Myanmar Embassy in Bangkok notice to Myanmar citizens passport renewal mobile team",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "myanmar-embassy-bangkok",
+    "title": "Visa Information from various Myanmar Missions Abroad (Region-wise)",
+    "url": "https://www.mofa.gov.mm/visa-information-from-various-myanmar-missions-abroad-region-wise/",
+    "domain": "www.mofa.gov.mm",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:00.951Z",
+    "query": "ข้อมูล สถานเอกอัครราชทูตเมียนมา กรุงเทพฯ"
+  },
+  {
+    "topic": "myanmar-embassy-bangkok",
+    "title": "Myanmar Embassy in Bangkok — Myanmar Ministry of Information",
+    "url": "https://www.moi.gov.mm/npe/ci-caaaupkiungcheaangthaasuumaak-mhaakhiung-tdcc-runkhain-liuapseaa-caarkcaattmmaa-pnnycuncaaphng",
+    "domain": "www.moi.gov.mm",
+    "publishedDate": "2024-02-15T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:00.647Z",
+    "query": "Myanmar Embassy Bangkok passport renewal consular services",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "complaint-hotlines",
+    "title": "Complaint",
+    "url": "https://www.mol.go.th/en/complaint",
+    "domain": "www.mol.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:00.896Z",
+    "query": "Thailand Ministry of Labour hotline 1506 migrant workers complaints"
+  },
+  {
+    "topic": "complaint-hotlines",
+    "title": "Complaint System for foreign Workers",
+    "url": "https://www.doe.go.th/helpme",
+    "domain": "www.doe.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:43.155Z",
+    "query": "แรงงานต่างด้าว ร้องเรียน สายด่วน 1506"
+  },
+  {
+    "topic": "complaint-hotlines",
+    "title": "1694 Hotline Launched to Service Migrant Workers",
+    "url": "https://www.mol.go.th/en/news/1694-hotline-launched-to-service-migrant-workers",
+    "domain": "www.mol.go.th",
+    "publishedDate": "2017-07-29T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:01.259Z",
+    "query": "Thailand migrant workers complaint channels hotlines interpretation"
+  },
+  {
+    "topic": "complaint-hotlines",
+    "title": "Ensuring migrant workers access to justice: An assessment of Thailand’s Migrant Workers Assistance Centers",
+    "url": "https://www.ilo.org/sites/default/files/wcmsp5/groups/public/%40asia/%40ro-bangkok/documents/publication/wcms_762346.pdf",
+    "domain": "www.ilo.org",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:01.259Z",
+    "query": "Thailand migrant workers complaint channels hotlines interpretation"
+  },
+  {
+    "topic": "complaint-hotlines",
+    "title": "Complaint hotlines and help — Thailand Ministry of Labour",
+    "url": "https://www.mol.go.th/service-complaint",
+    "domain": "www.mol.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:00.896Z",
+    "query": "Thailand Ministry of Labour hotline 1506 migrant workers complaints",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "complaint-hotlines",
+    "title": "Equality of treatment for migrant worker complaints and benefit claims in Thailand",
+    "url": "https://www.ilo.org/media/302681/download",
+    "domain": "www.ilo.org",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:01.259Z",
+    "query": "Thailand migrant workers complaint channels hotlines interpretation"
+  },
+  {
+    "topic": "complaint-hotlines",
+    "title": "Complaint hotlines and help — Thailand Ministry of Labour",
+    "url": "https://www.mol.go.th/wp-content/uploads/sites/2/2025/12/23122025-Manual-Complaint-MOL2569.pdf",
+    "domain": "www.mol.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:43.155Z",
+    "query": "แรงงานต่างด้าว ร้องเรียน สายด่วน 1506",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "complaint-hotlines",
+    "title": "Complaint hotlines and help — Thailand Department of Employment",
+    "url": "https://supportewp.doe.go.th/",
+    "domain": "supportewp.doe.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:43.155Z",
+    "query": "แรงงานต่างด้าว ร้องเรียน สายด่วน 1506",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "complaint-hotlines",
+    "title": "Country of origin complaints mechanisms for overseas migrants from Myanmar",
+    "url": "https://www.ilo.org/publications/country-origin-complaints-mechanisms-overseas-migrants-myanmar",
+    "domain": "www.ilo.org",
+    "publishedDate": "2016-12-18T11:30:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:01.498Z",
+    "query": "Myanmar labour attaché Thailand workers file complaints"
+  },
+  {
+    "topic": "complaint-hotlines",
+    "title": "Complaint hotlines and help — International Labour Organization",
+    "url": "https://www.ilo.org/media/188561/download",
+    "domain": "www.ilo.org",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:01.498Z",
+    "query": "Myanmar labour attaché Thailand workers file complaints",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "thai-90-day-reporting",
+    "title": "Public Handbook: Notification of Residence for Alien Who Stays in The Kingdom Over 90 Days",
+    "url": "https://immigration.go.th/citizen_manual/guid_en12.pdf",
+    "domain": "immigration.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:01.802Z",
+    "query": "Thailand migrant workers notify address every 90 days"
+  },
+  {
+    "topic": "thai-90-day-reporting",
+    "title": "Notification of staying in the Kingdom for more than 90 days – Uttaradit immigration",
+    "url": "https://uttaradit.immigration.go.th/en/notification-of-staying-in-the-kingdom-for-more-than-90-days/",
+    "domain": "uttaradit.immigration.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:01.542Z",
+    "query": "Thailand immigration 90 day report by mail online deadlines"
+  },
+  {
+    "topic": "thai-90-day-reporting",
+    "title": "Notification of staying in the Kingdom over 90 days",
+    "url": "https://www.immigration.go.th/en/?page_id=1666",
+    "domain": "www.immigration.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:01.542Z",
+    "query": "Thailand immigration 90 day report by mail online deadlines"
+  },
+  {
+    "topic": "thai-90-day-reporting",
+    "title": "Immigration Division 1: No Promotional SMS or Service Charges for 90-Day Notification (TM.47)",
+    "url": "https://bangkok.immigration.go.th/en/annoucement-tm47/",
+    "domain": "bangkok.immigration.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:01.230Z",
+    "query": "Thailand 90-day reporting TM47 online Immigration Bureau"
+  },
+  {
+    "topic": "thai-90-day-reporting",
+    "title": "Public Handbook: Notification of Residence for an alien staying in the Kingdom over 90 Days",
+    "url": "https://www.immigration.go.th/wp-content/uploads/2023/01/15-Public-Handbook-Notification-of-Residence-for-an-alien-staying-in-the-Kingdom-Over-90-Days.pdf",
+    "domain": "www.immigration.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:01.542Z",
+    "query": "Thailand immigration 90 day report by mail online deadlines"
+  },
+  {
+    "topic": "thai-90-day-reporting",
+    "title": "90-day reporting — Thailand Immigration Bureau",
+    "url": "https://tm47.immigration.go.th/tm47/",
+    "domain": "tm47.immigration.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:01.230Z",
+    "query": "Thailand 90-day reporting TM47 online Immigration Bureau",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "thai-90-day-reporting",
+    "title": "90-day reporting — Thailand Immigration Bureau",
+    "url": "https://bangkok.immigration.go.th/en/90days-report/",
+    "domain": "bangkok.immigration.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:01.802Z",
+    "query": "Thailand migrant workers notify address every 90 days",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "thai-housing",
+    "title": "Housing — Thailand Office of the Consumer Protection Board",
+    "url": "https://www.ocpb.go.th/images/article/article_20250903161113.pdf",
+    "domain": "www.ocpb.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:02.085Z",
+    "query": "Thailand residential lease rights rent electricity water charges",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "thai-housing",
+    "title": "Housing — Thailand Office of the Consumer Protection Board",
+    "url": "https://www.ocpb.go.th/news_view_en.php?nid=16860",
+    "domain": "www.ocpb.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:01.840Z",
+    "query": "Thailand rental housing deposit lease consumer protection",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "thai-housing",
+    "title": "Home truths",
+    "url": "https://www.ilo.org/sites/default/files/wcmsp5/groups/public/@asia/@ro-bangkok/documents/publication/wcms_838972.pdf",
+    "domain": "www.ilo.org",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:01.820Z",
+    "query": "Thailand housing for migrant workers accommodation guidance"
+  },
+  {
+    "topic": "thai-transport",
+    "title": "Bangkok public transport guide",
+    "url": "https://thailand.go.th/useful-information-detail/002_001",
+    "domain": "thailand.go.th",
+    "publishedDate": "2023-01-17T15:20:39.000Z",
+    "fetchedAt": "2026-12-30T10:28:02.414Z",
+    "query": "Thailand road safety public bus train passenger guidance"
+  },
+  {
+    "topic": "thai-transport",
+    "title": "Department of Land Transport",
+    "url": "https://www.dlt.go.th/en/international-driving-licence",
+    "domain": "www.dlt.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:02.300Z",
+    "query": "Thailand driving licence foreigners Department of Land Transport"
+  },
+  {
+    "topic": "thai-transport",
+    "title": "Driving Licence in Thailand · Expat Bangkok",
+    "url": "https://expat.bangkok.go.th/expat/driving-licence",
+    "domain": "expat.bangkok.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:02.300Z",
+    "query": "Thailand driving licence foreigners Department of Land Transport"
+  },
+  {
+    "topic": "thai-transport",
+    "title": "Transport — Thailand Immigration Bureau",
+    "url": "https://phetchabun.immigration.go.th/getting-your-first-thai-driving-license-road-safety-and-rules-for-driving-in-thailand-eng-%e0%b8%81%e0%b8%b2%e0%b8%a3%e0%b8%82%e0%b8%ad%e0%b9%83%e0%b8%9a%e0%b8%82%e0%b8%b1%e0%b8%9a%e0%b8%82/",
+    "domain": "phetchabun.immigration.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:02.300Z",
+    "query": "Thailand driving licence foreigners Department of Land Transport",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "thai-transport",
+    "title": "DRIVING IN THAILAND – Lamphun immigration",
+    "url": "https://lamphun.immigration.go.th/en/driving-in-thailand/",
+    "domain": "lamphun.immigration.go.th",
+    "publishedDate": "2024-11-21T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:02.300Z",
+    "query": "Thailand driving licence foreigners Department of Land Transport"
+  },
+  {
+    "topic": "thai-transport",
+    "title": "The steps for obtaining a temporary driver's license for foreign tourists",
+    "url": "https://thailand.go.th/issue-focus-detail/001_01_226",
+    "domain": "thailand.go.th",
+    "publishedDate": "2023-05-17T11:30:56.000Z",
+    "fetchedAt": "2026-12-30T10:28:02.300Z",
+    "query": "Thailand driving licence foreigners Department of Land Transport"
+  },
+  {
+    "topic": "thai-transport",
+    "title": "Transport — Thailand Government Portal",
+    "url": "https://www.thailand.go.th/public/guide-book-detail/--383",
+    "domain": "www.thailand.go.th",
+    "publishedDate": "2025-03-11T17:43:49.000Z",
+    "fetchedAt": "2026-12-30T10:28:02.414Z",
+    "query": "Thailand road safety public bus train passenger guidance",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "thai-transport",
+    "title": "Transport — Thailand Ministry of Transport",
+    "url": "https://motsc.mot.go.th/",
+    "domain": "motsc.mot.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:02.385Z",
+    "query": "Thailand public transport information fares ministry of transport",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "thai-transport",
+    "title": "Transport — Thailand Ministry of Transport",
+    "url": "https://mot.go.th/technicalnews/121",
+    "domain": "mot.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:02.414Z",
+    "query": "Thailand road safety public bus train passenger guidance",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "thai-transport",
+    "title": "Transport — Thailand Department of Land Transport",
+    "url": "https://www.dlt.go.th/th/bangkok-bus-fare",
+    "domain": "www.dlt.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:02.385Z",
+    "query": "Thailand public transport information fares ministry of transport",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "thai-phone-internet",
+    "title": "Communication system for tourists",
+    "url": "https://www.thailand.go.th/useful-information-detail/009-011?hl=en",
+    "domain": "www.thailand.go.th",
+    "publishedDate": "2023-01-17T15:43:37.000Z",
+    "fetchedAt": "2026-12-30T10:28:02.647Z",
+    "query": "Thailand NBTC SIM card registration foreigners passport"
+  },
+  {
+    "topic": "thai-phone-internet",
+    "title": "Phone and internet — Thailand National Broadcasting and Telecommunications Commission",
+    "url": "https://numbering.nbtc.go.th/getattachment/Announcement/Announce-manual/447/%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%81%E0%B8%B2%E0%B8%A8-%E0%B8%81%E0%B8%AA%E0%B8%97%E0%B8%8A-%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%A5%E0%B8%87%E0%B8%97%E0%B8%B0%E0%B9%80%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%88%E0%B8%B1%E0%B8%94%E0%B9%80%E0%B8%81%E0%B9%87%E0%B8%9A%E0%B8%82%E0%B9%89%E0%B8%AD%E0%B8%A1%E0%B8%B9%E0%B8%A5%E0%B8%9C%E0%B8%B9%E0%B9%89%E0%B9%83%E0%B8%8A%E0%B9%89%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%82%E0%B8%97%E0%B8%A3%E0%B8%A8%E0%B8%B1%E0%B8%9E%E0%B8%97%E0%B9%8C%E0%B9%80%E0%B8%84%E0%B8%A5%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%88.PDF.aspx",
+    "domain": "numbering.nbtc.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:02.647Z",
+    "query": "Thailand NBTC SIM card registration foreigners passport",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "thai-phone-internet",
+    "title": "Phone and internet — Thailand National Broadcasting and Telecommunications Commission",
+    "url": "https://tcp.nbtc.go.th/th/Consumer-Protection/Publicationmedia/Infographicmedia/2568/2197.aspx",
+    "domain": "tcp.nbtc.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:02.918Z",
+    "query": "Thailand NBTC prevent fraudulent calls SMS consumers",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "thai-phone-internet",
+    "title": "Phone and internet — Thailand Government Public Relations Department",
+    "url": "https://prd.go.th/main/article/402c1f58-fa7f-49c4-9976-8e9e6ead9731",
+    "domain": "prd.go.th",
+    "publishedDate": "2025-04-26T07:14:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:02.918Z",
+    "query": "Thailand NBTC prevent fraudulent calls SMS consumers",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "thai-phone-internet",
+    "title": "Phone and internet — Thailand Government Public Relations Department",
+    "url": "https://thainews.prd.go.th/thainews/news/view/839572/?bid=2",
+    "domain": "thainews.prd.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:02.647Z",
+    "query": "Thailand NBTC SIM card registration foreigners passport",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "thai-food-shopping",
+    "title": "Bureau of Nutrition | Food Based Dietary Guidelines (FBDG), According to Age Groups",
+    "url": "https://nutrition2.anamai.moph.go.th/en/fbdgsen",
+    "domain": "nutrition2.anamai.moph.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:03.589Z",
+    "query": "Thailand nutrition food guidance migrants families"
+  },
+  {
+    "topic": "thai-food-shopping",
+    "title": "Food-based dietary guidelines - Thailand",
+    "url": "https://www.fao.org/nutrition/education/food-dietary-guidelines/regions/thailand/en/",
+    "domain": "www.fao.org",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:03.589Z",
+    "query": "Thailand nutrition food guidance migrants families"
+  },
+  {
+    "topic": "thai-food-shopping",
+    "title": "Food and shopping — Thailand Office of the Consumer Protection Board",
+    "url": "https://complaint.ocpb.go.th/",
+    "domain": "complaint.ocpb.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:02.997Z",
+    "query": "Thailand consumer protection complaints buying goods refunds",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "thai-food-shopping",
+    "title": "Food and shopping — Thailand Ministry of Public Health",
+    "url": "https://food.fda.moph.go.th/food-law/announ-moph-450/",
+    "domain": "food.fda.moph.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:03.361Z",
+    "query": "Thailand food safety labels food and drug administration",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "thai-food-shopping",
+    "title": "Food and shopping — Thailand Ministry of Public Health",
+    "url": "https://nutrition2.anamai.moph.go.th/th/fbdgs/225817",
+    "domain": "nutrition2.anamai.moph.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:03.589Z",
+    "query": "Thailand nutrition food guidance migrants families",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "thai-food-shopping",
+    "title": "Law and Regulation",
+    "url": "https://exfood.fda.moph.go.th/law/TH/pages/foodlabel.html",
+    "domain": "exfood.fda.moph.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:03.361Z",
+    "query": "Thailand food safety labels food and drug administration"
+  },
+  {
+    "topic": "thai-food-shopping",
+    "title": "FDA THAI : Food and Drug Administration, Thailand",
+    "url": "https://en.fda.moph.go.th/cat2-health-products/nmp-145/",
+    "domain": "en.fda.moph.go.th",
+    "publishedDate": "2025-10-20T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:03.361Z",
+    "query": "Thailand food safety labels food and drug administration"
+  },
+  {
+    "topic": "thai-food-shopping",
+    "title": "Food and shopping — Thailand Office of the Consumer Protection Board",
+    "url": "https://complaint.ocpb.go.th/help",
+    "domain": "complaint.ocpb.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:02.997Z",
+    "query": "Thailand consumer protection complaints buying goods refunds",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "thai-food-shopping",
+    "title": "Bureau of Nutrition | Mother and Child Group",
+    "url": "https://nutrition2.anamai.moph.go.th/en/motherandchildgroup/221740",
+    "domain": "nutrition2.anamai.moph.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:03.589Z",
+    "query": "Thailand nutrition food guidance migrants families"
+  },
+  {
+    "topic": "thai-child-education",
+    "title": "Project: Pathways to inclusion: Education for Myanmar migrant children in Thailand details | Core Data Portal",
+    "url": "https://core.unesco.org/en/project/567THA1001",
+    "domain": "core.unesco.org",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:03.532Z",
+    "query": "Myanmar migrant children learning centres Thailand UNICEF UNESCO"
+  },
+  {
+    "topic": "thai-child-education",
+    "title": "Summary of recommendations to strengthen the role of migrant learning centers in advancing education for all in Thailand",
+    "url": "https://thailand.iom.int/sites/g/files/tmzbdl1371/files/documents/2025-05/mlc-summary_english.pdf",
+    "domain": "thailand.iom.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:03.537Z",
+    "query": "Thailand education for migrant children enrolment school"
+  },
+  {
+    "topic": "thai-child-education",
+    "title": "MAKE LEARNING COUNT",
+    "url": "https://www.unicef.org/thailand/media/11691/file/Make%20learning%20count%20EN.pdf",
+    "domain": "www.unicef.org",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:04.014Z",
+    "query": "Thailand education for all children regardless of nationality documents"
+  },
+  {
+    "topic": "thai-child-education",
+    "title": "Make learning count | UNICEF Thailand",
+    "url": "https://www.unicef.org/thailand/reports/make-learning-count",
+    "domain": "www.unicef.org",
+    "publishedDate": "2023-08-31T03:25:32.000Z",
+    "fetchedAt": "2026-12-30T10:28:03.532Z",
+    "query": "Myanmar migrant children learning centres Thailand UNICEF UNESCO"
+  },
+  {
+    "topic": "thai-child-education",
+    "title": "Education knows no border | UNICEF Thailand",
+    "url": "https://www.unicef.org/thailand/reports/education-knows-no-border",
+    "domain": "www.unicef.org",
+    "publishedDate": "2019-12-17T08:56:46.000Z",
+    "fetchedAt": "2026-12-30T10:28:03.537Z",
+    "query": "Thailand education for migrant children enrolment school"
+  },
+  {
+    "topic": "thai-child-education",
+    "title": "Investing in a Global Future: A Situational Analysis of Migrant Children’s Education in Thailand",
+    "url": "https://www.unicef.org/thailand/media/9886/file/Investing%20in%20a%20Global%20Future%20-%20Full%20Research%20Report%20EN.pdf",
+    "domain": "www.unicef.org",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:03.537Z",
+    "query": "Thailand education for migrant children enrolment school"
+  },
+  {
+    "topic": "thai-child-education",
+    "title": "Businesses boost UNESCO efforts to help Thailand’s most vulnerable",
+    "url": "https://www.unesco.org/en/articles/businesses-boost-unesco-efforts-help-thailands-most-vulnerable-learners-access-education",
+    "domain": "www.unesco.org",
+    "publishedDate": "2024-12-18T09:44:28.000Z",
+    "fetchedAt": "2026-12-30T10:28:03.532Z",
+    "query": "Myanmar migrant children learning centres Thailand UNICEF UNESCO"
+  },
+  {
+    "topic": "thai-child-education",
+    "title": "Stateless Persons in Thailand",
+    "url": "https://www.unicef.org/thailand/media/16291/file/Access%20to%20Education%20for%20Stateless%20Children%20-%20web.pdf.pdf",
+    "domain": "www.unicef.org",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:04.014Z",
+    "query": "Thailand education for all children regardless of nationality documents"
+  },
+  {
+    "topic": "thai-child-education",
+    "title": "UNESCO and Japan team up to provide education and food assistance to",
+    "url": "https://www.unesco.org/en/articles/unesco-and-japan-team-provide-education-and-food-assistance-migrant-children-thai-myanmar-border",
+    "domain": "www.unesco.org",
+    "publishedDate": "2022-12-27T17:01:49.000Z",
+    "fetchedAt": "2026-12-30T10:28:03.532Z",
+    "query": "Myanmar migrant children learning centres Thailand UNICEF UNESCO"
+  },
+  {
+    "topic": "thai-child-education",
+    "title": "Removing barriers to migrant children’s education in Thailand",
+    "url": "https://www.unicef.org/thailand/press-releases/removing-barriers-migrant-childrens-education-thailand",
+    "domain": "www.unicef.org",
+    "publishedDate": "2019-12-19T07:53:42.000Z",
+    "fetchedAt": "2026-12-30T10:28:04.014Z",
+    "query": "Thailand education for all children regardless of nationality documents"
+  },
+  {
+    "topic": "thai-language-learning",
+    "title": "Thai Language Training for Migrant Workers",
+    "url": "https://thailand.iom.int/thai-language-training-migrant-workers",
+    "domain": "thailand.iom.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:04.129Z",
+    "query": "Thai language learning migrant workers Thailand ILO IOM"
+  },
+  {
+    "topic": "thai-language-learning",
+    "title": "From Isolation to Inclusion: Language Learning Allows Migrants to",
+    "url": "https://thailand.iom.int/stories/isolation-inclusion-language-learning-allows-migrants-find-their-voices-thailand-0",
+    "domain": "thailand.iom.int",
+    "publishedDate": "2025-05-27T09:04:13.000Z",
+    "fetchedAt": "2026-12-30T10:28:04.129Z",
+    "query": "Thai language learning migrant workers Thailand ILO IOM"
+  },
+  {
+    "topic": "thai-language-learning",
+    "title": "Language training for better access and inclusion for migrant workers in Thailand",
+    "url": "https://www.ilo.org/resource/news/language-training-better-access-and-inclusion-migrant-workers-thailand",
+    "domain": "www.ilo.org",
+    "publishedDate": "2024-11-07T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:43.500Z",
+    "query": "learn Thai language beginners lessons ministry"
+  },
+  {
+    "topic": "thai-language-learning",
+    "title": "PROMISE Thai Language Training Video",
+    "url": "https://thailand.iom.int/promise-thai-language-training-video",
+    "domain": "thailand.iom.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:04.129Z",
+    "query": "Thai language learning migrant workers Thailand ILO IOM"
+  },
+  {
+    "topic": "thai-language-learning",
+    "title": "Thai and the national language",
+    "url": "https://thailand.go.th/page/thai-language",
+    "domain": "thailand.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:43.500Z",
+    "query": "learn Thai language beginners lessons ministry"
+  },
+  {
+    "topic": "thai-language-learning",
+    "title": "Breaking Barriers: Thai Language Training Helps Broaden Migrant",
+    "url": "https://thailand.iom.int/breaking-barriers-thai-language-training-helps-broaden-migrant-workers-opportunities",
+    "domain": "thailand.iom.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:04.129Z",
+    "query": "Thai language learning migrant workers Thailand ILO IOM"
+  },
+  {
+    "topic": "thai-language-learning",
+    "title": "Language training helps migrant workers improve communication and access to services",
+    "url": "https://www.ilo.org/resource/news/language-training-helps-migrant-workers-improve-communication-and-access",
+    "domain": "www.ilo.org",
+    "publishedDate": "2025-12-04T06:41:04.000Z",
+    "fetchedAt": "2026-12-30T10:28:43.500Z",
+    "query": "learn Thai language beginners lessons ministry"
+  },
+  {
+    "topic": "skills-training",
+    "title": "Language training for better access and inclusion for migrant workers in Thailand",
+    "url": "https://www.ilo.org/resource/news/language-training-better-access-and-inclusion-migrant-workers-thailand",
+    "domain": "www.ilo.org",
+    "publishedDate": "2024-11-07T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:04.411Z",
+    "query": "Myanmar migrant workers skills development training Thailand ILO IOM"
+  },
+  {
+    "topic": "skills-training",
+    "title": "Chasing Dreams Beyond Borders",
+    "url": "https://thailand.iom.int/stories/chasing-dreams-beyond-borders-unlocking-world-possibilities-through-skills-training",
+    "domain": "thailand.iom.int",
+    "publishedDate": "2024-08-20T09:48:38.000Z",
+    "fetchedAt": "2026-12-30T10:28:04.411Z",
+    "query": "Myanmar migrant workers skills development training Thailand ILO IOM"
+  },
+  {
+    "topic": "skills-training",
+    "title": "Over 4,000 Migrant Workers in Thailand Benefit from IOM Skills",
+    "url": "https://thailand.iom.int/news/over-4000-migrant-workers-thailand-benefit-iom-skills-development-training",
+    "domain": "thailand.iom.int",
+    "publishedDate": "2022-09-23T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:04.411Z",
+    "query": "Myanmar migrant workers skills development training Thailand ILO IOM"
+  },
+  {
+    "topic": "skills-training",
+    "title": "IOM Myanmar Local Vocational Training (revised)",
+    "url": "https://www.iom.int/sites/g/files/tmzbdl486/files/country/docs/myanmar/IOM-Myanmar-Factsheet-Local-Vocational-Training.pdf",
+    "domain": "www.iom.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:04.670Z",
+    "query": "Myanmar vocational training returning workers"
+  },
+  {
+    "topic": "skills-training",
+    "title": "Skills and vocational training — Thailand Department of Skill Development",
+    "url": "https://www.dsd.go.th/th/Intro/ListTraining",
+    "domain": "www.dsd.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:04.457Z",
+    "query": "Thailand Department of Skill Development vocational training courses",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "skills-training",
+    "title": "Recommendations for Actions to Enhance Skills Development for Migrant Workers in Cambodia, Lao People’s Democratic Republic, Myanmar and Thailand",
+    "url": "https://thailand.iom.int/sites/g/files/tmzbdl1371/files/documents/Regional%2520Conference%2520Paper%2520on%2520Enhancing%2520Skills%2520Development%2520for%2520Migrant%2520Workers%2520in%2520CLMT.pdf",
+    "domain": "thailand.iom.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:04.411Z",
+    "query": "Myanmar migrant workers skills development training Thailand ILO IOM"
+  },
+  {
+    "topic": "skills-training",
+    "title": "Assessment Study on the Skills of Returned Myanmar Migrants The Assessment Study on the Skills of Returned Myanmar Migrants was conducted in November 2019 prior to the return of Myanmar workers due to the Covid-19…",
+    "url": "https://www.ilo.org/publications/assessment-study-skills-returned-myanmar-migrants",
+    "domain": "www.ilo.org",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:04.670Z",
+    "query": "Myanmar vocational training returning workers"
+  },
+  {
+    "topic": "skills-training",
+    "title": "Skills and vocational training — Thailand Department of Skill Development",
+    "url": "https://dsd.go.th/",
+    "domain": "dsd.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:04.457Z",
+    "query": "Thailand Department of Skill Development vocational training courses",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "skills-training",
+    "title": "Trilateral Agreement on Strengthening Migrant Workers’ Access to",
+    "url": "https://thailand.iom.int/news/trilateral-agreement-strengthening-migrant-workers-access-decent-work-and-skills-development",
+    "domain": "thailand.iom.int",
+    "publishedDate": "2024-01-22T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:04.411Z",
+    "query": "Myanmar migrant workers skills development training Thailand ILO IOM"
+  },
+  {
+    "topic": "skills-training",
+    "title": "Skills and vocational training — Thailand Department of Employment",
+    "url": "https://xn--72c5abh2bf8icw0m9d.doe.go.th/course",
+    "domain": "xn--72c5abh2bf8icw0m9d.doe.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:04.457Z",
+    "query": "Thailand Department of Skill Development vocational training courses",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "employment-contracts",
+    "title": "Global study on recruitment fees and related costs",
+    "url": "https://www.ilo.org/sites/default/files/2024-10/Global_report_master_combinated_web.pdf",
+    "domain": "www.ilo.org",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:05.279Z",
+    "query": "ILO fair recruitment migrant workers Thailand recruitment fees"
+  },
+  {
+    "topic": "employment-contracts",
+    "title": "Promising practices for fair recruitment",
+    "url": "https://www.ilo.org/sites/default/files/wcmsp5/groups/public/%40ed_protect/%40protrav/%40migrant/documents/publication/wcms_778822.pdf",
+    "domain": "www.ilo.org",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:05.279Z",
+    "query": "ILO fair recruitment migrant workers Thailand recruitment fees"
+  },
+  {
+    "topic": "employment-contracts",
+    "title": "Recruitment fees and related costs:",
+    "url": "https://www.ilo.org/sites/default/files/wcmsp5/groups/public/%40asia/%40ro-bangkok/documents/publication/wcms_740400.pdf",
+    "domain": "www.ilo.org",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:05.043Z",
+    "query": "Myanmar overseas employment recruitment service fees agencies limits"
+  },
+  {
+    "topic": "employment-contracts",
+    "title": "Recruitment fees and related costs: What migrant workers from Cambodia, the Lao People’s Democratic Republic, and Myanmar pay to work in Thailand",
+    "url": "https://www.ilo.org/publications/recruitment-fees-and-related-costs-what-migrant-workers-cambodia-lao-people",
+    "domain": "www.ilo.org",
+    "publishedDate": "2020-04-01T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:05.279Z",
+    "query": "ILO fair recruitment migrant workers Thailand recruitment fees"
+  },
+  {
+    "topic": "employment-contracts",
+    "title": "Ethical Recruitment, Decent Employment and Skills Development",
+    "url": "https://thailand.iom.int/sites/g/files/tmzbdl1371/files/documents/iom_shared-responsibiliry-framework-en_2021-11-26-web-new_compressed-1.pdf",
+    "domain": "thailand.iom.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:05.293Z",
+    "query": "Thailand employer retention migrant worker passport documents"
+  },
+  {
+    "topic": "employment-contracts",
+    "title": "Thailand Labour Migration Profile Recruitment and Employment Trends and Risks of Migrant Workers",
+    "url": "https://thailand.iom.int/sites/g/files/tmzbdl1371/files/documents/2025-03/iom-labour-migration-profile-thailand.pdf",
+    "domain": "thailand.iom.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:05.043Z",
+    "query": "Myanmar overseas employment recruitment service fees agencies limits"
+  },
+  {
+    "topic": "employment-contracts",
+    "title": "Policy Paper: Solutions to Achieve Fair and Ethical Recruitment and Decent Work of Migrant Workers in Thailand during COVID-19 recovery",
+    "url": "https://thailand.iom.int/sites/g/files/tmzbdl1371/files/documents/policy-paper-solutions-to-achieve-fair-and-ethical-recruitment-and-decent-work-of-migrant-workers-in-thailand-during-covid-19-recovery.pdf",
+    "domain": "thailand.iom.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:05.279Z",
+    "query": "ILO fair recruitment migrant workers Thailand recruitment fees"
+  },
+  {
+    "topic": "employment-contracts",
+    "title": "Code of Conduct for the Members of Myanmar Overseas Employment Agencies Federation To encourage more ethical recruitment practices and more fair and respectful procedures, a Code of Conduct for the Members of Myanmar…",
+    "url": "https://www.ilo.org/resource/code-conduct-members-myanmar-overseas-employment-agencies-federation",
+    "domain": "www.ilo.org",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:05.043Z",
+    "query": "Myanmar overseas employment recruitment service fees agencies limits"
+  },
+  {
+    "topic": "employment-contracts",
+    "title": "USING TECHNOLOGY TO RECRUIT AND EMPLOY MIGRANT WORKERS RESPONSIBLY",
+    "url": "https://thailand.iom.int/sites/g/files/tmzbdl1371/files/documents/using-technology-to-recruit-and-employ-migrant-workers-responsibly.pdf",
+    "domain": "thailand.iom.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:04.769Z",
+    "query": "Thailand migrant worker employment contract read before signing"
+  },
+  {
+    "topic": "employment-contracts",
+    "title": "Factsheet1_Tips for Migrants_EN_final",
+    "url": "https://thailand.iom.int/sites/g/files/tmzbdl1371/files/documents/Tips%2520for%2520Migrant%2520Workers%2520Whose%2520Contracts%2520Have%2520Been%2520Terminated_ENG.pdf",
+    "domain": "thailand.iom.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:05.293Z",
+    "query": "Thailand employer retention migrant worker passport documents"
+  },
+  {
+    "topic": "banking-savings",
+    "title": "Fostering Financial Empowerment: A Needs Assessment of Financial Inclusion for Migrant Workers in Thailand | IOM Publications Platform",
+    "url": "https://publications.iom.int/books/fostering-financial-empowerment-needs-assessment-financial-inclusion-migrant-workers-thailand",
+    "domain": "publications.iom.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:05.864Z",
+    "query": "Myanmar migrants financial inclusion Thailand IOM"
+  },
+  {
+    "topic": "banking-savings",
+    "title": "BOT’s media briefing on addressing Thailand’s household debt problems",
+    "url": "https://www.bot.or.th/en/news-and-media/news/news-20240117.html",
+    "domain": "www.bot.or.th",
+    "publishedDate": "2024-01-17T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:05.688Z",
+    "query": "Thailand financial consumer complaints debt loans Bank of Thailand"
+  },
+  {
+    "topic": "banking-savings",
+    "title": "Banking, pay and savings — Bank of Thailand",
+    "url": "https://www.bot.or.th/content/dam/bot/bot-helps/complaint-stat/ComplaintReport_2566.pdf",
+    "domain": "www.bot.or.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:05.688Z",
+    "query": "Thailand financial consumer complaints debt loans Bank of Thailand",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "banking-savings",
+    "title": "Banking, pay and savings — International Organization for Migration",
+    "url": "https://thailand.iom.int/sites/g/files/tmzbdl1371/files/documents/Thailand%2520Report%25202019_22012019_LowRes.pdf",
+    "domain": "thailand.iom.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:05.447Z",
+    "query": "Thailand opening bank account migrant workers foreigners Bank of Thailand",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "banking-savings",
+    "title": "Banking, pay and savings — Bank of Thailand",
+    "url": "https://services.bot.or.th/cpm?id=cpm_index",
+    "domain": "services.bot.or.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:05.688Z",
+    "query": "Thailand financial consumer complaints debt loans Bank of Thailand",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "myanmar-overseas-employment",
+    "title": "List of Overseas Employment Agencies (23 October 2026)",
+    "url": "https://www.mol.gov.mm/wp-content/uploads/2026/11/Migration-23-10-2026.pdf",
+    "domain": "www.mol.gov.mm",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:05.756Z",
+    "query": "Myanmar Ministry of Labour overseas employment agencies list"
+  },
+  {
+    "topic": "myanmar-overseas-employment",
+    "title": "LAW RELATING TO OVERS~AS EMPLOYMENT",
+    "url": "https://myanmar.gov.mm/documents/20143/0/7.Oversea-Employment-Law-1999.pdf/c4f1e94e-edda-eb5f-0e4e-d05195c011d1?t=1676882845026",
+    "domain": "myanmar.gov.mm",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:05.994Z",
+    "query": "Myanmar Law Relating to Overseas Employment workers going abroad"
+  },
+  {
+    "topic": "myanmar-overseas-employment",
+    "title": "List of Overseas Employment Agencies (28-11-2025)",
+    "url": "https://www.mol.gov.mm/wp-content/uploads/2025/12/586-28-11-2025-Update-1-1.pdf",
+    "domain": "www.mol.gov.mm",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:06.086Z",
+    "query": "မြန်မာနိုင်ငံ အလုပ်သမားဝန်ကြီးဌာန ပင်လယ်ရပ်ခြား အလုပ်အကိုင်အေဂျင်စီ"
+  },
+  {
+    "topic": "myanmar-overseas-employment",
+    "title": "OVERSEA AGENCY LISTS",
+    "url": "https://www.mol.gov.mm/oversea-agency-lists/",
+    "domain": "www.mol.gov.mm",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:05.756Z",
+    "query": "Myanmar Ministry of Labour overseas employment agencies list"
+  },
+  {
+    "topic": "myanmar-overseas-employment",
+    "title": "Ministry of Labour Notification 108/2024",
+    "url": "https://www.moi.gov.mm/moi:eng/announcements/15326",
+    "domain": "www.moi.gov.mm",
+    "publishedDate": "2024-09-06T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:05.994Z",
+    "query": "Myanmar Law Relating to Overseas Employment workers going abroad"
+  },
+  {
+    "topic": "myanmar-overseas-employment",
+    "title": "Myanmar overseas employment and agencies — Myanmar Ministry of Labour",
+    "url": "https://www.mol.gov.mm/list-of-overseas-employment-agencies-27-11-2026/",
+    "domain": "www.mol.gov.mm",
+    "publishedDate": "2026-12-09T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:05.756Z",
+    "query": "Myanmar Ministry of Labour overseas employment agencies list",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "myanmar-overseas-employment",
+    "title": "Myanmar overseas employment and agencies — Myanmar Ministry of Labour",
+    "url": "https://www.mol.gov.mm/%e1%80%9b%e1%80%bd%e1%80%be%e1%80%b1%e1%80%b7%e1%80%95%e1%80%bc%e1%80%b1%e1%80%ac%e1%80%84%e1%80%ba%e1%80%b8%e1%80%a1%e1%80%9c%e1%80%af%e1%80%95%e1%80%ba%e1%80%9e%e1%80%99%e1%80%ac%e1%80%b8%e1%80%99/",
+    "domain": "www.mol.gov.mm",
+    "publishedDate": "2022-06-08T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:43.575Z",
+    "query": "Department of Labour overseas employment procedures Myanmar workers abroad",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "myanmar-overseas-employment",
+    "title": "Correctly give a helping hand to overseas job seekers",
+    "url": "https://www.moi.gov.mm/moi:eng/article/10066",
+    "domain": "www.moi.gov.mm",
+    "publishedDate": "2023-04-20T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:05.994Z",
+    "query": "Myanmar Law Relating to Overseas Employment workers going abroad"
+  },
+  {
+    "topic": "myanmar-overseas-employment",
+    "title": "Overseas Employment Supervisory Committee discusses migrant workers issues",
+    "url": "https://www.moi.gov.mm/moi%3Aeng/news/3270",
+    "domain": "www.moi.gov.mm",
+    "publishedDate": "2021-04-28T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:05.994Z",
+    "query": "Myanmar Law Relating to Overseas Employment workers going abroad"
+  },
+  {
+    "topic": "myanmar-overseas-employment",
+    "title": "List of Overseas Employment Agencies (19-6-2026)",
+    "url": "https://www.mol.gov.mm/wp-content/uploads/2026/06/19-6-2026.pdf",
+    "domain": "www.mol.gov.mm",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:06.238Z",
+    "query": "Myanmar overseas employment agency complaint cancellation licence"
+  },
+  {
+    "topic": "myanmar-owic",
+    "title": "Public Notice: Instructions for Depositing OWIC Fee | Ministries of the President's Office",
+    "url": "https://presoffministry.gov.mm/en/node/25014",
+    "domain": "presoffministry.gov.mm",
+    "publishedDate": "2026-02-10T05:15:11.000Z",
+    "fetchedAt": "2026-12-30T10:28:06.367Z",
+    "query": "Myanmar overseas worker identification card OWIC application"
+  },
+  {
+    "topic": "myanmar-owic",
+    "title": "PJ passports and OWIC cards for Myanmar citizens in Thailand to be issued within one day",
+    "url": "https://myanmar.gov.mm/news-media/news/latest-news/-/asset_publisher/idasset354/content/pj-passports-and-owic-cards-for-myanmar-citizens-in-thailand-to-be-issued-within-one-day",
+    "domain": "myanmar.gov.mm",
+    "publishedDate": "2022-11-02T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:06.517Z",
+    "query": "Myanmar OWIC renewal fee requirements workers Thailand"
+  },
+  {
+    "topic": "myanmar-owic",
+    "title": "Public notice on overseas employment training courses and OWIC applications",
+    "url": "https://www.moi.gov.mm/moi%3Aeng/news/9597",
+    "domain": "www.moi.gov.mm",
+    "publishedDate": "2023-02-25T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:06.367Z",
+    "query": "Myanmar overseas worker identification card OWIC application"
+  },
+  {
+    "topic": "myanmar-owic",
+    "title": "Labour & Employment",
+    "url": "https://myanmar.gov.mm/forms/labour-employment",
+    "domain": "myanmar.gov.mm",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:07.699Z",
+    "query": "Myanmar OWIC online individual workers"
+  },
+  {
+    "topic": "myanmar-owic",
+    "title": "Overseas worker identification cards — Myanmar Ministry of Labour",
+    "url": "https://individual.mol.gov.mm/worker-owic-approval",
+    "domain": "individual.mol.gov.mm",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:07.699Z",
+    "query": "Myanmar OWIC online individual workers",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "myanmar-owic",
+    "title": "Overseas worker identification cards — Myanmar Ministry of Labour",
+    "url": "https://www.mol.gov.mm/owic-%e1%80%9c%e1%80%bb%e1%80%be%e1%80%b1%e1%80%ac%e1%80%80%e1%80%ba%e1%80%91%e1%80%ac%e1%80%b8%e1%80%81%e1%80%bc%e1%80%84%e1%80%ba%e1%80%b8%e1%80%99%e1%80%bb%e1%80%ac%e1%80%b8%e1%80%94%e1%80%be-2/",
+    "domain": "www.mol.gov.mm",
+    "publishedDate": "2023-05-12T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:43.691Z",
+    "query": "ပင်လယ်ရပ်ခြားအလုပ်သမား အိုင်ဒီကတ် ထုတ်ယူရန် လျှောက်ထားခြင်း",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "myanmar-owic",
+    "title": "Overseas worker identification cards — Myanmar Ministry of Information",
+    "url": "https://www.moi.gov.mm/news/60297",
+    "domain": "www.moi.gov.mm",
+    "publishedDate": "2024-08-15T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:06.875Z",
+    "query": "ပင်လယ်ရပ်ခြား အလုပ်သမား အထောက်အထားကတ် OWIC",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "myanmar-owic",
+    "title": "Overseas worker identification cards — Myanmar Ministry of Information",
+    "url": "https://www.moi.gov.mm/announcements/80010",
+    "domain": "www.moi.gov.mm",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:06.517Z",
+    "query": "Myanmar OWIC renewal fee requirements workers Thailand",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "myanmar-owic",
+    "title": "Overseas worker identification cards — Myanmar Government Portal",
+    "url": "https://myanmar.gov.mm/labour-employment/form",
+    "domain": "myanmar.gov.mm",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:06.367Z",
+    "query": "Myanmar overseas worker identification card OWIC application",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "myanmar-passports-ci-pj",
+    "title": "Myanmar Passport Issuing Office",
+    "url": "https://www.passport.gov.mm/",
+    "domain": "www.passport.gov.mm",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:06.868Z",
+    "query": "Myanmar passport application renewal official passport issuing office"
+  },
+  {
+    "topic": "myanmar-passports-ci-pj",
+    "title": "Myanmar passport renewal information",
+    "url": "https://www.mofa.gov.mm/passport-renewal/",
+    "domain": "www.mofa.gov.mm",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:43.683Z",
+    "query": "နိုင်ငံကူးလက်မှတ် သက်တမ်းတိုးရန် လုပ်ထုံးလုပ်နည်း"
+  },
+  {
+    "topic": "myanmar-passports-ci-pj",
+    "title": "Myanmar Passport Law | Ministries of the President's Office",
+    "url": "https://presoffministry.gov.mm/en/node/28892",
+    "domain": "presoffministry.gov.mm",
+    "publishedDate": "2026-03-20T05:44:58.000Z",
+    "fetchedAt": "2026-12-30T10:28:07.392Z",
+    "query": "Myanmar lost passport replacement travelling abroad"
+  },
+  {
+    "topic": "myanmar-passports-ci-pj",
+    "title": "Passport Extensions: Warning About Unethical Applications",
+    "url": "https://moi.gov.mm/moi%3aeng/index.php/news/22115",
+    "domain": "moi.gov.mm",
+    "publishedDate": "2026-09-15T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:07.020Z",
+    "query": "Myanmar PJ passport overseas workers apply renew"
+  },
+  {
+    "topic": "myanmar-passports-ci-pj",
+    "title": "Proof of family remittance required for PJ passport extensions in S’pore",
+    "url": "https://www.moi.gov.mm/moi:eng/news/22681",
+    "domain": "www.moi.gov.mm",
+    "publishedDate": "2026-11-11T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:07.020Z",
+    "query": "Myanmar PJ passport overseas workers apply renew"
+  },
+  {
+    "topic": "myanmar-passports-ci-pj",
+    "title": "PJ passports and OWIC cards for Myanmar citizens in Thailand to be issued within one day",
+    "url": "https://myanmar.gov.mm/news-media/news/latest-news/-/asset_publisher/idasset354/content/pj-passports-and-owic-cards-for-myanmar-citizens-in-thailand-to-be-issued-within-one-day",
+    "domain": "myanmar.gov.mm",
+    "publishedDate": "2022-11-02T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:08.556Z",
+    "query": "Myanmar certificate of identity CI migrant workers Thailand convert to passport"
+  },
+  {
+    "topic": "myanmar-passports-ci-pj",
+    "title": "Myanmar Ambassador meets with the officials of the Certificate of Identity (CI) Centers (15-7-2026, Bangkok)",
+    "url": "https://www.mofa.gov.mm/en/myanmar-ambassador-meets-with-the-officials-of-the-certificate-of-identity-ci-centers-15-7-2026-bangkok/",
+    "domain": "www.mofa.gov.mm",
+    "publishedDate": "2026-07-17T04:39:09.000Z",
+    "fetchedAt": "2026-12-30T10:28:08.556Z",
+    "query": "Myanmar certificate of identity CI migrant workers Thailand convert to passport"
+  },
+  {
+    "topic": "myanmar-passports-ci-pj",
+    "title": "ME to extend passports on 29 Aug for workers with expiring permits",
+    "url": "https://moi.gov.mm/moi%3aeng/index.php/news/21945",
+    "domain": "moi.gov.mm",
+    "publishedDate": "2026-08-26T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:07.020Z",
+    "query": "Myanmar PJ passport overseas workers apply renew"
+  },
+  {
+    "topic": "myanmar-passports-ci-pj",
+    "title": "Consul-General Inspects CI Issuing Center in Chiang Mai (29-8-2025)",
+    "url": "https://www.mofa.gov.mm/en/consul-general-inspects-ci-issuing-center-in-chiang-mai-29-8-2025/",
+    "domain": "www.mofa.gov.mm",
+    "publishedDate": "2025-09-02T09:53:13.000Z",
+    "fetchedAt": "2026-12-30T10:28:08.556Z",
+    "query": "Myanmar certificate of identity CI migrant workers Thailand convert to passport"
+  },
+  {
+    "topic": "myanmar-passports-ci-pj",
+    "title": "Visas & Passports",
+    "url": "https://myanmar.gov.mm/visas-passports",
+    "domain": "myanmar.gov.mm",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:06.868Z",
+    "query": "Myanmar passport application renewal official passport issuing office"
+  },
+  {
+    "topic": "myanmar-consulates-thailand",
+    "title": "Consul-General Inspects CI Issuing Center in Chiang Mai (29-8-2025)",
+    "url": "https://www.mofa.gov.mm/en/consul-general-inspects-ci-issuing-center-in-chiang-mai-29-8-2025/",
+    "domain": "www.mofa.gov.mm",
+    "publishedDate": "2025-09-02T09:53:13.000Z",
+    "fetchedAt": "2026-12-30T10:28:07.584Z",
+    "query": "Myanmar consulate general Chiang Mai services"
+  },
+  {
+    "topic": "myanmar-consulates-thailand",
+    "title": "Myanmar Missions",
+    "url": "https://tourism.gov.mm/en/myanmar-missions",
+    "domain": "tourism.gov.mm",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:07.584Z",
+    "query": "Myanmar consulate general Chiang Mai services"
+  },
+  {
+    "topic": "myanmar-consulates-thailand",
+    "title": "Information on Consular Services for Myanmar Citizens",
+    "url": "https://www.mofa.gov.mm/information-on-consular-services-for-myanmar-citizens/",
+    "domain": "www.mofa.gov.mm",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:07.584Z",
+    "query": "Myanmar consulate general Chiang Mai services"
+  },
+  {
+    "topic": "myanmar-consulates-thailand",
+    "title": "Myanmar consulates in Thailand — Myanmar Ministry of Foreign Affairs",
+    "url": "https://www.mofa.gov.mm/%e1%80%99%e1%80%bc%e1%80%94%e1%80%ba%e1%80%99%e1%80%ac%e1%80%80%e1%80%b1%e1%80%ac%e1%80%84%e1%80%ba%e1%80%85%e1%80%85%e1%80%ba%e1%80%9d%e1%80%94%e1%80%ba%e1%80%81%e1%80%bb%e1%80%af%e1%80%95-19/",
+    "domain": "www.mofa.gov.mm",
+    "publishedDate": "2024-05-14T06:04:24.000Z",
+    "fetchedAt": "2026-12-30T10:28:44.056Z",
+    "query": "မြန်မာ ကောင်စစ်ဝန်ချုပ်ရုံး ချင်းမိုင် ရနောင်း မဲဆောက်",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "myanmar-consulates-thailand",
+    "title": "Myanmar consulates in Thailand — Myanmar Ministry of Foreign Affairs",
+    "url": "https://www.mofa.gov.mm/%e1%80%99%e1%80%bc%e1%80%94%e1%80%ba%e1%80%99%e1%80%ac%e1%80%80%e1%80%b1%e1%80%ac%e1%80%84%e1%80%ba%e1%80%85%e1%80%85%e1%80%ba%e1%80%9d%e1%80%94%e1%80%ba%e1%80%81%e1%80%bb%e1%80%af%e1%80%95-34/",
+    "domain": "www.mofa.gov.mm",
+    "publishedDate": "2025-09-23T09:48:40.000Z",
+    "fetchedAt": "2026-12-30T10:28:44.056Z",
+    "query": "မြန်မာ ကောင်စစ်ဝန်ချုပ်ရုံး ချင်းမိုင် ရနောင်း မဲဆောက်",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "myanmar-consulates-thailand",
+    "title": "CONSULAR LIST",
+    "url": "https://image.mfa.go.th/mfa/0/mkKfL2iULZ/dip_list/Diplomatic_and_Consular_List_as_of_May_2026.pdf",
+    "domain": "image.mfa.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:08.209Z",
+    "query": "Myanmar missions consulates in Thailand addresses labour offices"
+  },
+  {
+    "topic": "myanmar-consulates-thailand",
+    "title": "Myanmar consulates in Thailand — Thailand Ministry of Foreign Affairs",
+    "url": "https://consular.mfa.go.th/th/content/18-9-69-06",
+    "domain": "consular.mfa.go.th",
+    "publishedDate": "2026-09-18T16:09:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:07.584Z",
+    "query": "Myanmar consulate general Chiang Mai services",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "pre-departure",
+    "title": "Migrant Information Note",
+    "url": "https://thailand.iom.int/sites/g/files/tmzbdl1371/files/documents/Migration%2BInformation%2B25%2BENG.pdf",
+    "domain": "thailand.iom.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:08.460Z",
+    "query": "Myanmar workers preparing to travel to Thailand documents checklist"
+  },
+  {
+    "topic": "pre-departure",
+    "title": "Travel smart - Work smart: A guide for migrant workers in Thailand",
+    "url": "https://www.ilo.org/publications/travel-smart-work-smart-guide-migrant-workers-thailand",
+    "domain": "www.ilo.org",
+    "publishedDate": "2014-06-25T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:43.990Z",
+    "query": "guide for Myanmar workers before leaving for Thailand IOM ILO"
+  },
+  {
+    "topic": "pre-departure",
+    "title": "Preparing to leave Myanmar — Myanmar Ministry of Labour",
+    "url": "https://www.mol.gov.mm/%E1%80%91%E1%80%AD%E1%80%AF%E1%80%84%E1%80%BA%E1%80%B8%E1%80%94%E1%80%AD%E1%80%AF%E1%80%84%E1%80%BA%E1%80%84%E1%80%B6%E1%80%9E%E1%80%AD%E1%80%AF%E1%80%B7-mou-%E1%80%85%E1%80%94%E1%80%85%E1%80%BA/",
+    "domain": "www.mol.gov.mm",
+    "publishedDate": "2023-07-04T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:44.081Z",
+    "query": "Myanmar overseas workers pre-departure orientation course Ministry of Labour",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "pre-departure",
+    "title": "Preparing to leave Myanmar — Myanmar Ministry of Labour",
+    "url": "https://www.mol.gov.mm/%e1%80%a1%e1%80%9c%e1%80%af%e1%80%95%e1%80%ba%e1%80%9b%e1%80%be%e1%80%84%e1%80%ba%e1%80%a1%e1%80%9c%e1%80%af%e1%80%95%e1%80%ba%e1%80%9e%e1%80%99%e1%80%ac%e1%80%b8-%e1%80%9e%e1%80%98%e1%80%b1%e1%80%ac/",
+    "domain": "www.mol.gov.mm",
+    "publishedDate": "2023-09-08T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:44.081Z",
+    "query": "Myanmar overseas workers pre-departure orientation course Ministry of Labour",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "pre-departure",
+    "title": "Preparing to leave Myanmar — International Labour Organization",
+    "url": "https://www.ilo.org/media/288281/download",
+    "domain": "www.ilo.org",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:08.342Z",
+    "query": "Myanmar pre-departure orientation training overseas workers",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "pre-departure",
+    "title": "Infosheet_PROMISE_A4",
+    "url": "https://thailand.iom.int/sites/g/files/tmzbdl1371/files/documents/IOM%20Thailand%20-%20PROMISE%20programme.pdf",
+    "domain": "thailand.iom.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:08.918Z",
+    "query": "IOM ILO pre-departure information Myanmar migrant workers Thailand"
+  },
+  {
+    "topic": "pre-departure",
+    "title": "Preparing to leave Myanmar — International Labour Organization",
+    "url": "https://www.ilo.org/publications/travel-smart-work-smart-%E2%80%98smart-guide%E2%80%99-migrant-workers-thailand-second",
+    "domain": "www.ilo.org",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:43.990Z",
+    "query": "guide for Myanmar workers before leaving for Thailand IOM ILO",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "pre-departure",
+    "title": "Preparing to leave Myanmar — Myanmar Ministry of Information",
+    "url": "https://moi.gov.mm/index.php/announcements/60298",
+    "domain": "moi.gov.mm",
+    "publishedDate": "2024-08-15T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:08.777Z",
+    "query": "Myanmar medical examination overseas workers before departure",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "official-remittances",
+    "title": "List of Remittance Business Licensees — Central Bank of Myanmar",
+    "url": "https://www.cbm.gov.mm/content/6049",
+    "domain": "www.cbm.gov.mm",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:09.032Z",
+    "query": "Central Bank of Myanmar licensed remittance businesses"
+  },
+  {
+    "topic": "official-remittances",
+    "title": "Criteria for Remittance Business Licence | Central Bank of Myanmar",
+    "url": "https://www.cbm.gov.mm/content/5574",
+    "domain": "www.cbm.gov.mm",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:09.032Z",
+    "query": "Central Bank of Myanmar licensed remittance businesses"
+  },
+  {
+    "topic": "official-remittances",
+    "title": "IOM Thailand:",
+    "url": "https://thailand.iom.int/sites/g/files/tmzbdl1371/files/documents/2025-01/iom-thailand-cross-border-remittances_15.01.2025.pdf",
+    "domain": "thailand.iom.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:08.780Z",
+    "query": "Myanmar overseas workers remit money official banking channels"
+  },
+  {
+    "topic": "official-remittances",
+    "title": "Cross-Border Payment",
+    "url": "https://www.bot.or.th/en/financial-innovation/digital-finance/digital-payment/cross-border-payment.html",
+    "domain": "www.bot.or.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:44.548Z",
+    "query": "foreign workers Thailand transfer money abroad bank international remittance"
+  },
+  {
+    "topic": "official-remittances",
+    "title": "Clause 2amended by the Notice of Competent Officer Re: Rules and Practices regarding the Undertaking of Authorized Money Transfer Agent (No.3)",
+    "url": "https://www.bot.or.th/content/dam/bot/documents/en/our-roles/financial-markets/foreign-exchange-regulations/laws-and-regulations/E_BOTMT.pdf",
+    "domain": "www.bot.or.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:44.548Z",
+    "query": "foreign workers Thailand transfer money abroad bank international remittance"
+  },
+  {
+    "topic": "official-remittances",
+    "title": "NORMES-240911-003",
+    "url": "https://www.ilo.org/sites/default/files/2024-10/GB352-INS-11-%5BNORMES-240911-003%5D-Web-EN.pdf",
+    "domain": "www.ilo.org",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:08.780Z",
+    "query": "Myanmar overseas workers remit money official banking channels"
+  },
+  {
+    "topic": "official-remittances",
+    "title": "Migrant workers’ remittances: Cambodia, Lao PDR and Myanmar",
+    "url": "https://www.ilo.org/media/341531/download",
+    "domain": "www.ilo.org",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:08.780Z",
+    "query": "Myanmar overseas workers remit money official banking channels"
+  },
+  {
+    "topic": "official-remittances",
+    "title": "Authorized Money Transfer Agents",
+    "url": "https://www.bot.or.th/en/our-roles/financial-markets/foreign-exchange-regulations/foreign-exchange-business/authorized-money-transfer-agents.html",
+    "domain": "www.bot.or.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:44.548Z",
+    "query": "foreign workers Thailand transfer money abroad bank international remittance"
+  },
+  {
+    "topic": "official-remittances",
+    "title": "Sending money to Myanmar through banks — Central Bank of Myanmar",
+    "url": "https://www.cbm.gov.mm/gallery/photo/7251",
+    "domain": "www.cbm.gov.mm",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:09.032Z",
+    "query": "Central Bank of Myanmar licensed remittance businesses",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "official-remittances",
+    "title": "Sending money to Myanmar through banks — Central Bank of Myanmar",
+    "url": "https://www.cbm.gov.mm/my/content/6841",
+    "domain": "www.cbm.gov.mm",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:44.292Z",
+    "query": "နိုင်ငံရပ်ခြားရောက် မြန်မာအလုပ်သမားများ ဘဏ်စနစ်မှတစ်ဆင့် ငွေလွှဲခြင်း",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "ilo-iom-migration-guidance",
+    "title": "Labour Mobility and Human Development | IOM Myanmar",
+    "url": "https://myanmar.iom.int/labour-mobility-and-human-development",
+    "domain": "myanmar.iom.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:09.552Z",
+    "query": "IOM Myanmar information guide migrants rights"
+  },
+  {
+    "topic": "ilo-iom-migration-guidance",
+    "title": "Migrant Protection | IOM Myanmar, UN Migration",
+    "url": "https://myanmar.iom.int/migrant-protection",
+    "domain": "myanmar.iom.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:09.841Z",
+    "query": "IOM Myanmar preventing trafficking and irregular migration"
+  },
+  {
+    "topic": "ilo-iom-migration-guidance",
+    "title": "Migrant Worker Resource Centres in Myanmar TRIANGLE in ASEAN delivers assistance directly to migrant workers and their communities through a network of Migrant Worker Resource Centres (MRCs). These MRCs are managed…",
+    "url": "https://www.ilo.org/resource/migrant-worker-resource-centres-myanmar",
+    "domain": "www.ilo.org",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:09.371Z",
+    "query": "ILO migrant workers resource centre Thailand Myanmar"
+  },
+  {
+    "topic": "ilo-iom-migration-guidance",
+    "title": "IOM in Myanmar | International Organization for Migration",
+    "url": "https://myanmar.iom.int/iom-myanmar",
+    "domain": "myanmar.iom.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:09.841Z",
+    "query": "IOM Myanmar preventing trafficking and irregular migration"
+  },
+  {
+    "topic": "ilo-iom-migration-guidance",
+    "title": "IOM Myanmar Immigration and Border Management (revised)",
+    "url": "https://www.iom.int/sites/g/files/tmzbdl486/files/country/docs/myanmar/IOM-Myanmar-Factsheet-IBM.pdf",
+    "domain": "www.iom.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:09.841Z",
+    "query": "IOM Myanmar preventing trafficking and irregular migration"
+  },
+  {
+    "topic": "ilo-iom-migration-guidance",
+    "title": "Migrant Worker Resource Centres in Thailand",
+    "url": "https://www.ilo.org/resource/migrant-worker-resource-centres-thailand",
+    "domain": "www.ilo.org",
+    "publishedDate": "2018-05-25T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:09.371Z",
+    "query": "ILO migrant workers resource centre Thailand Myanmar"
+  },
+  {
+    "topic": "ilo-iom-migration-guidance",
+    "title": "IOM Myanmar Migrant Protection",
+    "url": "https://www.iom.int/sites/g/files/tmzbdl486/files/country/docs/myanmar/IOM-Myanmar-Factsheet-Migrant-Protection.pdf",
+    "domain": "www.iom.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:09.841Z",
+    "query": "IOM Myanmar preventing trafficking and irregular migration"
+  },
+  {
+    "topic": "ilo-iom-migration-guidance",
+    "title": "Travel smart - Work smart: A guide for migrant workers in Thailand",
+    "url": "https://www.ilo.org/publications/travel-smart-work-smart-guide-migrant-workers-thailand",
+    "domain": "www.ilo.org",
+    "publishedDate": "2014-06-25T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:09.422Z",
+    "query": "ILO IOM information for Myanmar migrant workers going to Thailand"
+  },
+  {
+    "topic": "ilo-iom-migration-guidance",
+    "title": "Thailand’s First Online Migrant Information Hub Unveiled",
+    "url": "https://thailand.iom.int/news/thailands-first-online-migrant-information-hub-unveiled",
+    "domain": "thailand.iom.int",
+    "publishedDate": "2020-10-10T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:09.422Z",
+    "query": "ILO IOM information for Myanmar migrant workers going to Thailand"
+  },
+  {
+    "topic": "ilo-iom-migration-guidance",
+    "title": "Overview - Migrant Protection",
+    "url": "https://myanmar.iom.int/resources/overview-migrant-protection",
+    "domain": "myanmar.iom.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:09.552Z",
+    "query": "IOM Myanmar information guide migrants rights"
+  },
+  {
+    "topic": "return-to-myanmar",
+    "title": "Public Handbook: Application for Re-Entry Permit to Return into the Kingdom",
+    "url": "https://tak.immigration.go.th/wp-content/uploads/2026/07/12-Public-Handbook-Application-for-Re-Entry-Permit-to-Return-into-the-Kingdom.pdf",
+    "domain": "tak.immigration.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:09.742Z",
+    "query": "Thailand migrant worker departure re-entry permit leaving temporarily"
+  },
+  {
+    "topic": "return-to-myanmar",
+    "title": "Public Handbook: The Application for Re-Entry Permit into the Kingdom",
+    "url": "https://immigration.go.th/citizen_manual/guid_en5.pdf",
+    "domain": "immigration.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:09.742Z",
+    "query": "Thailand migrant worker departure re-entry permit leaving temporarily"
+  },
+  {
+    "topic": "return-to-myanmar",
+    "title": "Returning to Myanmar — Myanmar Ministry of Labour",
+    "url": "https://www.mol.gov.mm/%e1%80%95%e1%80%bc%e1%80%8a%e1%80%ba%e1%80%95%e1%80%94%e1%80%ad%e1%80%af%e1%80%84%e1%80%ba%e1%80%84%e1%80%b6%e1%80%99%e1%80%bb%e1%80%ac%e1%80%b8%e1%80%90%e1%80%bd%e1%80%84%e1%80%ba-%e1%80%a1-2/",
+    "domain": "www.mol.gov.mm",
+    "publishedDate": "2026-04-28T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:09.919Z",
+    "query": "Myanmar migrant workers return home from Thailand procedures",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "return-to-myanmar",
+    "title": "Public Handbook: Application for Endorsement of Re-Entry Permit",
+    "url": "https://www.immigration.go.th/wp-content/uploads/2023/01/9-Public-Handbook-Application-for-Endorsement-of-Re-Entry-Permit.pdf",
+    "domain": "www.immigration.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:09.742Z",
+    "query": "Thailand migrant worker departure re-entry permit leaving temporarily"
+  },
+  {
+    "topic": "return-to-myanmar",
+    "title": "Effective return and reintegration of migrant workers",
+    "url": "https://www.ilo.org/sites/default/files/wcmsp5/groups/public/@asia/@ro-bangkok/@sro-bangkok/documents/publication/wcms_733917.pdf",
+    "domain": "www.ilo.org",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:09.919Z",
+    "query": "Myanmar migrant workers return home from Thailand procedures"
+  },
+  {
+    "topic": "return-to-myanmar",
+    "title": "Returning to Myanmar — Thailand Immigration Bureau",
+    "url": "https://bangkok.immigration.go.th/en/re-entry-permit/",
+    "domain": "bangkok.immigration.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:09.742Z",
+    "query": "Thailand migrant worker departure re-entry permit leaving temporarily",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "return-to-myanmar",
+    "title": "Rethinking Reintegration Support for Myanmar Trafficking Victims",
+    "url": "https://www.iom.int/news/rethinking-reintegration-support-myanmar-trafficking-victims",
+    "domain": "www.iom.int",
+    "publishedDate": "2014-08-29T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:09.859Z",
+    "query": "IOM assistance Myanmar returning migrants reintegration"
+  },
+  {
+    "topic": "return-to-myanmar",
+    "title": "Assisted Voluntary Return and Reintegration",
+    "url": "https://thailand.iom.int/assisted-voluntary-return-and-reintegration",
+    "domain": "thailand.iom.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:09.919Z",
+    "query": "Myanmar migrant workers return home from Thailand procedures"
+  },
+  {
+    "topic": "return-to-myanmar",
+    "title": "MOL Supports 4-Month Pregnant Worker Unemployed from COVID; Works with Myanmar Ambassador to Support Return Home",
+    "url": "https://www.mol.go.th/en/news/mol-supports-4-month-pregnant-worker-unemployed-from-covid-works-with-myanmar-ambassador-to-support-return-home",
+    "domain": "www.mol.go.th",
+    "publishedDate": "2020-05-14T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:09.919Z",
+    "query": "Myanmar migrant workers return home from Thailand procedures"
+  },
+  {
+    "topic": "return-to-myanmar",
+    "title": "The Endorsement",
+    "url": "https://bangkok.immigration.go.th/en/the-endorsement/",
+    "domain": "bangkok.immigration.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:09.742Z",
+    "query": "Thailand migrant worker departure re-entry permit leaving temporarily"
+  },
+  {
+    "topic": "birth-family-documents",
+    "title": "Synthesis of the Bali Process Civil Registration Assessment Toolkit: Pilot Projects in Pakistan, Thailand, and Việt Nam",
+    "url": "https://www.iom.int/sites/g/files/tmzbdl486/files/iscm/materials/synthesisofthebaliprocesscivilregistrationassessmenttoolkitpilotprojectsinpakistanthailandandviet-nam.pdf",
+    "domain": "www.iom.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:10.437Z",
+    "query": "Thailand civil registration foreign residents birth death marriage documents"
+  },
+  {
+    "topic": "birth-family-documents",
+    "title": "An Assessment of Access to Birth Registration among Migrant Children | UNICEF Thailand",
+    "url": "https://www.unicef.org/thailand/reports/assessment-access-birth-registration-among-migrant-children",
+    "domain": "www.unicef.org",
+    "publishedDate": "2021-06-01T12:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:10.154Z",
+    "query": "Thailand birth registration children of migrant parents"
+  },
+  {
+    "topic": "birth-family-documents",
+    "title": "Civil Registration Act B.E. 2534 (1991)",
+    "url": "https://multi.dopa.go.th/legal/assets/modules/news/uploads/eca52a9b28c62cace1a0ac045a8450fe603233e73be9f639787441378552789.pdf",
+    "domain": "multi.dopa.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:10.437Z",
+    "query": "Thailand civil registration foreign residents birth death marriage documents"
+  },
+  {
+    "topic": "birth-family-documents",
+    "title": "Birth registration and family documents — Thailand Department of Provincial Administration",
+    "url": "https://www.dopa.go.th/main/info2",
+    "domain": "www.dopa.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:10.437Z",
+    "query": "Thailand civil registration foreign residents birth death marriage documents",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "birth-family-documents",
+    "title": "No fees and no questions for being late - second phase of birth registration campaign in Myanmar begins",
+    "url": "https://www.unicef.org/myanmar/press-releases/no-fees-and-no-questions-being-late-second-phase-birth-registration-campaign-myanmar",
+    "domain": "www.unicef.org",
+    "publishedDate": "2018-06-04T11:04:11.000Z",
+    "fetchedAt": "2026-12-30T10:28:10.468Z",
+    "query": "Myanmar embassy birth certificate registration children abroad"
+  },
+  {
+    "topic": "birth-family-documents",
+    "title": "Breaking the Silence on Statelessness | UNICEF Thailand",
+    "url": "https://www.unicef.org/thailand/endstatelessness",
+    "domain": "www.unicef.org",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:10.154Z",
+    "query": "Thailand birth registration children of migrant parents"
+  },
+  {
+    "topic": "birth-family-documents",
+    "title": "Birth registration and family documents — UNICEF",
+    "url": "https://www.unicef.org/thailand/media/5941/file/Manual%20on%20Birth%20Registration%20and%20Procedures%20on%20Facilitating%20the%20Right%20to%20a%20Thai%20Nationality.pdf",
+    "domain": "www.unicef.org",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:10.154Z",
+    "query": "Thailand birth registration children of migrant parents",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "birth-family-documents",
+    "title": "Birth registration and family documents — Thailand Department of Provincial Administration",
+    "url": "https://www.dopa.go.th/public_service/service_guide391/view430",
+    "domain": "www.dopa.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:10.437Z",
+    "query": "Thailand civil registration foreign residents birth death marriage documents",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "workplace-injury",
+    "title": "Labour rights in the fishing and seafood processing sectors This brochure provides information about the key labour rights and social protections for migrant workers in Thailand’s fishing and seafood processing…",
+    "url": "https://www.ilo.org/publications/labour-rights-fishing-and-seafood-processing-sectors",
+    "domain": "www.ilo.org",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:11.018Z",
+    "query": "ILO migrant workers fishing seafood construction Thailand working conditions"
+  },
+  {
+    "topic": "workplace-injury",
+    "title": "Baseline research findings on fishers and seafood workers in Thailand The ILO Ship to Shore Rights Project (funded by the European Union) assessed working conditions in the fishing and seafood industry in Thailand.…",
+    "url": "https://www.ilo.org/publications/baseline-research-findings-fishers-and-seafood-workers-thailand",
+    "domain": "www.ilo.org",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:11.018Z",
+    "query": "ILO migrant workers fishing seafood construction Thailand working conditions"
+  },
+  {
+    "topic": "workplace-injury",
+    "title": "SOCIAL PROTECTION",
+    "url": "https://thailand.iom.int/sites/g/files/tmzbdl1371/files/documents/IOM%20Info%20sheet_Joint%20SDG%20Programme.pdf",
+    "domain": "thailand.iom.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:10.293Z",
+    "query": "Thailand workmen compensation fund workplace injury migrant workers"
+  },
+  {
+    "topic": "workplace-injury",
+    "title": "Workplace injuries and conditions — Thailand Department of Labour Protection and Welfare",
+    "url": "https://osh.labour.go.th/%E0%B9%81%E0%B8%A3%E0%B8%87%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%95%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%94%E0%B9%89%E0%B8%B2%E0%B8%A7/",
+    "domain": "osh.labour.go.th",
+    "publishedDate": "2026-02-22T03:06:30.000Z",
+    "fetchedAt": "2026-12-30T10:28:10.754Z",
+    "query": "Thailand occupational health and safety migrant workers",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "workplace-injury",
+    "title": "Workplace injuries and conditions — International Labour Organization",
+    "url": "https://www.ilo.org/publications/work-improvement-migrant-workers-and-their-employers-wimwe",
+    "domain": "www.ilo.org",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:10.754Z",
+    "query": "Thailand occupational health and safety migrant workers",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "workplace-injury",
+    "title": "0922 TT&contents",
+    "url": "https://www.ilo.org/sites/default/files/wcmsp5/groups/public/@asia/@ro-bangkok/@ilo-jakarta/documents/publication/wcms_428982.pdf",
+    "domain": "www.ilo.org",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:10.293Z",
+    "query": "Thailand workmen compensation fund workplace injury migrant workers"
+  },
+  {
+    "topic": "workplace-injury",
+    "title": "Workplace injuries and conditions — International Labour Organization",
+    "url": "https://www.ilo.org/resource/news/empowering-thai-employers-champion-migrant-workers%E2%80%99-rights-and-protection",
+    "domain": "www.ilo.org",
+    "publishedDate": "2025-12-19T07:04:23.000Z",
+    "fetchedAt": "2026-12-30T10:28:10.754Z",
+    "query": "Thailand occupational health and safety migrant workers",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "workplace-injury",
+    "title": "High rise, low pay",
+    "url": "https://www.ilo.org/sites/default/files/wcmsp5/groups/public/%40asia/%40ro-bangkok/%40sro-bangkok/documents/publication/wcms_537743.pdf",
+    "domain": "www.ilo.org",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:11.018Z",
+    "query": "ILO migrant workers fishing seafood construction Thailand working conditions"
+  },
+  {
+    "topic": "women-vulnerable-workers",
+    "title": "Violence against Women Service Directory for Women Migrant Workers in the ASEAN region | UN Women – Asia-Pacific",
+    "url": "https://asiapacific.unwomen.org/en/digital-library/publications/2020/09/service-directory-for-women-migrant-workers-in-the-asean-region",
+    "domain": "asiapacific.unwomen.org",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:10.759Z",
+    "query": "Thailand support services women migrant workers violence"
+  },
+  {
+    "topic": "women-vulnerable-workers",
+    "title": "Domestic workers in Thailand deserve decent work Marking the 15th anniversary of the Domestic Workers Convention, Xiaoyan Qian International Labour Organization Country Director for Thailand, Cambodia and Lao Peoples…",
+    "url": "https://www.ilo.org/resource/article/domestic-workers-thailand-deserve-decent-work",
+    "domain": "www.ilo.org",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:11.047Z",
+    "query": "Thailand domestic workers migrant rights protection"
+  },
+  {
+    "topic": "women-vulnerable-workers",
+    "title": "Thailand's Department of Labour Protection and Welfare strengthens protection of women domestic workers",
+    "url": "https://www.ilo.org/resource/news/thailands-department-labour-protection-and-welfare-strengthens-protection",
+    "domain": "www.ilo.org",
+    "publishedDate": "2025-09-11T09:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:11.437Z",
+    "query": "Myanmar women migrant workers maternity rights Thailand"
+  },
+  {
+    "topic": "women-vulnerable-workers",
+    "title": "Study on the impact of protective policies for Myanmar migrant domestic workers in Thailand and Singapore",
+    "url": "https://asiapacific.unwomen.org/sites/default/files/Field%20Office%20ESEAsia/Docs/Publications/2018/04/mig-DW-Research_English-r02x.pdf",
+    "domain": "asiapacific.unwomen.org",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:11.437Z",
+    "query": "Myanmar women migrant workers maternity rights Thailand"
+  },
+  {
+    "topic": "women-vulnerable-workers",
+    "title": "Strengthening migrant women’s voices and responses to gender-based violence in Thailand",
+    "url": "https://www.ilo.org/resource/news/strengthening-migrant-women%E2%80%99s-voices-and-responses-gender-based-violence",
+    "domain": "www.ilo.org",
+    "publishedDate": "2026-12-11T04:19:38.000Z",
+    "fetchedAt": "2026-12-30T10:28:10.759Z",
+    "query": "Thailand support services women migrant workers violence"
+  },
+  {
+    "topic": "women-vulnerable-workers",
+    "title": "New rights for domestic workers in Thailand",
+    "url": "https://www.ilo.org/resource/article/new-rights-domestic-workers-thailand",
+    "domain": "www.ilo.org",
+    "publishedDate": "2024-08-09T07:29:05.000Z",
+    "fetchedAt": "2026-12-30T10:28:11.047Z",
+    "query": "Thailand domestic workers migrant rights protection"
+  },
+  {
+    "topic": "women-vulnerable-workers",
+    "title": "Thailand pilots strategic compliance planning to strengthen protection for domestic workers",
+    "url": "https://www.ilo.org/resource/news/thailand-pilots-strategic-compliance-planning-strengthen-protection",
+    "domain": "www.ilo.org",
+    "publishedDate": "2026-06-01T10:16:45.000Z",
+    "fetchedAt": "2026-12-30T10:28:11.047Z",
+    "query": "Thailand domestic workers migrant rights protection"
+  },
+  {
+    "topic": "women-vulnerable-workers",
+    "title": "Towards a Better Life: Enhancing Social Protection for Migrant",
+    "url": "https://thailand.iom.int/stories/towards-better-life-enhancing-social-protection-migrant-domestic-workers-thailand",
+    "domain": "thailand.iom.int",
+    "publishedDate": "2021-01-19T16:34:58.000Z",
+    "fetchedAt": "2026-12-30T10:28:11.437Z",
+    "query": "Myanmar women migrant workers maternity rights Thailand"
+  },
+  {
+    "topic": "women-vulnerable-workers",
+    "title": "2024 Thai Regulations on Domestic Work: Are you following the law?",
+    "url": "https://www.ilo.org/resource/article/2024-thai-regulations-domestic-work-are-you-following-law",
+    "domain": "www.ilo.org",
+    "publishedDate": "2024-07-08T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:11.047Z",
+    "query": "Thailand domestic workers migrant rights protection"
+  },
+  {
+    "topic": "women-vulnerable-workers",
+    "title": "RESEARCH ON BARRIERS AND OPPORTUNITIES TO IMPROVING OUTCOMES FOR WOMEN MIGRANT WORKERS THROUGH SKILLS DEVELOPMENT IN THAILAND",
+    "url": "https://asiapacific.unwomen.org/sites/default/files/Field%20Office%20ESEAsia/Docs/Publications/2021/12/Research%20on%20Barriers%20and%20Opportunities%20to%20Improving%20Outcomes%20July%2023%20Final.pdf",
+    "domain": "asiapacific.unwomen.org",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:11.437Z",
+    "query": "Myanmar women migrant workers maternity rights Thailand"
+  },
+  {
+    "topic": "trafficking-protection",
+    "title": "Migrant Protection | IOM Myanmar, UN Migration",
+    "url": "https://myanmar.iom.int/migrant-protection",
+    "domain": "myanmar.iom.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:11.332Z",
+    "query": "Myanmar human trafficking hotline assistance overseas employment"
+  },
+  {
+    "topic": "trafficking-protection",
+    "title": "The Hidden Cost of a False Promise | Regional Office for Asia and the Pacific",
+    "url": "https://asiapacific.iom.int/stories/hidden-cost-false-promise",
+    "domain": "asiapacific.iom.int",
+    "publishedDate": "2026-07-29T04:14:16.000Z",
+    "fetchedAt": "2026-12-30T10:28:11.530Z",
+    "query": "IOM Myanmar online employment fraud victims assistance"
+  },
+  {
+    "topic": "trafficking-protection",
+    "title": "IOM Myanmar Migrant Protection",
+    "url": "https://www.iom.int/sites/g/files/tmzbdl486/files/country/docs/myanmar/IOM-Myanmar-Factsheet-Migrant-Protection.pdf",
+    "domain": "www.iom.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:11.332Z",
+    "query": "Myanmar human trafficking hotline assistance overseas employment"
+  },
+  {
+    "topic": "trafficking-protection",
+    "title": "Trafficking Victim Identification and Referral for Assistance Training Manual",
+    "url": "https://thailand.iom.int/sites/g/files/tmzbdl1371/files/documents/2024-03/trafficking-victim-identification-and-referral-for-assistance-training-manual-en.pdf",
+    "domain": "thailand.iom.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:11.723Z",
+    "query": "Thailand anti human trafficking migrant workers assistance hotline"
+  },
+  {
+    "topic": "trafficking-protection",
+    "title": "Closing the Migration-Trafficking Protection Gap: Policy Coherence in Myanmar",
+    "url": "https://www.ilo.org/sites/default/files/wcmsp5/groups/public/@asia/@ro-bangkok/@ilo-yangon/documents/publication/wcms_792229.pdf",
+    "domain": "www.ilo.org",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:11.332Z",
+    "query": "Myanmar human trafficking hotline assistance overseas employment"
+  },
+  {
+    "topic": "trafficking-protection",
+    "title": "Recognising exploitation and getting help — Thailand Ministry of Labour",
+    "url": "https://www.mol.go.th/en/news/labour-minister-urges-thai-workers-not-to-fall-for-fake-high-income-overseas-jobs-warns-of-human-trafficking-risks-and-online-scam-syndicates",
+    "domain": "www.mol.go.th",
+    "publishedDate": "2025-11-08T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:11.723Z",
+    "query": "Thailand anti human trafficking migrant workers assistance hotline",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "trafficking-protection",
+    "title": "Recognising exploitation and getting help — International Organization for Migration",
+    "url": "https://asiapacific.iom.int/sites/g/files/tmzbdl671/files/documents/2024-07/iom-southeast-asia-trafficking-for-forced-criminality-update_december-2023_-final.pdf",
+    "domain": "asiapacific.iom.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:11.530Z",
+    "query": "IOM Myanmar online employment fraud victims assistance",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "trafficking-protection",
+    "title": "Recognising exploitation and getting help — International Organization for Migration",
+    "url": "https://thailand.iom.int/sites/g/files/tmzbdl1371/files/documents/2023-08/08.03-nrm-handbook_en.pdf",
+    "domain": "thailand.iom.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:11.723Z",
+    "query": "Thailand anti human trafficking migrant workers assistance hotline",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "trafficking-protection",
+    "title": "Recognising exploitation and getting help — Thailand Ministry of Labour",
+    "url": "https://ccpl.mol.go.th/",
+    "domain": "ccpl.mol.go.th",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:11.723Z",
+    "query": "Thailand anti human trafficking migrant workers assistance hotline",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "myanmar-health-and-support",
+    "title": "WHO Myanmar | World Health Organization",
+    "url": "https://www.who.int/myanmar",
+    "domain": "www.who.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:11.964Z",
+    "query": "Myanmar health services disease prevention WHO information for people"
+  },
+  {
+    "topic": "myanmar-health-and-support",
+    "title": "Myanmar: WHO and UNICEF estimates of immunization coverage: 2025 revision",
+    "url": "https://data.unicef.org/wp-content/uploads/cp/immunisation/wuenic_mmr.pdf",
+    "domain": "data.unicef.org",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:12.077Z",
+    "query": "Myanmar children vaccination education UNICEF information"
+  },
+  {
+    "topic": "myanmar-health-and-support",
+    "title": "Myanmar | World Food Programme",
+    "url": "https://www.wfp.org/countries/myanmar",
+    "domain": "www.wfp.org",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:12.117Z",
+    "query": "Myanmar food assistance humanitarian support WFP UNHCR IOM"
+  },
+  {
+    "topic": "myanmar-health-and-support",
+    "title": "Injury prevention and rabies",
+    "url": "https://www.who.int/myanmar/activities/injury-prevention-and-rabies",
+    "domain": "www.who.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:11.964Z",
+    "query": "Myanmar health services disease prevention WHO information for people"
+  },
+  {
+    "topic": "myanmar-health-and-support",
+    "title": "Health and nutrition | UNICEF Myanmar",
+    "url": "https://www.unicef.org/myanmar/health-and-nutrition",
+    "domain": "www.unicef.org",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:12.077Z",
+    "query": "Myanmar children vaccination education UNICEF information"
+  },
+  {
+    "topic": "myanmar-health-and-support",
+    "title": "Myanmar Crisis Response Plan 2026",
+    "url": "https://crisisresponse.iom.int/response/myanmar-crisis-response-plan-2026",
+    "domain": "crisisresponse.iom.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:12.117Z",
+    "query": "Myanmar food assistance humanitarian support WFP UNHCR IOM"
+  },
+  {
+    "topic": "myanmar-health-and-support",
+    "title": "Republic of Korea boosts food and nutrition assistance as millions more risk hunger in Myanmar | World Food Programme",
+    "url": "https://www.wfp.org/news/republic-korea-boosts-food-and-nutrition-assistance-millions-more-risk-hunger-myanmar",
+    "domain": "www.wfp.org",
+    "publishedDate": "2026-08-20T12:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:12.117Z",
+    "query": "Myanmar food assistance humanitarian support WFP UNHCR IOM"
+  },
+  {
+    "topic": "myanmar-health-and-support",
+    "title": "Monsoon V5 (A4 (Landscape))",
+    "url": "https://cdn.who.int/media/docs/default-source/searo/myanmar/documents/stay-safe-this-monsoon-with-tips-for-preventing-outbreak-diseases-(pamphlet).pdf?sfvrsn=367d7805_3",
+    "domain": "cdn.who.int",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:11.964Z",
+    "query": "Myanmar health services disease prevention WHO information for people"
+  },
+  {
+    "topic": "myanmar-health-and-support",
+    "title": "Country Office",
+    "url": "https://www.unicef.org/myanmar/media/14426/file/UNICEF-Myanmar-Humanitarian-Situation-Report-No-1-January-to-June-2026.pdf.pdf",
+    "domain": "www.unicef.org",
+    "publishedDate": null,
+    "fetchedAt": "2026-12-30T10:28:12.077Z",
+    "query": "Myanmar children vaccination education UNICEF information"
+  },
+  {
+    "topic": "myanmar-health-and-support",
+    "title": "Middle East crisis deepens hunger in Myanmar; EU responds with EUR 8 million for urgent relief | World Food Programme",
+    "url": "https://www.wfp.org/news/middle-east-crisis-deepens-hunger-myanmar-eu-responds-eur-8-million-urgent-relief",
+    "domain": "www.wfp.org",
+    "publishedDate": "2026-05-19T12:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:12.117Z",
+    "query": "Myanmar food assistance humanitarian support WFP UNHCR IOM"
+  }
+]
+;
+window.LIFT_OFFICIAL_NOTICES=[
+  {
+    "topic": "thai-healthcare",
+    "title": "Healthcare — Thailand Government Public Relations Department",
+    "url": "https://prd.go.th/main/article/26a11c5a-9721-4ee1-9590-2c061155b5a1",
+    "domain": "prd.go.th",
+    "publishedDate": "2026-12-25T12:52:17.000Z",
+    "fetchedAt": "2026-12-30T10:28:13.368Z",
+    "query": "Thailand health insurance migrant workers announcement Ministry of Public Health",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "ilo-iom-migration-guidance",
+    "title": "ILO calls for stronger protection of Myanmar migrant workers’ rights on International Migrants Day",
+    "url": "https://www.ilo.org/resource/news/ilo-calls-stronger-protection-myanmar-migrant-workers%E2%80%99-rights-international",
+    "domain": "www.ilo.org",
+    "publishedDate": "2026-12-18T01:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:14.967Z",
+    "query": "ILO IOM Myanmar workers Thailand news"
+  },
+  {
+    "topic": "thai-social-security",
+    "title": "Advancing social protection for migrant workers: ILO highlights progress in 2026",
+    "url": "https://www.ilo.org/resource/news/advancing-social-protection-migrant-workers-ilo-highlights-progress-2026",
+    "domain": "www.ilo.org",
+    "publishedDate": "2026-12-18T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:13.279Z",
+    "query": "Thailand social security announcement migrant workers"
+  },
+  {
+    "topic": "mou-recruitment",
+    "title": "ILO calls for strengthened implementation of labour standards to protect migrant workers",
+    "url": "https://www.ilo.org/resource/news/ilo-calls-strengthened-implementation-labour-standards-protect-migrant",
+    "domain": "www.ilo.org",
+    "publishedDate": "2026-12-18T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:29:58.307Z",
+    "query": "Myanmar workers to Thailand MOU new procedures"
+  },
+  {
+    "topic": "ilo-iom-migration-guidance",
+    "title": "Strengthening migrant women’s voices and responses to gender-based violence in Thailand",
+    "url": "https://www.ilo.org/resource/news/strengthening-migrant-women%E2%80%99s-voices-and-responses-gender-based-violence",
+    "domain": "www.ilo.org",
+    "publishedDate": "2026-12-11T04:19:38.000Z",
+    "fetchedAt": "2026-12-30T10:29:58.354Z",
+    "query": "IOM Thailand migrant workers information services"
+  },
+  {
+    "topic": "thai-visa-stay",
+    "title": "Visas and extending stay — Thailand Government Public Relations Department",
+    "url": "https://prd.go.th/main/article/c553821a-69df-4562-9582-7382c7f62bc8",
+    "domain": "prd.go.th",
+    "publishedDate": "2026-12-07T10:16:48.000Z",
+    "fetchedAt": "2026-12-30T10:28:12.817Z",
+    "query": "Thailand immigration announcement migrant workers extension of stay",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "mou-recruitment",
+    "title": "ILO welcomes ASEAN Declaration on fair, ethical and sustainable recruitment of migrant workers",
+    "url": "https://www.ilo.org/resource/news/ilo-welcomes-asean-declaration-fair-ethical-and-sustainable-recruitment",
+    "domain": "www.ilo.org",
+    "publishedDate": "2026-12-03T04:11:39.000Z",
+    "fetchedAt": "2026-12-30T10:29:58.307Z",
+    "query": "Myanmar workers to Thailand MOU new procedures"
+  },
+  {
+    "topic": "mou-recruitment",
+    "title": "MOU recruitment — Thailand Government Public Relations Department",
+    "url": "https://prd.go.th/main/article/9f78ea02-9878-417a-8c27-4c92e5935df8",
+    "domain": "prd.go.th",
+    "publishedDate": "2026-12-02T03:52:21.000Z",
+    "fetchedAt": "2026-12-30T10:28:12.655Z",
+    "query": "Thailand department of employment foreign workers registration extension",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "thai-work-permit",
+    "title": "Work permits and e-WorkPermit — Thailand Government Public Relations Department",
+    "url": "https://prd.go.th/main/article/96f41042-f3ae-4075-88da-000b1454b80e",
+    "domain": "prd.go.th",
+    "publishedDate": "2026-12-02T03:26:13.000Z",
+    "fetchedAt": "2026-12-30T10:28:12.288Z",
+    "query": "Thailand announcement e-WorkPermit foreign workers migrant workers",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "mou-recruitment",
+    "title": "MOU recruitment — Royal Thai Government",
+    "url": "https://www.thaigov.go.th/th/news/171914",
+    "domain": "www.thaigov.go.th",
+    "publishedDate": "2026-12-02T02:09:11.000Z",
+    "fetchedAt": "2026-12-30T10:28:12.655Z",
+    "query": "Thailand department of employment foreign workers registration extension",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "thai-work-permit",
+    "title": "Work permits and e-WorkPermit — Thailand Department of Labour Protection and Welfare",
+    "url": "https://chiangrai.labour.go.th/28-%E0%B8%99%E0%B8%B2%E0%B8%A2%E0%B8%88%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B9%88%E0%B8%B2%E0%B8%A3%E0%B8%B9%E0%B9%89-%E0%B8%A5%E0%B8%B9%E0%B8%81%E0%B8%88%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%84%E0%B8%A7%E0%B8%A3%E0%B8%A3%E0%B8%B9%E0%B9%89/893-%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%82%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%84%E0%B8%B3%E0%B8%A3%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%97%E0%B8%B8%E0%B8%81%E0%B8%82%E0%B9%8C-%E0%B8%84%E0%B8%A3-7",
+    "domain": "chiangrai.labour.go.th",
+    "publishedDate": "2026-11-26T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:29:57.364Z",
+    "query": "ประกาศ ต่ออายุใบอนุญาตทำงาน แรงงานต่างด้าว ชาวเมียนมา",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "thai-work-permit",
+    "title": "Work permits and e-WorkPermit — Thailand Government Public Relations Department",
+    "url": "https://prd.go.th/main/article/bac4325d-885c-450b-9dc3-53cf7cb3f495",
+    "domain": "prd.go.th",
+    "publishedDate": "2026-11-09T02:24:09.000Z",
+    "fetchedAt": "2026-12-30T10:28:12.288Z",
+    "query": "Thailand announcement e-WorkPermit foreign workers migrant workers",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "official-remittances",
+    "title": "Sending money to Myanmar through banks — Myanmar Ministry of Labour",
+    "url": "https://www.mol.gov.mm/%e1%80%a1%e1%80%9c%e1%80%af%e1%80%95%e1%80%ba%e1%80%9e%e1%80%99%e1%80%ac%e1%80%b8%e1%80%9d%e1%80%94%e1%80%ba%e1%80%80%e1%80%bc%e1%80%ae%e1%80%b8%e1%80%8c%e1%80%ac%e1%80%94%e1%81%8a-%e1%80%95-43/",
+    "domain": "www.mol.gov.mm",
+    "publishedDate": "2026-11-09T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:29:57.978Z",
+    "query": "နိုင်ငံခြားရောက် အလုပ်သမားများ ငွေလွှဲပေးပို့ရန် အသိပေးချက်",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "official-remittances",
+    "title": "Sending money to Myanmar through banks — Myanmar Ministry of Information",
+    "url": "https://www.moi.gov.mm/index.php/news/90041",
+    "domain": "www.moi.gov.mm",
+    "publishedDate": "2026-10-31T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:14.622Z",
+    "query": "Myanmar overseas workers remittance Thailand new notice",
+    "titleIsDescriptive": true
+  },
+  {
+    "topic": "thai-healthcare",
+    "title": "Strengthening border health through partnership: communities at the heart of resilient health systems",
+    "url": "https://www.who.int/thailand/news/feature-stories/detail/strengthening-border-health-through-partnership--communities-at-the-heart-of-resilient-health-systems",
+    "domain": "www.who.int",
+    "publishedDate": "2026-10-26T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T10:28:14.863Z",
+    "query": "Thailand Myanmar migrant children education health assistance"
+  },
+  {
+    "topic": "mou-recruitment",
+    "title": "ILO, Australia and Switzerland launch partnership for fair and effective labour migration in ASEAN",
+    "url": "https://www.ilo.org/resource/news/ilo-australia-and-switzerland-launch-partnership-fair-and-effective-labour-0",
+    "domain": "www.ilo.org",
+    "publishedDate": "2026-10-14T07:37:31.000Z",
+    "fetchedAt": "2026-12-30T10:29:58.307Z",
+    "query": "Myanmar workers to Thailand MOU new procedures"
+  },
+  {
+    "topic": "ilo-iom-migration-guidance",
+    "title": "TRIANGLE Partnerships factsheet",
+    "url": "https://www.ilo.org/resource/project-document/triangle-partnerships-factsheet",
+    "domain": "www.ilo.org",
+    "publishedDate": "2026-10-10T06:10:25.000Z",
+    "fetchedAt": "2026-12-30T10:29:58.354Z",
+    "query": "IOM Thailand migrant workers information services"
+  },
+  {
+    "topic": "ilo-iom-migration-guidance",
+    "title": "TRIANGLE Partnerships for Fair and Effective Labour Migration in ASEAN",
+    "url": "https://www.ilo.org/projects-and-partnerships/projects/triangle-partnerships-fair-and-effective-labour-migration-asean",
+    "domain": "www.ilo.org",
+    "publishedDate": "2026-10-02T06:28:25.000Z",
+    "fetchedAt": "2026-12-30T10:29:58.354Z",
+    "query": "IOM Thailand migrant workers information services"
+  }
+]
+;
+'use strict';
 const officialCopy=LiftOfficialSources.copy;
 let officialSourcesData=null;
 let officialNoticesData=null;
@@ -2150,7 +4860,7 @@ function officialMountHtml(kind){
  if(officialLoadState!=='ready')return `<section class="content-card official-sources"><h2>${LiftOfficialSources.escapeText(officialCopy.officialSources)}</h2><p class="dialog-note">${LiftOfficialSources.escapeText(officialCopy.loading)}</p></section>`;
  if(kind==='catalog')return LiftOfficialSources.renderCatalog(officialSourcesData,officialTopic,officialGuide);
  if(kind==='notices')return LiftOfficialSources.renderNotices(officialNoticesData,officialNoticeTopic);
- if(kind==='notices-preview')return LiftOfficialSources.renderNotices(officialNoticesData,'');
+ if(kind==='notices-preview')return LiftOfficialSources.renderNotices(officialNoticesData,officialNoticeTopic);
  if(LiftOfficialSources.guides.some(g=>g.id===kind))return LiftOfficialSources.renderGuide(kind,officialSourcesData);
  if(kind==='community-links'){
   return `<section class="content-card official-sources"><h2>${LiftOfficialSources.escapeText(officialCopy.officialSources)}</h2><div class="companion-secondary"><a href="#official-sources" data-official-guide="healthcare">${LiftOfficialSources.escapeText('Health and support')}</a><a href="#official-sources" data-official-guide="work">${LiftOfficialSources.escapeText('Work and earnings')}</a><a href="#notices">${LiftOfficialSources.escapeText(officialCopy.recentNotices)}</a></div></section>`;
@@ -2198,7 +4908,14 @@ route=function(){
 };
 
 document.addEventListener('change',event=>{
- if(event.target.id==='official-topic-filter'){officialTopic=event.target.value;if(officialTopic)officialGuide='';fillOfficialMounts();document.getElementById('official-topic-filter')?.focus();return;}
+ if(event.target.id==='official-topic-filter'){
+  const value=event.target.value;
+  if(value.startsWith('guide:')){officialGuide=value.slice(6);officialTopic='';}
+  else{officialTopic=value;officialGuide='';}
+  fillOfficialMounts();
+  document.getElementById('official-topic-filter')?.focus();
+  return;
+ }
  if(event.target.id==='official-notice-filter'){officialNoticeTopic=event.target.value;fillOfficialMounts();document.getElementById('official-notice-filter')?.focus();}
 });
 document.addEventListener('click',event=>{
@@ -2210,6 +4927,15 @@ document.addEventListener('click',event=>{
 
 async function loadOfficialData(){
  try{
+  const embeddedSources=typeof window!=='undefined'&&Array.isArray(window.LIFT_OFFICIAL_SOURCES)?window.LIFT_OFFICIAL_SOURCES:null;
+  const embeddedNotices=typeof window!=='undefined'&&Array.isArray(window.LIFT_OFFICIAL_NOTICES)?window.LIFT_OFFICIAL_NOTICES:null;
+  if(embeddedSources&&embeddedNotices){
+   officialSourcesData=embeddedSources;
+   officialNoticesData=embeddedNotices;
+   officialLoadState='ready';
+   fillOfficialMounts();
+   return;
+  }
   const responses=await Promise.all(officialPages.map(path=>fetch(path,{credentials:'same-origin'})));
   if(responses.some(r=>!r.ok))throw new Error('missing');
   const [sources,notices]=await Promise.all(responses.map(r=>r.json()));

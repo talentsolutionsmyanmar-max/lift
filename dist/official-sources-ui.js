@@ -13,7 +13,7 @@ function officialMountHtml(kind){
  if(officialLoadState!=='ready')return `<section class="content-card official-sources"><h2>${LiftOfficialSources.escapeText(officialCopy.officialSources)}</h2><p class="dialog-note">${LiftOfficialSources.escapeText(officialCopy.loading)}</p></section>`;
  if(kind==='catalog')return LiftOfficialSources.renderCatalog(officialSourcesData,officialTopic,officialGuide);
  if(kind==='notices')return LiftOfficialSources.renderNotices(officialNoticesData,officialNoticeTopic);
- if(kind==='notices-preview')return LiftOfficialSources.renderNotices(officialNoticesData,'');
+ if(kind==='notices-preview')return LiftOfficialSources.renderNotices(officialNoticesData,officialNoticeTopic);
  if(LiftOfficialSources.guides.some(g=>g.id===kind))return LiftOfficialSources.renderGuide(kind,officialSourcesData);
  if(kind==='community-links'){
   return `<section class="content-card official-sources"><h2>${LiftOfficialSources.escapeText(officialCopy.officialSources)}</h2><div class="companion-secondary"><a href="#official-sources" data-official-guide="healthcare">${LiftOfficialSources.escapeText('Health and support')}</a><a href="#official-sources" data-official-guide="work">${LiftOfficialSources.escapeText('Work and earnings')}</a><a href="#notices">${LiftOfficialSources.escapeText(officialCopy.recentNotices)}</a></div></section>`;
@@ -61,7 +61,14 @@ route=function(){
 };
 
 document.addEventListener('change',event=>{
- if(event.target.id==='official-topic-filter'){officialTopic=event.target.value;if(officialTopic)officialGuide='';fillOfficialMounts();document.getElementById('official-topic-filter')?.focus();return;}
+ if(event.target.id==='official-topic-filter'){
+  const value=event.target.value;
+  if(value.startsWith('guide:')){officialGuide=value.slice(6);officialTopic='';}
+  else{officialTopic=value;officialGuide='';}
+  fillOfficialMounts();
+  document.getElementById('official-topic-filter')?.focus();
+  return;
+ }
  if(event.target.id==='official-notice-filter'){officialNoticeTopic=event.target.value;fillOfficialMounts();document.getElementById('official-notice-filter')?.focus();}
 });
 document.addEventListener('click',event=>{
@@ -73,6 +80,15 @@ document.addEventListener('click',event=>{
 
 async function loadOfficialData(){
  try{
+  const embeddedSources=typeof window!=='undefined'&&Array.isArray(window.LIFT_OFFICIAL_SOURCES)?window.LIFT_OFFICIAL_SOURCES:null;
+  const embeddedNotices=typeof window!=='undefined'&&Array.isArray(window.LIFT_OFFICIAL_NOTICES)?window.LIFT_OFFICIAL_NOTICES:null;
+  if(embeddedSources&&embeddedNotices){
+   officialSourcesData=embeddedSources;
+   officialNoticesData=embeddedNotices;
+   officialLoadState='ready';
+   fillOfficialMounts();
+   return;
+  }
   const responses=await Promise.all(officialPages.map(path=>fetch(path,{credentials:'same-origin'})));
   if(responses.some(r=>!r.ok))throw new Error('missing');
   const [sources,notices]=await Promise.all(responses.map(r=>r.json()));

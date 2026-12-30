@@ -30,3 +30,8 @@ test('downloaded app preserves the native-language browser-translation guard',()
  assert.ok(html.includes('translate="no" class="notranslate"'));
  assert.ok(html.includes('<meta name="google" content="notranslate">'));
 });
+test('downloaded app embeds official source and notice JSON',()=>{
+ assert.ok(html.includes('window.LIFT_OFFICIAL_SOURCES='));
+ assert.ok(html.includes('window.LIFT_OFFICIAL_NOTICES='));
+ assert.ok(html.includes('https://'));
+});

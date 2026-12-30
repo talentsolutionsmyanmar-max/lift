@@ -183,7 +183,10 @@
 function renderCatalog(sources,selectedTopic,selectedGuide){
   const topicId=selectedTopic&&topics.some(t=>t.id===selectedTopic)?selectedTopic:'';
   const guideId=!topicId&&selectedGuide&&guides.some(g=>g.id===selectedGuide)?selectedGuide:'';
-  const options=['<option value="">'+escapeText(copy.allTopics)+'</option>'].concat(topics.map(t=>`<option value="${escapeText(t.id)}" ${t.id===topicId?'selected':''}>${escapeText(t.label)}</option>`)).join('');
+  const guide=guideId?guides.find(g=>g.id===guideId):null;
+  const options=['<option value="">'+escapeText(copy.allTopics)+'</option>']
+   .concat(guide?[`<option value="guide:${escapeText(guide.id)}" selected>${escapeText(guide.label)}</option>`]:[])
+   .concat(topics.map(t=>`<option value="${escapeText(t.id)}" ${t.id===topicId?'selected':''}>${escapeText(t.label)}</option>`)).join('');
   const shown=topicId?topics.filter(t=>t.id===topicId):guideId?topicsForGuide(guideId):topics;
   const headingNote=guideId?guides.find(g=>g.id===guideId).label:copy.browseTopics;
   const myanmarNote=guideId==='leaving'?`<p class="dialog-note" data-user-content>${escapeText(copy.myanmarSide)}</p>`:'';
