@@ -10,12 +10,16 @@ const now=new Date('2026-12-30T10:00:00Z');
 
 test('frontend allowlist matches topics.json and rejects lookalikes',()=>{
  assert.deepEqual(Object.keys(sources.officialDomains).sort(),Object.keys(topics.officialDomains).sort());
- assert.equal(sources.topics.length,31);
+ assert.deepEqual(sources.topics.map(t=>t.id),topics.topics.map(t=>t.id));
+ assert.ok(sources.topics.length>=70);
  assert.equal(sources.officialDomain('https://www.mol.go.th/x',sources.officialDomains),'mol.go.th');
  assert.equal(sources.officialDomain('https://evilmol.go.th/x',sources.officialDomains),null);
  assert.equal(sources.officialDomain('https://mol.go.th.evil.example/x',sources.officialDomains),null);
  assert.equal(sources.allowedHttpsUrl('http://www.mol.go.th/x'),null);
  assert.equal(sources.allowedHttpsUrl('javascript:alert(1)'),null);
+ assert.ok(sources.destinations.some(d=>d.id==='malaysia'));
+ assert.ok(sources.destinations.some(d=>d.id==='gulf'&&d.countries.includes('qatar')));
+ assert.equal(sources.officialDomains['mapfoundationcm.org'].kind,'ngo');
 });
 
 test('renders HTTPS allowlisted sources and notices, never the retrieval date',()=>{
@@ -62,7 +66,7 @@ test('notice topic filter and empty states stay local',()=>{
  assert.match(failed,/Official sources could not be loaded/);
  assert.match(failed,/The rest of Lift still works/);
  const ui=fs.readFileSync(path.join(__dirname,'../dist/official-sources-ui.js'),'utf8');
- assert.match(ui,/renderNotices\(officialNoticesData,officialNoticeTopic\)/);
+ assert.match(ui,/renderNotices\(officialNoticesData,officialNoticeTopic,undefined,officialDestination\)/);
 });
 
 test('committed JSON is HTTPS allowlisted and the browser never calls Exa',()=>{
@@ -110,6 +114,7 @@ test('topic labels stay English and the Myanmar-side note is not shown on the fu
  const all=sources.renderCatalog([],'','');
  assert.match(all,/data-user-content>Work permits and e-WorkPermit/);
  assert.match(all,/id="official-topic-filter" data-user-content/);
+ assert.match(all,/id="official-destination-filter"/);
  assert.doesNotMatch(all,/Information for people preparing in Myanmar/);
  const leaving=sources.renderCatalog([],'','leaving');
  assert.match(leaving,/Information for people preparing in Myanmar/);
@@ -117,4 +122,30 @@ test('topic labels stay English and the Myanmar-side note is not shown on the fu
  assert.match(leaving,/value="guide:leaving" selected/);
  assert.match(leaving,/<option value="">All topics<\/option>/);
  assert.doesNotMatch(leaving,/<option value="" selected>/);
+ const malaysia=sources.renderCatalog([],'','','malaysia');
+ assert.match(malaysia,/Work permits in Malaysia/);
+ assert.doesNotMatch(malaysia,/Work permits and e-WorkPermit/);
+ assert.match(malaysia,/value="malaysia" selected/);
+ const thailand=sources.renderCatalog([],'','','thailand');
+ assert.match(thailand,/ILO and IOM migration guidance/);
+ const myanmar=sources.renderCatalog([],'','','myanmar');
+ assert.match(myanmar,/ILO and IOM migration guidance/);
+ const ilo=sources.filterSources([{topic:'ilo-iom-migration-guidance',title:'IOM guide for workers',url:'https://www.iom.int/guide',publishedDate:'2026-12-01T00:00:00Z'}],'','thailand');
+ assert.equal(ilo.length,1);
+ const healthJapanGuide=sources.renderCatalog([],'','healthcare','japan','guide');
+ assert.match(healthJapanGuide,/Health and support in Myanmar/);
+ assert.doesNotMatch(healthJapanGuide,/value="japan" selected/);
+ assert.match(healthJapanGuide,/data-official-topic="thai-healthcare"/);
+ assert.doesNotMatch(healthJapanGuide,/data-official-topic="jp-ssw"/);
+ const healthJapanDest=sources.renderCatalog([],'','healthcare','japan','destination');
+ assert.match(healthJapanDest,/value="japan" selected/);
+ assert.match(healthJapanDest,/Specified Skilled Worker in Japan/);
+ assert.match(healthJapanDest,/data-official-topic="jp-ssw"/);
+ assert.doesNotMatch(healthJapanDest,/data-official-topic="thai-healthcare"/);
+ const ui=fs.readFileSync(path.join(__dirname,'../dist/official-sources-ui.js'),'utf8');
+ assert.match(ui,/closest\('a\[data-official-guide\]'\)/);
+ assert.match(ui,/officialPrefer='destination'/);
+ const ngo=sources.renderItems([{topic:'ngo-support-thailand',title:'Migrant worker help',url:'https://mapfoundationcm.org/a',domain:'mapfoundationcm.org',publishedDate:'2026-12-01T00:00:00Z',kind:'ngo',excerpt:'Help for Myanmar workers in Thailand.'}],'More');
+ assert.match(ngo,/NGO · /);
+ assert.match(ngo,/Help for Myanmar workers in Thailand/);
 });

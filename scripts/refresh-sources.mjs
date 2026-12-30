@@ -12,6 +12,150 @@ const NON_LATIN = /[^\p{Script=Latin}\p{Script=Common}\p{Script=Inherited}]/u;
 // Lift's user-facing copy avoids these words. Original source text is never rewritten into new advice.
 const AVOID = /\b(?:un)?safe(?:ty|ly|r|st)?\b|\b(?:il)?legal(?:ly|ity)?\b|\b(?:un)?verif(?:y|ied|ies|ying|ication|iable)\w*|\bscam\w*/i;
 
+export const COUNTRY_PRIORITY = {
+  thailand: 1,
+  malaysia: 2,
+  myanmar: 3,
+  singapore: 4,
+  japan: 5,
+  korea: 6,
+  uae: 7,
+  saudi: 7,
+  qatar: 7,
+  kuwait: 7,
+  oman: 7,
+  bahrain: 7
+};
+
+export const DEFAULT_SPEND_LIMITS = { dailyLimit: 18, cumulativeLimit: 2450 };
+
+export const COUNTRY_HOST = {
+  thailand: /(?:^|\.)(?:go\.th|or\.th)$/i,
+  malaysia: /(?:^|\.)gov\.my$/i,
+  singapore: /(?:^|\.)gov\.sg$/i,
+  japan: /(?:^|\.)go\.jp$/i,
+  korea: /(?:^|\.)(?:go\.kr|or\.kr)$/i,
+  uae: /(?:^|\.)(?:gov\.ae|u\.ae)$/i,
+  saudi: /(?:^|\.)gov\.sa$/i,
+  qatar: /(?:^|\.)gov\.qa$/i,
+  kuwait: /(?:^|\.)gov\.kw$/i,
+  oman: /(?:^|\.)gov\.om$/i,
+  bahrain: /(?:^|\.)gov\.bh$/i,
+  myanmar: /(?:^|\.)gov\.mm$/i
+};
+
+export function countryPublisher(host, country) {
+  const re = COUNTRY_HOST[country];
+  return Boolean(re && re.test(String(host || '').replace(/^www\./i, '')));
+}
+
+export const COUNTRY_MENTION = {
+  thailand: /thailand|\bthai\b|bangkok|chiang mai|ranong|mae sot|samut|pathum|nonthaburi|ထိုင်း|ประเทศไทย|ไทย/iu,
+  malaysia: /malaysia|\bkuala lumpur\b|selangor|johor|sabah|sarawak|penang|klang|မလေးရှား/iu,
+  singapore: /singapore|singaporean|s[’']pore|စင်္ကာပူ/iu,
+  japan: /japan|\bjapanese\b|tokyo|osaka|ဂျပန်/iu,
+  korea: /korea|\bkorean\b|seoul|\beps\b|ကိုရီးယား/iu,
+  uae: /united arab emirates|\buae\b|\bdubai\b|abu dhabi/iu,
+  saudi: /saudi|riyadh|\bksa\b/iu,
+  qatar: /qatar|doha/iu,
+  kuwait: /kuwait/iu,
+  oman: /\boman\b|muscat/iu,
+  bahrain: /bahrain|manama/iu,
+  myanmar: /myanmar|burm|မြန်မာ|พม่า|เมียน/iu
+};
+
+const SEARCH_CONTENTS = { highlights: true, text: true };
+
+export function publisherLabel(domains, key) {
+  const value = domains[key];
+  if (typeof value === 'string') return value;
+  if (value && typeof value === 'object' && typeof value.name === 'string') return value.name;
+  return key;
+}
+
+export function publisherKind(domains, key) {
+  const value = domains[key];
+  return value && typeof value === 'object' && value.kind === 'ngo' ? 'ngo' : 'official';
+}
+
+export function utcDay(date) {
+  return new Date(date).toISOString().slice(0, 10);
+}
+
+export function spendSnapshot(ledger, extra, limits, now = new Date()) {
+  const day = utcDay(now);
+  const daily = Number(ledger?.days?.[day] || 0) + extra;
+  const cumulative = Number(ledger?.cumulative || 0) + extra;
+  return {
+    day,
+    daily,
+    cumulative,
+    dailyLimit: limits.dailyLimit,
+    cumulativeLimit: limits.cumulativeLimit,
+    dailyExceeded: daily > limits.dailyLimit,
+    cumulativeExceeded: cumulative > limits.cumulativeLimit
+  };
+}
+
+export function persistSpend(spendPath, ledger, limits, stats, now = new Date()) {
+  const spent = Number(stats?.costDollars) || 0;
+  const calls = Number(stats?.calls) || 0;
+  if (spent <= 0 && calls <= 0) return ledger;
+  const next = applySpend(ledger, spent, now);
+  next.dailyLimit = limits.dailyLimit;
+  next.cumulativeLimit = limits.cumulativeLimit;
+  next.runs = [...(next.runs || []), {
+    at: now.toISOString(),
+    costDollars: spent,
+    calls,
+    stoppedReason: stats?.stoppedReason || null
+  }].slice(-14);
+  fs.mkdirSync(path.dirname(spendPath), { recursive: true });
+  fs.writeFileSync(spendPath, JSON.stringify(next, null, 2) + '\n');
+  return next;
+}
+
+export function topicCountries(topic) {
+  if (Array.isArray(topic?.countries) && topic.countries.length) return topic.countries;
+  return topic?.country ? [topic.country] : [];
+}
+
+export function applySpend(ledger, cost, now = new Date()) {
+  const day = utcDay(now);
+  const next = {
+    version: 1,
+    dailyLimit: ledger?.dailyLimit ?? DEFAULT_SPEND_LIMITS.dailyLimit,
+    cumulativeLimit: ledger?.cumulativeLimit ?? DEFAULT_SPEND_LIMITS.cumulativeLimit,
+    cumulative: Number(ledger?.cumulative || 0) + cost,
+    days: { ...(ledger?.days || {}) },
+    runs: Array.isArray(ledger?.runs) ? ledger.runs.slice(-13) : []
+  };
+  next.days[day] = Number(next.days[day] || 0) + cost;
+  const keepAfter = new Date(now.getTime() - 14 * DAY).toISOString().slice(0, 10);
+  for (const key of Object.keys(next.days)) {
+    if (key < keepAfter) delete next.days[key];
+  }
+  return next;
+}
+
+export function excerptFromResult(item, max = 280) {
+  const highlights = Array.isArray(item.highlights) ? item.highlights.filter(Boolean).join(' ') : '';
+  const text = typeof item.text === 'string' ? item.text : '';
+  const raw = decodeText(highlights || text);
+  if (!raw) return null;
+  const clipped = raw.length > max ? raw.slice(0, max).replace(/\s+\S*$/, '') + '…' : raw;
+  if (AVOID.test(clipped)) return null;
+  return clipped;
+}
+
+function logSpend(stats, limits, now, reason) {
+  const daily = Number(stats.dailySpend || 0);
+  const cumulative = Number(stats.cumulativeSpend || 0);
+  console.log(`Exa spend this run: ${Number(stats.costDollars).toFixed(6)}. Daily (UTC ${utcDay(now)}): ${daily.toFixed(6)} of ${limits.dailyLimit}. Cumulative: ${cumulative.toFixed(6)} of ${limits.cumulativeLimit}.`);
+  if (reason === 'daily-spend-limit') console.log('Daily Exa spend limit exceeded; stopping remaining searches.');
+  if (reason === 'cumulative-spend-limit') console.log('Cumulative Exa spend limit exceeded; stopping remaining searches.');
+}
+
 export function officialDomain(raw, domains) {
   let u;
   try { u = new URL(raw); } catch { return null; }
@@ -72,6 +216,11 @@ export function displayTitle(original, publisher, label) {
   return { title: short, titleIsDescriptive: false };
 }
 
+export function topicPriority(topic) {
+  if (Number.isInteger(topic?.priority)) return topic.priority;
+  return COUNTRY_PRIORITY[topic?.country] ?? 9;
+}
+
 export function buildJobs(config, now = new Date()) {
   const jobs = [];
   const domainsFor = group => {
@@ -83,30 +232,35 @@ export function buildJobs(config, now = new Date()) {
   const ids = new Set();
   for (const t of config.topics) {
     if (!t.id || ids.has(t.id)) throw new Error('Missing or duplicate topic id: ' + t.id);
+    if (!t.country || !COUNTRY_PRIORITY[t.country]) throw new Error('Topic is missing a destination country: ' + t.id);
     ids.add(t.id);
+    const priority = topicPriority(t);
     for (const entry of [...t.queries, ...(t.extraQueries || [])]) {
       const query = typeof entry === 'string' ? entry : entry.query;
       const domains = domainsFor(typeof entry === 'string' ? t.domainGroup : entry.domainGroup);
-      jobs.push({ kind: 'source', topic: t.id, query, domains, body: {
+      jobs.push({ kind: 'source', topic: t.id, country: t.country, priority, query, domains, body: {
         query, type: 'auto', numResults: config.search.numResults,
-        includeDomains: domains, contents: { highlights: true }
+        includeDomains: domains, contents: SEARCH_CONTENTS
       }});
     }
   }
   const start = new Date(now.getTime() - config.notices.days * DAY).toISOString();
   for (const n of config.notices.queries) {
     if (!ids.has(n.topic)) throw new Error('Unknown notice topic: ' + n.topic);
+    const topic = config.topics.find(t => t.id === n.topic);
     const domains = domainsFor(n.domainGroup);
-    jobs.push({ kind: 'notice', topic: n.topic, query: n.query, domains, body: {
+    jobs.push({ kind: 'notice', topic: n.topic, country: topic.country, priority: topicPriority(topic), query: n.query, domains, body: {
       query: n.query, type: 'auto', numResults: config.search.numResults,
       includeDomains: domains, startPublishedDate: start,
-      endPublishedDate: now.toISOString(), contents: { highlights: true }
+      endPublishedDate: now.toISOString(), contents: SEARCH_CONTENTS
     }});
   }
   if (!jobs.length) throw new Error('No queries configured');
-  if (!Number.isInteger(config.search.maxCalls) || config.search.maxCalls < jobs.length) {
-    throw new Error('Configured queries exceed search.maxCalls');
+  jobs.sort((a, b) => a.priority - b.priority || (a.kind === b.kind ? 0 : a.kind === 'source' ? -1 : 1));
+  if (!Number.isInteger(config.search.maxCalls) || config.search.maxCalls < 1) {
+    throw new Error('search.maxCalls must be a positive integer');
   }
+  if (jobs.length > config.search.maxCalls) jobs.length = config.search.maxCalls;
   for (const t of config.topics) if (t.match) new RegExp(t.match, 'iu');
   return jobs;
 }
@@ -137,8 +291,9 @@ export function generateFiles(config, batches, now = new Date()) {
       if (/[?&](?:layout=edit|action=edit|replytocom=)|\/(?:wp-login|wp-admin|feed|tag|author)(?:\/|$)/i.test(url)) { drop('non-content-page'); continue; }
       const original = decodeText(item.title);
       const highlights = Array.isArray(item.highlights) ? item.highlights.join('\n') : '';
+      const text = typeof item.text === 'string' ? item.text : '';
       const primary = original + '\n' + decoded(url).replace(/[-_/]+/g, ' ');
-      const evidence = primary + '\n' + highlights;
+      const evidence = primary + '\n' + highlights + '\n' + text;
       if (/\b(?:job vacancies|vacancy announcement|apply for this job|job openings|we are hiring)\b/i.test(original)) { drop('job-listing'); continue; }
       if (config.excludeTitle && new RegExp(config.excludeTitle, 'iu').test(original)) { drop('low-relevance'); continue; }
 
@@ -161,10 +316,12 @@ export function generateFiles(config, batches, now = new Date()) {
             else { drop('low-relevance'); continue; }
           }
         }
-        const regional = /myanmar|burm|thailand|myanmar|မြန်မာ|ไทย|เมียน|พม่า|\.go\.th|\.gov\.mm|bot\.or\.th/iu;
+        const regional = /myanmar|burm|thailand|malaysia|singapore|japan|korea|emirates|\buae\b|saudi|qatar|kuwait|\boman\b|bahrain|dubai|kuala lumpur|specified skilled|technical intern|\beps\b|မြန်မာ|ไทย|เมียน|พม่า|\.go\.th|\.gov\.mm|\.gov\.my|\.gov\.sg|\.go\.jp|\.go\.kr|\.gov\.ae|\.gov\.sa|\.gov\.qa|\.gov\.kw|\.gov\.om|\.gov\.bh|bot\.or\.th|qiwa\.sa/iu;
         if (!regional.test(evidence + '\n' + new URL(url).hostname)) { drop('different-region'); continue; }
+        const destRe = COUNTRY_MENTION[topic.country];
+        if (destRe && destRe.test(primary)) relevance += 1;
         if (/myanmar|burm|မြန်မာ|เมียน|พม่า/iu.test(primary)) relevance += 1;
-        if (/(?:^|\.)(?:go\.th|gov\.mm|or\.th)$/.test(new URL(url).hostname)) relevance += 0.5;
+        if (/(?:^|\.)(?:go\.th|gov\.mm|or\.th|gov\.my|gov\.sg|go\.jp|go\.kr|gov\.ae|gov\.sa|gov\.qa|gov\.kw|gov\.om|gov\.bh)$/.test(new URL(url).hostname)) relevance += 0.5;
         if (/china\.iom\.int|\/(?:zh|jp|ja|fr|kh|km|la|lo|ru|es|ar|de)\//iu.test(url)) { drop('different-language-or-region'); continue; }
         if (publishedDate && Date.parse(publishedDate) < now.getTime() - 5 * 365 * DAY) relevance -= 2;
         if (publishedDate && Date.parse(publishedDate) > now.getTime() - 365 * DAY) relevance += 1;
@@ -177,25 +334,36 @@ export function generateFiles(config, batches, now = new Date()) {
         const host = new URL(url).hostname;
         const isMyanmarHost = host.endsWith('.gov.mm');
         const myanmarMention = /myanmar|burm|မြန်မာ|พม่า|เมียน/iu;
-        const thailandMention = /thailand|\bthai\b|bangkok|chiang mai|ranong|mae sot|ထိုင်း|ประเทศไทย|ไทย/iu;
         const migration = /migrant|migrat|foreign workers?|foreign labou?r|overseas workers?|overseas employment|work.?permit|e.?workpermit|owic|passport|certificate of identity|\bpj\b|\bci\b|visa|immigra|remit|traffick|refugee|repatri|consul|embassy|แรงงานต่างด้าว|คนต่างด้าว|ใบอนุญาตทำงาน|แรงงานเมียนมา|แรงงานพม่า|ผู้ประกันตน|ပါ?စပို့|နိုင်ငံကူးလက်မှတ်|ပင်လယ်ရပ်ခြား|အလုပ်သမား|ပြည်ပ/iu;
-        if (!migration.test(noticeText)) { drop('notice-not-relevant'); continue; }
-        if (!migration.test(primary) && [...highlights.matchAll(new RegExp(migration.source,'giu'))].length < 2) { drop('notice-not-relevant'); continue; }
+        const generalNotice = topic.noticeAudience === 'general';
+        if (!generalNotice) {
+          if (!migration.test(noticeText)) { drop('notice-not-relevant'); continue; }
+          if (!migration.test(primary) && [...highlights.matchAll(new RegExp(migration.source,'giu'))].length < 2) { drop('notice-not-relevant'); continue; }
+        }
 
         if (config.notices.excludeTitle && new RegExp(config.notices.excludeTitle, 'iu').test(original)) { drop('notice-not-actionable'); continue; }
-        const otherDestination = /\b(?:malaysia|singapore|japan|korea|qatar|china|russia|india|riyadh|saudi|kuwait|uae)\b|s[’']pore/iu;
-        if (otherDestination.test(original) && !thailandMention.test(original)) { drop('different-region'); continue; }
+        const destRe = COUNTRY_MENTION[topic.country];
+        let otherDestination = false;
+        for (const [id, re] of Object.entries(COUNTRY_MENTION)) {
+          if (id === topic.country || id === 'myanmar') continue;
+          if (re.test(original) && destRe && !destRe.test(original) && !myanmarMention.test(original)) {
+            otherDestination = true;
+            break;
+          }
+        }
+        if (otherDestination) { drop('different-region'); continue; }
         const actionable = /announc|notice|notif|extend|extension|extend|renew|register|registra|deadline|require|rule|regulation|resolution|approv|measures|apply|application|service|assistance|support|rights|protection|warning|procedure|minimum wage|social security|health insurance|hotline|repatri|return|vaccin|outbreak|ประกาศ|แจ้ง|เตือน|ขยาย|ต่ออายุ|อนุญาต|ลงทะเบียน|สิทธิ|ค่าจ้าง|แจ้งเตือน|มาตรการ|บริการ|ช่วยเหลือ|ကြေညာ|အသိပေး|သတိပေး|လျှောက်|သက်တမ်း|ထုတ်ပေး|ပေးပို့|ခွင့်/iu;
         if (!actionable.test(noticeText)) { drop('notice-not-actionable'); continue; }
         let relevant=false;
-        if(job.topic==='myanmar-health-and-support'){
-          relevant=myanmarMention.test(primary);
+        if(generalNotice){
+          relevant=myanmarMention.test(primary) || (destRe && destRe.test(noticeText)) || countryPublisher(host, topic.country);
+        }else if(topic.country==='myanmar'){
+          relevant=myanmarMention.test(primary) || /nationwide public|passport renewal|owic|နိုင်ငံကူးလက်မှတ်|ပင်လယ်ရပ်ခြား|overseas worker|overseas employment|remit/iu.test(primary);
         }else if(isMyanmarHost){
-          relevant=thailandMention.test(noticeText) || /nationwide public|passport renewal|owic|နိုင်ငံကူးလက်မှတ်|ပင်လယ်ရပ်ခြား|overseas worker|overseas employment|remit/iu.test(primary);
-          // Drop notices specifically about another destination unless they also concern Thailand.
-          if(/malaysia|singapore|japan|korea|qatar|china|russia|india|malaysia/iu.test(original) && !thailandMention.test(original)) relevant=false;
+          relevant=(destRe && destRe.test(noticeText)) || /nationwide public|passport renewal|owic|နိုင်ငံကူးလက်မှတ်|ပင်လယ်ရပ်ခြား|overseas worker|overseas employment|remit/iu.test(primary);
         }else{
           relevant=myanmarMention.test(noticeText) ||
+            (destRe && destRe.test(primary) && migration.test(noticeText)) ||
             /migrant workers?|migrants?|foreign workers?|foreign labou?r|work.?permits?|e.?workpermit|แรงงานต่างด้าว|คนต่างด้าว|ใบอนุญาตทำงาน/iu.test(primary);
         }
         if(!relevant){drop('notice-not-relevant');continue;}
@@ -209,7 +377,9 @@ export function generateFiles(config, batches, now = new Date()) {
       const seenKey = scope + ':' + key;
       if (seen.has(seenKey)) { drop('duplicate'); continue; }
       seen.set(seenKey, true);
-      const title = displayTitle(original, config.officialDomains[publisherKey], topic.label);
+      const title = displayTitle(original, publisherLabel(config.officialDomains, publisherKey), topic.label);
+      const excerpt = excerptFromResult(item);
+      const kind = publisherKind(config.officialDomains, publisherKey);
       const record = {
         topic: job.topic,
         title: title.title,
@@ -218,6 +388,10 @@ export function generateFiles(config, batches, now = new Date()) {
         publishedDate,
         fetchedAt: batch.fetchedAt,
         query: job.query,
+        country: topic.country,
+        ...(topicCountries(topic).length > 1 ? { countries: topicCountries(topic) } : {}),
+        ...(kind === 'ngo' ? { kind: 'ngo' } : {}),
+        ...(excerpt ? { excerpt } : {}),
         ...(title.titleIsDescriptive ? { titleIsDescriptive: true } : {})
       };
       Object.defineProperty(record, '_rank', { configurable: true, value: relevance * 0.4 - rank * 0.45 - (title.titleIsDescriptive ? 2.5 : 0) });
@@ -286,10 +460,31 @@ export async function refresh(config, options = {}) {
   const wait = options.wait || sleep;
   const apiKey = options.apiKey;
   if (!options.replay && !apiKey) throw new Error('EXA_API_KEY is required');
-  const stats = { calls: 0, costDollars: 0, unknownCostCalls: 0 };
+  const limits = options.spendLimits || {
+    dailyLimit: config.search.dailySpendLimit ?? DEFAULT_SPEND_LIMITS.dailyLimit,
+    cumulativeLimit: config.search.cumulativeSpendLimit ?? DEFAULT_SPEND_LIMITS.cumulativeLimit
+  };
+  const ledger = options.spendLedger || { cumulative: 0, days: {} };
+  const estimate = config.search.costEstimatePerCall ?? 0.007;
+  const stats = { calls: 0, costDollars: 0, unknownCostCalls: 0, plannedCalls: jobs.length, stoppedReason: null, inFlight: 0 };
+  const opening = spendSnapshot(ledger, 0, limits, now);
+  stats.dailySpend = opening.daily;
+  stats.cumulativeSpend = opening.cumulative;
+  if (opening.dailyExceeded) stats.stoppedReason = 'daily-spend-limit';
+  else if (opening.cumulativeExceeded) stats.stoppedReason = 'cumulative-spend-limit';
   const batches = new Array(jobs.length);
   let next = 0;
   let fatal = null;
+
+  function reserveCall() {
+    if (stats.stoppedReason) return false;
+    const reserved = stats.costDollars + stats.inFlight * estimate + estimate;
+    const projected = spendSnapshot(ledger, reserved, limits, now);
+    if (projected.dailyExceeded) { stats.stoppedReason = 'daily-spend-limit'; return false; }
+    if (projected.cumulativeExceeded) { stats.stoppedReason = 'cumulative-spend-limit'; return false; }
+    stats.inFlight++;
+    return true;
+  }
 
   async function run(job) {
     if (options.replay) {
@@ -300,7 +495,8 @@ export async function refresh(config, options = {}) {
     }
     for (let attempt = 0; attempt <= config.search.retries; attempt++) {
       if (fatal) throw fatal;
-      if (stats.calls >= config.search.maxCalls) throw new Error('Exa call limit reached');
+      if (!reserveCall()) return null;
+      if (stats.calls >= config.search.maxCalls) { stats.inFlight--; throw new Error('Exa call limit reached'); }
       stats.calls++;
       let response;
       let data;
@@ -326,8 +522,18 @@ export async function refresh(config, options = {}) {
         retryable = true;
       }
       const cost = data?.costDollars?.total;
-      if (typeof cost === 'number' && Number.isFinite(cost)) stats.costDollars += cost;
-      else if (!response || response.ok) stats.unknownCostCalls++;
+      if (typeof cost === 'number' && Number.isFinite(cost)) {
+        stats.costDollars += cost;
+      } else if (!response || response.ok) {
+        stats.unknownCostCalls++;
+        stats.costDollars += estimate;
+      }
+      stats.inFlight = Math.max(0, stats.inFlight - 1);
+      stats.dailySpend = opening.daily + stats.costDollars;
+      stats.cumulativeSpend = opening.cumulative + stats.costDollars;
+      const after = spendSnapshot(ledger, stats.costDollars, limits, now);
+      if (after.dailyExceeded) stats.stoppedReason = 'daily-spend-limit';
+      else if (after.cumulativeExceeded) stats.stoppedReason = 'cumulative-spend-limit';
 
       const fetchedAt = new Date().toISOString();
       if (options.record) await options.record({ kind: job.kind, endpoint: '/search', topic: job.topic, body: job.body,
@@ -344,16 +550,22 @@ export async function refresh(config, options = {}) {
   }
 
   async function worker() {
-    while (!fatal && next < jobs.length) {
+    while (!fatal && !stats.stoppedReason && next < jobs.length) {
       const i = next++;
       try { batches[i] = await run(jobs[i]); }
       catch (e) { fatal ||= e; }
     }
   }
-  const concurrency = Math.max(1, Math.min(8, config.search.concurrency || 4));
-  await Promise.all(Array.from({ length: Math.min(concurrency, jobs.length) }, worker));
+  if (!stats.stoppedReason) {
+    const concurrency = Math.max(1, Math.min(8, config.search.concurrency || 4));
+    await Promise.all(Array.from({ length: Math.min(concurrency, jobs.length) }, worker));
+  }
   if (fatal) { fatal.stats = stats; throw fatal; }
-  return { ...generateFiles(config, batches, now), stats };
+  const completed = batches.filter(Boolean);
+  if (stats.stoppedReason && completed.length < jobs.length) {
+    return { sources: [], notices: [], dropped: [], stats, incomplete: true };
+  }
+  return { ...generateFiles(config, completed, now), stats };
 }
 
 function readExisting(file) {
@@ -363,7 +575,8 @@ function readExisting(file) {
 
 export function fingerprint(records) {
   return JSON.stringify((Array.isArray(records) ? records : []).map(r => [
-    r.topic, r.title, r.url, r.domain, r.publishedDate || '', r.titleIsDescriptive ? 1 : 0
+    r.topic, r.title, r.url, r.domain, r.publishedDate || '', r.titleIsDescriptive ? 1 : 0,
+    r.excerpt || '', r.kind || '', r.country || '', Array.isArray(r.countries) ? r.countries.join(',') : ''
   ]));
 }
 
@@ -431,7 +644,15 @@ export async function main(args = process.argv.slice(2)) {
   const outDir = opts['out-dir'] ? path.resolve(opts['out-dir']) : (servingLift ? path.join(root, 'dist', 'data') : root);
   const jobs = buildJobs(config);
   if (opts['dry-run']) {
-    console.log(JSON.stringify({ topics: config.topics.length, plannedCalls: jobs.length, maxCalls: config.search.maxCalls, configPath, outDir }, null, 2));
+    console.log(JSON.stringify({
+      topics: config.topics.length,
+      plannedCalls: jobs.length,
+      maxCalls: config.search.maxCalls,
+      dailySpendLimit: config.search.dailySpendLimit ?? DEFAULT_SPEND_LIMITS.dailyLimit,
+      cumulativeSpendLimit: config.search.cumulativeSpendLimit ?? DEFAULT_SPEND_LIMITS.cumulativeLimit,
+      configPath,
+      outDir
+    }, null, 2));
     return;
   }
   let replay;
@@ -446,12 +667,34 @@ export async function main(args = process.argv.slice(2)) {
     }
   }
   if (opts.record) fs.mkdirSync(path.dirname(path.resolve(opts.record)), { recursive: true });
-  const result = await refresh(config, {
-    apiKey: process.env.EXA_API_KEY,
-    replay,
-    record: opts.record ? async r => fs.appendFileSync(path.resolve(opts.record), JSON.stringify(r) + '\n') : undefined
-  });
+  const spendPath = path.join(root, 'data', 'exa', 'exa-spend.json');
+  const limits = {
+    dailyLimit: config.search.dailySpendLimit ?? DEFAULT_SPEND_LIMITS.dailyLimit,
+    cumulativeLimit: config.search.cumulativeSpendLimit ?? DEFAULT_SPEND_LIMITS.cumulativeLimit
+  };
+  const ledger = fs.existsSync(spendPath) ? JSON.parse(fs.readFileSync(spendPath, 'utf8')) : { version: 1, cumulative: 0, days: {}, runs: [] };
+  let result;
   try {
+    result = await refresh(config, {
+      apiKey: process.env.EXA_API_KEY,
+      replay,
+      spendLedger: ledger,
+      spendLimits: limits,
+      record: opts.record ? async r => fs.appendFileSync(path.resolve(opts.record), JSON.stringify(r) + '\n') : undefined
+    });
+  } catch (error) {
+    const stats = error.stats || { costDollars: 0, calls: 0, dailySpend: 0, cumulativeSpend: 0 };
+    persistSpend(spendPath, ledger, limits, stats);
+    logSpend(stats, limits, new Date(), stats.stoppedReason);
+    throw error;
+  }
+  persistSpend(spendPath, ledger, limits, result.stats);
+  logSpend(result.stats, limits, new Date(), result.stats.stoppedReason);
+  try {
+    if (result.incomplete) {
+      console.log('Budget limit reached before all searches finished; keeping previous source files.');
+      return;
+    }
     const empty = writeOutputs(outDir, result, config, Boolean(opts['allow-empty']));
     if (empty.length) console.warn('Topics without official results: ' + empty.join(', '));
   } finally {

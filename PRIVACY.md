@@ -168,13 +168,17 @@ codebase.
 ## Official sources and notices
 
 Lift shows links collected from government, embassy and United Nations
-websites. A scheduled GitHub Actions job runs a fixed set of searches with
+websites, and from NGOs labeled NGO, for Myanmar workers in Thailand,
+Malaysia, Singapore, Japan, South Korea, Gulf countries and Myanmar. A
+scheduled GitHub Actions job runs a fixed set of searches with
 Exa and writes the results as static JSON in this repository. Opening Lift,
 choosing a topic, or reading a notice does not send a request to Exa. Lift
 does not send Exa anything a person types.
 
-Those JSON files contain page titles, HTTPS URLs, publisher domains and
-publication dates from the search results. They do not include planner
-answers, community drafts or other on-device information.
+Those JSON files contain page titles, HTTPS URLs, publisher domains,
+destination tags, short excerpts and publication dates from the search
+results. They do not include planner answers, community drafts or other
+on-device information. The spend ledger records only Exa cost totals, not
+anything a person typed.
 
 If the code starts storing more, this file should be updated to match.

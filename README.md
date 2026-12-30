@@ -23,7 +23,7 @@ In this snapshot, health already appears as a community topic (“Health and sup
 - Work and earnings
 - Community questions and sharing
 - Optional on-device spending calculations
-- Official sources and recent official notices from government, embassy and United Nations websites
+- Official sources and recent official notices from government, embassy and United Nations websites, plus NGO pages labeled NGO, covering Myanmar workers in Thailand, Malaysia, Singapore, Japan, South Korea, Gulf countries and Myanmar itself
 
 No account or identity documents are required. Plans and optional spending calculations run on the person’s device.
 
@@ -42,11 +42,13 @@ Public source snapshot prepared 15 October 2026 for independent frontend/UI/UX r
 
 ## How Lift uses Exa
 
-Lift uses [Exa](https://exa.ai) to find pages from government, embassy and United Nations websites for its guides and recent notices. A scheduled job runs a fixed set of searches every six hours and saves the resulting links as static files. Visiting Lift does not send anything to Exa, and Lift does not send Exa anything you enter.
+Lift uses [Exa](https://exa.ai) to find pages from government, embassy and United Nations websites, and from recognised NGOs, for its guides and recent notices. Topics are tagged by destination: Thailand, Malaysia, Singapore, Japan, South Korea, Gulf countries (UAE, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain) and Myanmar. NGO pages are labeled NGO in the list, not as official sources.
 
-These links are collected automatically. Publication dates come from the search results and may be missing or inaccurate. Some linked pages are in Thai or Myanmar. Check the original page for the latest information. Lift does not speak for these publishers and does not replace advice from the responsible office or a qualified adviser.
+A scheduled job runs a fixed set of searches every two hours and saves the resulting links as static files. Visiting Lift does not send anything to Exa, and Lift does not send Exa anything you enter.
 
-The refresh job uses the GitHub Actions secret `EXA_API_KEY`. If that secret is not set, the workflow skips the Exa calls and leaves the committed files unchanged.
+These links are collected automatically. Publication dates come from the search results and may be missing or inaccurate. Some linked pages are in Thai, Myanmar or another language. Check the original page for the latest information. Lift does not speak for these publishers and does not replace advice from the responsible office or a qualified adviser.
+
+The refresh job uses the GitHub Actions secret `EXA_API_KEY`. If that secret is not set, the workflow skips the Exa calls and leaves the committed files unchanged. Spend is recorded in `data/exa/exa-spend.json`. A run stops if Exa `costDollars` would take the UTC day over $18 or the committed total over $2,450, keeps the previous source files, and logs both totals. Searches are ordered so Thailand, then Malaysia, then Myanmar, then Singapore, Japan, Korea and the Gulf, are filled first when the budget binds.
 
 ## Run locally
 
