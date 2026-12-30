@@ -9,7 +9,7 @@ const config={
  search:{numResults:10,maxPerTopic:10,maxNotices:10,concurrency:2,maxCalls:10,retries:1},
  officialDomains:{'mol.go.th':'Thailand Ministry of Labour','ilo.org':'International Labour Organization'},
  domainGroups:{main:['mol.go.th','ilo.org']},
- topics:[{id:'work',label:'Work permits',domainGroup:'main',queries:['work permit Thailand'],match:'work.?permit'}],
+ topics:[{id:'work',label:'Work permits',country:'thailand',domainGroup:'main',queries:['work permit Thailand'],match:'work.?permit'}],
  notices:{days:90,queries:[{topic:'work',query:'Myanmar workers Thailand',domainGroup:'main'}]}
 };
 const response=(results,status=200)=>new Response(JSON.stringify({results,costDollars:{total:0.007}}),{status});
@@ -18,7 +18,7 @@ test('notice topic match drops a health-only result from a school query',async()
  const {refresh}=await import('../scripts/refresh-sources.mjs');
  const education={
   ...config,
-  topics:[{id:'school',label:'School and learning for children',domainGroup:'main',queries:['migrant children school'],match:'educat|school|learn|student'}],
+  topics:[{id:'school',label:'School and learning for children',country:'thailand',domainGroup:'main',queries:['migrant children school'],match:'educat|school|learn|student'}],
   notices:{days:90,queries:[{topic:'school',query:'migrant children education',domainGroup:'main'}]}
  };
  const result=await refresh(education,{now,apiKey:'test-key',wait:async()=>{},fetch:async()=>response([
@@ -53,6 +53,8 @@ test('filters unofficial lookalikes, duplicates, and notice dates',async()=>{
  assert.equal(result.stats.calls,2);
  assert.ok(seen.every(b=>b.includeDomains.includes('mol.go.th')));
  assert.equal(seen.find(b=>b.startPublishedDate).startPublishedDate,'2026-10-01T10:00:00.000Z');
+ assert.ok(seen.every(b=>b.contents&&b.contents.highlights===true&&b.contents.text===true));
+ assert.equal(result.sources[0].country,'thailand');
  assert.equal(officialDomain('https://evilmol.go.th/',config.officialDomains),null);
  assert.equal(officialDomain('https://mol.go.th.evil.example/',config.officialDomains),null);
  assert.equal(officialDomain('https://www.mol.go.th/path',config.officialDomains),'mol.go.th');
@@ -105,7 +107,7 @@ test('90-day reporting notices keep results that name the procedure without a fo
  const {refresh}=await import('../scripts/refresh-sources.mjs');
  const reporting={
   ...config,
-  topics:[{id:'thai-90-day-reporting',label:'90-day reporting',domainGroup:'main',queries:['Thailand 90-day reporting'],match:'90|ninety|tm\\s?\\.?\\s?47|notification of.*(?:residence|address)|รายงานตัว|แจ้งที่พัก'}],
+  topics:[{id:'thai-90-day-reporting',label:'90-day reporting',country:'thailand',domainGroup:'main',queries:['Thailand 90-day reporting'],match:'90|ninety|tm\\s?\\.?\\s?47|notification of.*(?:residence|address)|รายงานตัว|แจ้งที่พัก'}],
   notices:{days:90,queries:[{topic:'thai-90-day-reporting',query:'Thailand immigration changes 90-day reporting foreign residents',domainGroup:'main'}]}
  };
  const result=await refresh(reporting,{now,apiKey:'test-key',wait:async()=>{},fetch:async()=>response([
@@ -124,7 +126,44 @@ test('dry-run plans calls without contacting Exa',async()=>{
   await main(['--dry-run','--config',path.join(__dirname,'../data/exa/topics.json')]);
  }finally{console.log=original;}
  const report=JSON.parse(lines.join('\n'));
- assert.equal(report.topics,31);
- assert.equal(report.plannedCalls,167);
+ assert.ok(report.topics>=70);
+ assert.ok(report.plannedCalls>=180);
  assert.ok(report.plannedCalls<=report.maxCalls);
+ assert.equal(report.maxCalls,214);
+ assert.equal(report.dailySpendLimit,18);
+ assert.equal(report.cumulativeSpendLimit,2450);
+});
+
+test('budget guard stops remaining searches after daily spend exceeds $18',async()=>{
+ const {refresh}=await import('../scripts/refresh-sources.mjs');
+ const tight={...config,search:{...config.search,concurrency:1,maxCalls:10}};
+ const result=await refresh(tight,{
+  now,
+  apiKey:'test-key',
+  wait:async()=>{},
+  spendLedger:{version:1,cumulative:17.5,days:{'2026-12-30':17.5}},
+  spendLimits:{dailyLimit:18,cumulativeLimit:2450},
+  fetch:async()=>new Response(JSON.stringify({
+   results:[{title:'Myanmar workers work permit notice',url:'https://www.mol.go.th/a',publishedDate:'2026-12-20T00:00:00Z',highlights:['work permit announcement'],text:'Work permit guidance for Myanmar workers in Thailand.'}],
+   costDollars:{total:0.6}
+  }),{status:200})
+ });
+ assert.equal(result.stats.stoppedReason,'daily-spend-limit');
+ assert.ok(result.stats.calls<2);
+ assert.equal(result.incomplete,true);
+ assert.equal(result.sources.length,0);
+});
+
+test('NGO publishers are tagged ngo and excerpts come from highlights or text',async()=>{
+ const {refresh}=await import('../scripts/refresh-sources.mjs');
+ const ngo={
+  ...config,
+  officialDomains:{'mol.go.th':'Thailand Ministry of Labour','help.example':{name:'Help Foundation',kind:'ngo'}},
+  domainGroups:{main:['mol.go.th','help.example']}
+ };
+ const result=await refresh(ngo,{now,apiKey:'test-key',wait:async()=>{},fetch:async()=>response([
+  {title:'Myanmar workers work permit help',url:'https://help.example/guide',publishedDate:'2026-11-01T00:00:00Z',highlights:['Work permit steps for Myanmar workers in Thailand'],text:'Longer page text'}
+ ])});
+ assert.equal(result.sources[0].kind,'ngo');
+ assert.match(result.sources[0].excerpt,/Work permit steps/);
 });

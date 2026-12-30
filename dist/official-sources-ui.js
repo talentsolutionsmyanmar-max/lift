@@ -6,14 +6,15 @@ let officialLoadState='loading';
 let officialTopic='';
 let officialGuide='';
 let officialNoticeTopic='';
+let officialDestination='';
 const officialPages=['./data/official-sources.json','./data/notices-baseline.json'];
 
 function officialMountHtml(kind){
  if(officialLoadState==='missing')return LiftOfficialSources.renderUnavailable();
  if(officialLoadState!=='ready')return `<section class="content-card official-sources"><h2>${LiftOfficialSources.escapeText(officialCopy.officialSources)}</h2><p class="dialog-note">${LiftOfficialSources.escapeText(officialCopy.loading)}</p></section>`;
- if(kind==='catalog')return LiftOfficialSources.renderCatalog(officialSourcesData,officialTopic,officialGuide);
- if(kind==='notices')return LiftOfficialSources.renderNotices(officialNoticesData,officialNoticeTopic);
- if(kind==='notices-preview')return LiftOfficialSources.renderNotices(officialNoticesData,officialNoticeTopic);
+ if(kind==='catalog')return LiftOfficialSources.renderCatalog(officialSourcesData,officialTopic,officialGuide,officialDestination);
+ if(kind==='notices')return LiftOfficialSources.renderNotices(officialNoticesData,officialNoticeTopic,undefined,officialDestination);
+ if(kind==='notices-preview')return LiftOfficialSources.renderNotices(officialNoticesData,officialNoticeTopic,undefined,officialDestination);
  if(LiftOfficialSources.guides.some(g=>g.id===kind))return LiftOfficialSources.renderGuide(kind,officialSourcesData);
  if(kind==='community-links'){
   return `<section class="content-card official-sources"><h2>${LiftOfficialSources.escapeText(officialCopy.officialSources)}</h2><div class="companion-secondary"><a href="#official-sources" data-official-guide="healthcare">${LiftOfficialSources.escapeText('Health and support')}</a><a href="#official-sources" data-official-guide="work">${LiftOfficialSources.escapeText('Work and earnings')}</a><a href="#notices">${LiftOfficialSources.escapeText(officialCopy.recentNotices)}</a></div></section>`;
@@ -61,6 +62,20 @@ route=function(){
 };
 
 document.addEventListener('change',event=>{
+ if(event.target.id==='official-destination-filter'){
+  officialDestination=event.target.value;
+  if(officialTopic){
+   const topic=LiftOfficialSources.topics.find(t=>t.id===officialTopic);
+   if(!topic||!LiftOfficialSources.topicMatchesDestination(topic,officialDestination))officialTopic='';
+  }
+  if(officialNoticeTopic){
+   const topic=LiftOfficialSources.topics.find(t=>t.id===officialNoticeTopic);
+   if(!topic||!LiftOfficialSources.topicMatchesDestination(topic,officialDestination))officialNoticeTopic='';
+  }
+  fillOfficialMounts();
+  document.getElementById('official-destination-filter')?.focus();
+  return;
+ }
  if(event.target.id==='official-topic-filter'){
   const value=event.target.value;
   if(value.startsWith('guide:')){officialGuide=value.slice(6);officialTopic='';}
