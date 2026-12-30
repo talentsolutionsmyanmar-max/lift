@@ -35,3 +35,9 @@ test('downloaded app embeds official source and notice JSON',()=>{
  assert.ok(html.includes('window.LIFT_OFFICIAL_NOTICES='));
  assert.ok(html.includes('https://'));
 });
+test('downloaded app embeds the sunrise wordmark without a separate image request',()=>{
+ assert.ok(html.includes('lift-sunrise'));
+ assert.ok(html.includes('data:image/png;base64,'));
+ assert.equal(html.includes('src="./lift-sunrise-lettering.png"'),false);
+ assert.equal(html.includes('src="./lift-sunrise.js"'),false);
+});

@@ -16,3 +16,17 @@ html[lang=my] a.mobile-brand,html[lang=my] a.mobile-brand>span,html[lang=my].lar
 /* Canonical, language-independent SVG wordmark on all app surfaces. */
 a:is(.brand,.mobile-brand,.survey-brand){align-items:center}a:is(.brand,.mobile-brand,.survey-brand) svg.lift-wordmark,header>.brand svg.lift-wordmark{width:130px;height:46px;display:block;flex:none;fill:initial;stroke:none}a.brand svg.lift-wordmark{width:158px;height:56px}svg.lift-wordmark text{font-family:Georgia,serif;font-size:59px;line-height:1}html[lang=my] svg.lift-wordmark text{font-family:Georgia,serif;font-size:59px;line-height:1}
 .community-external{width:100%;padding:12px;border:1px solid #dce2d4;border-radius:14px;background:#fffef9}.community-external summary{min-height:48px;cursor:pointer;display:flex;align-items:center}.community-external button{margin:6px 6px 6px 0}.export-panel{padding:18px;margin-bottom:16px}.export-panel textarea{min-height:180px}.export-channels{font-weight:600;line-height:1.8}.export-panel .actions{display:grid;grid-template-columns:1fr;gap:10px}
+
+/* Preserve the uploaded wordmark pixels; size the image without stretching. */
+.mobile-brand .lift-original-wordmark,.brand .lift-original-wordmark{display:block;height:62px;width:auto;flex:none}
+.brand .lift-original-wordmark{height:76px}
+
+/* Sunrise coordinates are in the same 1080 × 767 frame as the approved wordmark. */
+.lift-sunrise{position:relative;display:block;flex:none}
+.lift-sunrise-window{position:absolute;inset:0 0 auto;height:34.159061%;overflow:hidden;pointer-events:none}
+.lift-sunrise-dot{position:absolute;display:block;left:26.944444%;top:43.320611%;width:12.222222%;aspect-ratio:1;border-radius:50%;background:#d1342d}
+@keyframes lift-sunrise-rise{from{transform:translateY(114.393939%)}to{transform:translateY(0)}}
+@media (prefers-reduced-motion:no-preference){
+  .lift-sunrise-pending .lift-sunrise-dot{visibility:hidden}
+  .lift-sunrise-playing .lift-sunrise-dot{animation:lift-sunrise-rise 500ms cubic-bezier(.21,.55,.29,1) both}
+}

@@ -25,6 +25,7 @@
   <script src="./workflow.js" defer></script>
 <script src="./community-intake-copy.js" defer></script>
   <script src="./app.js" defer></script>
+  <script src="./lift-sunrise.js"></script>
   <script src="./extras.js" defer></script>
   <script src="./dates-ui.js" defer></script>
   <script src="./family-ui.js" defer></script>
@@ -61,7 +62,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <div class="app-shell">
     <aside class="sidebar" aria-label="Main navigation">
-      <a class="brand" href="#home" aria-label="Lift home"><svg class="lift-wordmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 60" aria-hidden="true"><g fill="none" stroke="#355342" stroke-width="2.8" stroke-linecap="round"><path d="M7 48V27a15 15 0 0 1 30 0v21M16 48V28a6 6 0 0 1 12 0v20M3 52h38"/></g><g fill="#263e34" font-family="Georgia,serif" font-size="59" font-weight="700"><text x="49" y="50">l</text><text x="67" y="50">ı</text><text x="84" y="50">ft</text></g><circle cx="75" cy="12" r="5.5" fill="#d6403a"/></svg></a>
+      <a class="brand" href="#home" aria-label="Lift home"><span class="lift-sunrise" aria-hidden="true"><img class="lift-original-wordmark" src="./lift-sunrise-lettering.png" width="1080" height="767" alt=""><span class="lift-sunrise-window"><span class="lift-sunrise-dot"></span></span></span></a>
       <p class="brand-note">Your next step, together.</p>
       <div class="pilot-label"><span></span> Starting in Thailand</div>
       <nav class="nav-list">
@@ -75,7 +76,7 @@
       <div class="sidebar-footer"><a href="https://www.refertrm.com/" target="_blank" rel="noopener noreferrer">With roots in ReferTRM <span aria-hidden="true">↗</span></a><small>Built around people.</small></div>
     </aside>
     <div class="workspace">
-      <header class="topbar"><a class="mobile-brand" href="#home" aria-label="Lift home"><svg class="lift-wordmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 60" aria-hidden="true"><g fill="none" stroke="#355342" stroke-width="2.8" stroke-linecap="round"><path d="M7 48V27a15 15 0 0 1 30 0v21M16 48V28a6 6 0 0 1 12 0v20M3 52h38"/></g><g fill="#263e34" font-family="Georgia,serif" font-size="59" font-weight="700"><text x="49" y="50">l</text><text x="67" y="50">ı</text><text x="84" y="50">ft</text></g><circle cx="75" cy="12" r="5.5" fill="#d6403a"/></svg></a><p class="topbar-context">A place to take your next step</p><div class="topbar-actions"><button type="button" id="text-size-button" class="language-button" aria-label="Larger text" aria-pressed="false"><span aria-hidden="true">A+</span></button><span class="prototype-badge">Early prototype</span><button class="language-button" id="language-button"><span data-icon="globe"></span> <span id="current-language" data-language-name>English</span> <span aria-hidden="true">⌄</span></button></div></header>
+      <header class="topbar"><a class="mobile-brand" href="#home" aria-label="Lift home"><span class="lift-sunrise" aria-hidden="true"><img class="lift-original-wordmark" src="./lift-sunrise-lettering.png" width="1080" height="767" alt=""><span class="lift-sunrise-window"><span class="lift-sunrise-dot"></span></span></span></a><p class="topbar-context">A place to take your next step</p><div class="topbar-actions"><button type="button" id="text-size-button" class="language-button" aria-label="Larger text" aria-pressed="false"><span aria-hidden="true">A+</span></button><span class="prototype-badge">Early prototype</span><button class="language-button" id="language-button"><span data-icon="globe"></span> <span id="current-language" data-language-name>English</span> <span aria-hidden="true">⌄</span></button></div></header>
       <div id="connection-status" class="connection-status" role="status" hidden></div>
       <aside class="survey-invite" style="padding:16px 24px;background:#e9eddc"><a href="https://lift-next-step.vercel.app/survey">Help shape Lift: share your everyday information needs</a><p>The optional research survey sends only the answers you submit to Lift’s private research storage. Your planner remains on your device. Read the survey notice before submitting.</p></aside>
       <main id="main" tabindex="-1"></main>

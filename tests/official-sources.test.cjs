@@ -95,6 +95,17 @@ test('user-facing official copy avoids restricted words',()=>{
  assert.equal(sources.formatPublishedDate('not-a-date'),'Date not listed');
 });
 
+test('live sunrise branding stays in the app shell with official-sources scripts',()=>{
+ const html=fs.readFileSync(path.join(__dirname,'../dist/index.html'),'utf8');
+ assert.match(html,/src="\.\/lift-sunrise\.js"/);
+ assert.match(html,/src="\.\/lift-sunrise-lettering\.png"/);
+ assert.match(html,/class="lift-sunrise"/);
+ assert.match(html,/src="\.\/official-sources\.js"/);
+ assert.match(html,/src="\.\/official-sources-ui\.js"/);
+ assert.ok(fs.existsSync(path.join(__dirname,'../dist/lift-sunrise.js')));
+ assert.ok(fs.existsSync(path.join(__dirname,'../dist/lift-sunrise-lettering.png')));
+});
+
 test('topic labels stay English and the Myanmar-side note is not shown on the full catalogue',()=>{
  const all=sources.renderCatalog([],'','');
  assert.match(all,/data-user-content>Work permits and e-WorkPermit/);
