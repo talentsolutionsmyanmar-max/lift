@@ -1,0 +1,101 @@
+name: Refresh official sources
+
+on:
+  schedule:
+    - cron: '17 1,7,13,19 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: refresh-official-sources
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    if: github.repository == 'talentsolutionsmyanmar-max/lift'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Check Exa API key
+        id: key
+        env:
+          EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
+        run: |
+          if [ -z "${EXA_API_KEY}" ]; then
+            echo "EXA_API_KEY is not set; skipping refresh."
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Refresh official sources
+        if: steps.key.outputs.present == 'true'
+        env:
+          EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
+        run: node scripts/refresh-sources.mjs
+
+      - name: Keep previous data when only fetch timestamps changed
+        if: steps.key.outputs.present == 'true'
+        id: changed
+        run: |
+          node --input-type=module <<'EOF'
+          import { execFileSync } from 'node:child_process';
+          import fs from 'node:fs';
+          import { hasMeaningfulChange } from './scripts/refresh-sources.mjs';
+          function readHead(file) {
+            try { return JSON.parse(execFileSync('git', ['show', `HEAD:${file}`], { encoding: 'utf8' })); }
+            catch { return []; }
+          }
+          const sourceFile = 'dist/data/official-sources.json';
+          const noticeFile = 'dist/data/notices-baseline.json';
+          const changed = hasMeaningfulChange(
+            readHead(sourceFile), JSON.parse(fs.readFileSync(sourceFile, 'utf8')),
+            readHead(noticeFile), JSON.parse(fs.readFileSync(noticeFile, 'utf8'))
+          );
+          if (!changed) {
+            console.log('No meaningful change in official sources or notices.');
+            execFileSync('git', ['checkout', '--', sourceFile, noticeFile]);
+          }
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `changed=${changed ? 'true' : 'false'}\n`);
+          EOF
+
+      - name: Run tests
+        run: npm test
+
+      - name: Open or update data-only pull request
+        if: steps.key.outputs.present == 'true' && steps.changed.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin lift/official-sources-refresh || true
+          git checkout -B lift/official-sources-refresh
+          git add dist/data/official-sources.json dist/data/notices-baseline.json
+          if git diff --cached --quiet; then
+            echo "No files staged after refresh."
+            exit 0
+          fi
+          git commit -m "Refresh official sources and notices"
+          git push -u origin lift/official-sources-refresh --force-with-lease
+          NUMBER=$(gh pr list --base main --head talentsolutionsmyanmar-max:lift/official-sources-refresh --json number --jq '.[0].number')
+          if [ -z "$NUMBER" ]; then
+            gh pr create --base main --head lift/official-sources-refresh \
+              --title "Refresh official sources and notices" \
+              --body "Scheduled Exa refresh of static official source and notice JSON. Tests in this workflow passed. This pull request changes only generated data and may be merged automatically."
+            NUMBER=$(gh pr list --base main --head talentsolutionsmyanmar-max:lift/official-sources-refresh --json number --jq '.[0].number')
+          fi
+          gh pr merge "$NUMBER" --squash

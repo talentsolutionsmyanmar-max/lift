@@ -1,0 +1,89 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const sources=require('../dist/official-sources.js');
+const topics=JSON.parse(fs.readFileSync(path.join(__dirname,'../data/exa/topics.json'),'utf8'));
+const committedSources=JSON.parse(fs.readFileSync(path.join(__dirname,'../dist/data/official-sources.json'),'utf8'));
+const committedNotices=JSON.parse(fs.readFileSync(path.join(__dirname,'../dist/data/notices-baseline.json'),'utf8'));
+const now=new Date('2026-12-30T10:00:00Z');
+
+test('frontend allowlist matches topics.json and rejects lookalikes',()=>{
+ assert.deepEqual(Object.keys(sources.officialDomains).sort(),Object.keys(topics.officialDomains).sort());
+ assert.equal(sources.topics.length,31);
+ assert.equal(sources.officialDomain('https://www.mol.go.th/x',sources.officialDomains),'mol.go.th');
+ assert.equal(sources.officialDomain('https://evilmol.go.th/x',sources.officialDomains),null);
+ assert.equal(sources.officialDomain('https://mol.go.th.evil.example/x',sources.officialDomains),null);
+ assert.equal(sources.allowedHttpsUrl('http://www.mol.go.th/x'),null);
+ assert.equal(sources.allowedHttpsUrl('javascript:alert(1)'),null);
+});
+
+test('renders HTTPS allowlisted sources and notices, never the retrieval date',()=>{
+ const records=[
+  {topic:'thai-healthcare',title:'Hospital guidance',url:'https://www.moph.go.th/a',domain:'www.moph.go.th',publishedDate:'2026-12-01T00:00:00Z',fetchedAt:'2026-12-30T00:00:00Z'},
+  {topic:'thai-healthcare',title:'<script>alert(1)</script>',url:'https://www.moph.go.th/b',publishedDate:null},
+  {topic:'thai-healthcare',title:'Lookalike',url:'https://moph.go.th.evil.example/a',publishedDate:'2026-12-01T00:00:00Z'},
+  {topic:'thai-healthcare',title:'Insecure',url:'http://www.moph.go.th/c',publishedDate:'2026-12-01T00:00:00Z'}
+ ];
+ const html=sources.renderGuide('healthcare',records);
+ assert.match(html,/Hospital guidance/);
+ assert.match(html,/1 December 2026/);
+ assert.doesNotMatch(html,/2026-12-30/);
+ assert.match(html,/Date not listed/);
+ assert.match(html,/rel="noopener noreferrer"/);
+ assert.match(html,/target="_blank"/);
+ assert.match(html,/&lt;script&gt;/);
+ assert.doesNotMatch(html,/moph\.go\.th\.evil/);
+ assert.doesNotMatch(html,/http:\/\/www\.moph/);
+ const notices=sources.renderNotices([
+  {topic:'thai-healthcare',title:'Recent health notice',url:'https://www.moph.go.th/n',publishedDate:'2026-12-20T00:00:00Z'},
+  {topic:'thai-healthcare',title:'Old health notice',url:'https://www.moph.go.th/old',publishedDate:'2026-01-01T00:00:00Z'}
+ ],'',now);
+ assert.match(notices,/Recent health notice/);
+ assert.doesNotMatch(notices,/Old health notice/);
+});
+
+test('notice topic filter and empty states stay local',()=>{
+ const empty=sources.renderNotices([],'',now);
+ assert.match(empty,/No recent official notices in this list/);
+ const filtered=sources.filterNotices([
+  {topic:'thai-healthcare',title:'Health notice',url:'https://www.moph.go.th/n',publishedDate:'2026-12-20T00:00:00Z'},
+  {topic:'thai-work-permit',title:'Work notice',url:'https://www.mol.go.th/n',publishedDate:'2026-12-20T00:00:00Z'}
+ ],'thai-healthcare',now);
+ assert.equal(filtered.length,1);
+ assert.equal(filtered[0].topic,'thai-healthcare');
+ const failed=sources.renderUnavailable();
+ assert.match(failed,/Official sources could not be loaded/);
+ assert.match(failed,/The rest of Lift still works/);
+});
+
+test('committed JSON is HTTPS allowlisted and the browser never calls Exa',()=>{
+ for(const record of [...committedSources,...committedNotices]){
+  assert.ok(sources.allowedHttpsUrl(record.url),record.url);
+ }
+ assert.ok(committedSources.some(s=>s.topic==='thai-healthcare'));
+ assert.ok(committedSources.some(s=>s.topic==='myanmar-overseas-employment'));
+ assert.ok(committedSources.some(s=>s.topic==='thai-housing'));
+ assert.ok(committedNotices.length>=3);
+ const frontend=fs.readFileSync(path.join(__dirname,'../dist/official-sources.js'),'utf8')+fs.readFileSync(path.join(__dirname,'../dist/official-sources-ui.js'),'utf8');
+ assert.equal(frontend.includes('api.exa.ai'),false);
+ assert.equal(frontend.includes('EXA_API_KEY'),false);
+ assert.match(fs.readFileSync(path.join(__dirname,'../dist/official-sources-ui.js'),'utf8'),/\.\/data\/official-sources\.json/);
+});
+
+test('user-facing official copy avoids restricted words',()=>{
+ const banned=/\b(?:safe|legal|verified|scam)\b/i;
+ for(const value of Object.values(sources.copy))assert.doesNotMatch(value,banned);
+ assert.equal(sources.formatPublishedDate(null),'Date not listed');
+ assert.equal(sources.formatPublishedDate('not-a-date'),'Date not listed');
+});
+
+test('topic labels stay English and the Myanmar-side note is not shown on the full catalogue',()=>{
+ const all=sources.renderCatalog([],'','');
+ assert.match(all,/data-user-content>Work permits and e-WorkPermit/);
+ assert.match(all,/id="official-topic-filter" data-user-content/);
+ assert.doesNotMatch(all,/Information for people preparing in Myanmar/);
+ const leaving=sources.renderCatalog([],'','leaving');
+ assert.match(leaving,/Information for people preparing in Myanmar/);
+ assert.match(leaving,/Overseas worker identification cards/);
+});

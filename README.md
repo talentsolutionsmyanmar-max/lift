@@ -23,6 +23,7 @@ In this snapshot, health already appears as a community topic (“Health and sup
 - Work and earnings
 - Community questions and sharing
 - Optional on-device spending calculations
+- Official sources and recent official notices from government, embassy and United Nations websites
 
 No account or identity documents are required. Plans and optional spending calculations run on the person’s device.
 
@@ -38,6 +39,14 @@ This repository is a research and design-review snapshot, not a live public serv
 ## Review status
 
 Public source snapshot prepared 15 October 2026 for independent frontend/UI/UX review. This clean repository excludes private working history, local credentials, participant data, QA screenshots and internal operating notes.
+
+## How Lift uses Exa
+
+Lift uses [Exa](https://exa.ai) to find pages from government, embassy and United Nations websites for its guides and recent notices. A scheduled job runs a fixed set of searches every six hours and saves the resulting links as static files. Visiting Lift does not send anything to Exa, and Lift does not send Exa anything you enter.
+
+These links are collected automatically. Publication dates come from the search results and may be missing or inaccurate. Some linked pages are in Thai or Myanmar. Check the original page for the latest information. Lift does not speak for these publishers and does not replace advice from the responsible office or a qualified adviser.
+
+The refresh job uses the GitHub Actions secret `EXA_API_KEY`. If that secret is not set, the workflow skips the Exa calls and leaves the committed files unchanged.
 
 ## Run locally
 

@@ -1,0 +1,1104 @@
+{
+  "version": 1,
+  "search": {
+    "numResults": 10,
+    "maxPerTopic": 10,
+    "maxNotices": 80,
+    "concurrency": 4,
+    "maxCalls": 260,
+    "retries": 2
+  },
+  "officialDomains": {
+    "mol.go.th": "Thailand Ministry of Labour",
+    "doe.go.th": "Thailand Department of Employment",
+    "labour.go.th": "Thailand Department of Labour Protection and Welfare",
+    "dsd.go.th": "Thailand Department of Skill Development",
+    "immigration.go.th": "Thailand Immigration Bureau",
+    "sso.go.th": "Thailand Social Security Office",
+    "mfa.go.th": "Thailand Ministry of Foreign Affairs",
+    "thaievisa.go.th": "Thailand e-Visa service",
+    "moph.go.th": "Thailand Ministry of Public Health",
+    "nhso.go.th": "Thailand National Health Security Office",
+    "niems.go.th": "Thailand National Institute for Emergency Medicine",
+    "m-society.go.th": "Thailand Ministry of Social Development and Human Security",
+    "moe.go.th": "Thailand Ministry of Education",
+    "dopa.go.th": "Thailand Department of Provincial Administration",
+    "thaigov.go.th": "Royal Thai Government",
+    "prd.go.th": "Thailand Government Public Relations Department",
+    "thailand.go.th": "Thailand Government Portal",
+    "ocpb.go.th": "Thailand Office of the Consumer Protection Board",
+    "nbtc.go.th": "Thailand National Broadcasting and Telecommunications Commission",
+    "mot.go.th": "Thailand Ministry of Transport",
+    "dlt.go.th": "Thailand Department of Land Transport",
+    "otp.go.th": "Thailand Office of Transport and Traffic Policy and Planning",
+    "bangkok.go.th": "Bangkok Metropolitan Administration",
+    "nha.go.th": "Thailand National Housing Authority",
+    "acfs.go.th": "Thailand National Bureau of Agricultural Commodity and Food Standards",
+    "dol.go.th": "Thailand Department of Lands",
+    "bot.or.th": "Bank of Thailand",
+    "mofa.gov.mm": "Myanmar Ministry of Foreign Affairs",
+    "mol.gov.mm": "Myanmar Ministry of Labour",
+    "passport.gov.mm": "Myanmar Passport Issuing Office",
+    "cbm.gov.mm": "Central Bank of Myanmar",
+    "moi.gov.mm": "Myanmar Ministry of Information",
+    "myanmar.gov.mm": "Myanmar Government Portal",
+    "presoffministry.gov.mm": "Myanmar Ministries of the President's Office",
+    "tourism.gov.mm": "Myanmar Ministry of Hotels and Tourism",
+    "ilo.org": "International Labour Organization",
+    "iom.int": "International Organization for Migration",
+    "who.int": "World Health Organization",
+    "unicef.org": "UNICEF",
+    "unesco.org": "UNESCO",
+    "un.org": "United Nations",
+    "unhcr.org": "UN Refugee Agency",
+    "ohchr.org": "UN Human Rights Office",
+    "unodc.org": "UN Office on Drugs and Crime",
+    "wfp.org": "World Food Programme",
+    "fao.org": "Food and Agriculture Organization",
+    "unwomen.org": "UN Women",
+    "eworkpermit.doe.go.th": "Thailand e-WorkPermit service"
+  },
+  "domainGroups": {
+    "work": [
+      "doe.go.th",
+      "mol.go.th",
+      "labour.go.th",
+      "mol.gov.mm",
+      "ilo.org",
+      "iom.int"
+    ],
+    "mou": [
+      "doe.go.th",
+      "mol.go.th",
+      "labour.go.th",
+      "mol.gov.mm",
+      "mofa.gov.mm",
+      "mfa.go.th",
+      "moi.gov.mm",
+      "ilo.org",
+      "iom.int"
+    ],
+    "visa": [
+      "immigration.go.th",
+      "mfa.go.th",
+      "thaievisa.go.th",
+      "doe.go.th",
+      "mol.go.th",
+      "mofa.gov.mm",
+      "iom.int"
+    ],
+    "labour": [
+      "mol.go.th",
+      "labour.go.th",
+      "doe.go.th",
+      "sso.go.th",
+      "ilo.org",
+      "iom.int"
+    ],
+    "social": [
+      "sso.go.th",
+      "mol.go.th",
+      "ilo.org",
+      "iom.int"
+    ],
+    "health": [
+      "moph.go.th",
+      "nhso.go.th",
+      "niems.go.th",
+      "sso.go.th",
+      "who.int",
+      "iom.int",
+      "unicef.org"
+    ],
+    "embassy": [
+      "mofa.gov.mm",
+      "mol.gov.mm",
+      "mfa.go.th",
+      "moi.gov.mm",
+      "myanmar.gov.mm",
+      "tourism.gov.mm"
+    ],
+    "complaints": [
+      "mol.go.th",
+      "labour.go.th",
+      "doe.go.th",
+      "sso.go.th",
+      "m-society.go.th",
+      "mol.gov.mm",
+      "ilo.org",
+      "iom.int",
+      "unodc.org"
+    ],
+    "housing": [
+      "ocpb.go.th",
+      "nha.go.th",
+      "dol.go.th",
+      "bangkok.go.th",
+      "m-society.go.th",
+      "thailand.go.th",
+      "iom.int",
+      "ilo.org"
+    ],
+    "transport": [
+      "mot.go.th",
+      "dlt.go.th",
+      "otp.go.th",
+      "bangkok.go.th",
+      "thailand.go.th",
+      "immigration.go.th"
+    ],
+    "phone": [
+      "nbtc.go.th",
+      "ocpb.go.th",
+      "thailand.go.th",
+      "prd.go.th"
+    ],
+    "food": [
+      "moph.go.th",
+      "ocpb.go.th",
+      "acfs.go.th",
+      "who.int",
+      "fao.org",
+      "wfp.org"
+    ],
+    "education": [
+      "moe.go.th",
+      "unicef.org",
+      "unesco.org",
+      "iom.int",
+      "unhcr.org",
+      "thailand.go.th"
+    ],
+    "skills": [
+      "dsd.go.th",
+      "mol.go.th",
+      "doe.go.th",
+      "mol.gov.mm",
+      "ilo.org",
+      "iom.int",
+      "unesco.org"
+    ],
+    "money": [
+      "bot.or.th",
+      "cbm.gov.mm",
+      "mol.gov.mm",
+      "iom.int",
+      "ilo.org",
+      "mol.go.th"
+    ],
+    "mmWork": [
+      "mol.gov.mm",
+      "moi.gov.mm",
+      "myanmar.gov.mm",
+      "presoffministry.gov.mm",
+      "mofa.gov.mm"
+    ],
+    "mmPass": [
+      "passport.gov.mm",
+      "mol.gov.mm",
+      "mofa.gov.mm",
+      "moi.gov.mm",
+      "myanmar.gov.mm",
+      "presoffministry.gov.mm"
+    ],
+    "predep": [
+      "mol.gov.mm",
+      "mofa.gov.mm",
+      "moi.gov.mm",
+      "myanmar.gov.mm",
+      "mol.go.th",
+      "doe.go.th",
+      "ilo.org",
+      "iom.int"
+    ],
+    "retour": [
+      "mol.gov.mm",
+      "mofa.gov.mm",
+      "immigration.go.th",
+      "doe.go.th",
+      "mol.go.th",
+      "ilo.org",
+      "iom.int",
+      "unhcr.org"
+    ],
+    "family": [
+      "dopa.go.th",
+      "moph.go.th",
+      "unicef.org",
+      "iom.int",
+      "mofa.gov.mm",
+      "m-society.go.th",
+      "unhcr.org"
+    ],
+    "women": [
+      "unwomen.org",
+      "ilo.org",
+      "iom.int",
+      "ohchr.org",
+      "m-society.go.th",
+      "mol.go.th",
+      "labour.go.th",
+      "unicef.org"
+    ],
+    "traffick": [
+      "iom.int",
+      "ilo.org",
+      "unodc.org",
+      "m-society.go.th",
+      "mol.gov.mm",
+      "mofa.gov.mm",
+      "mol.go.th",
+      "ohchr.org"
+    ],
+    "un": [
+      "ilo.org",
+      "iom.int"
+    ],
+    "people": [
+      "who.int",
+      "unicef.org",
+      "iom.int",
+      "wfp.org",
+      "unhcr.org",
+      "ilo.org",
+      "unesco.org"
+    ],
+    "notices": [
+      "mol.go.th",
+      "doe.go.th",
+      "labour.go.th",
+      "sso.go.th",
+      "immigration.go.th",
+      "mfa.go.th",
+      "moph.go.th",
+      "m-society.go.th",
+      "thaigov.go.th",
+      "prd.go.th",
+      "mofa.gov.mm",
+      "mol.gov.mm",
+      "passport.gov.mm",
+      "cbm.gov.mm",
+      "moi.gov.mm",
+      "myanmar.gov.mm",
+      "presoffministry.gov.mm",
+      "ilo.org",
+      "iom.int",
+      "who.int",
+      "unicef.org",
+      "unesco.org",
+      "unhcr.org",
+      "ohchr.org",
+      "un.org"
+    ],
+    "ework": [
+      "eworkpermit.doe.go.th",
+      "doe.go.th"
+    ],
+    "ss": [
+      "sso.go.th"
+    ],
+    "mmLabour": [
+      "mol.gov.mm"
+    ],
+    "mmPassport": [
+      "passport.gov.mm",
+      "mofa.gov.mm"
+    ],
+    "healthCore": [
+      "moph.go.th",
+      "iom.int",
+      "who.int"
+    ],
+    "remitCore": [
+      "cbm.gov.mm",
+      "mol.gov.mm",
+      "bot.or.th"
+    ],
+    "thaiVisa": [
+      "thaievisa.go.th",
+      "mfa.go.th",
+      "immigration.go.th"
+    ],
+    "lang": [
+      "moe.go.th",
+      "unesco.org",
+      "ilo.org",
+      "iom.int",
+      "thailand.go.th"
+    ],
+    "nImmigration": [
+      "immigration.go.th"
+    ],
+    "nThaiLabour": [
+      "mol.go.th",
+      "doe.go.th",
+      "labour.go.th",
+      "sso.go.th"
+    ],
+    "nMM": [
+      "mol.gov.mm",
+      "passport.gov.mm",
+      "mofa.gov.mm",
+      "cbm.gov.mm"
+    ],
+    "nUN": [
+      "ilo.org",
+      "iom.int"
+    ]
+  },
+  "excludedUrls": [
+    "https://webapps.ilo.org/DevelopmentCooperationDashboard/p/project/110430"
+  ],
+  "topics": [
+    {
+      "id": "thai-work-permit",
+      "label": "Work permits and e-WorkPermit",
+      "country": "thailand",
+      "origin": "core",
+      "domainGroup": "work",
+      "queries": [
+        "Thailand e-WorkPermit application migrant workers",
+        "Renew work permit Thailand Myanmar workers documents fees",
+        "Thailand extension work permits foreign workers cabinet resolution",
+        "Change employer Thailand migrant worker work permit"
+      ],
+      "match": "work.?permit|working permit|e.?work.?permit|foreign workers? registration|migrant workers?.*registration|ใบอนุญาตทำงาน|အလုပ်လုပ်ခွင့်",
+      "extraQueries": [
+        {
+          "query": "e-WorkPermit Myanmar foreign worker online registration",
+          "domainGroup": "ework"
+        },
+        {
+          "query": "การต่ออายุใบอนุญาตทำงาน แรงงานเมียนมา",
+          "domainGroup": "ework"
+        }
+      ],
+      "preferred": [
+        {
+          "url": "https://eworkpermit.doe.go.th/",
+          "title": "Thailand e-WorkPermit online service"
+        }
+      ]
+    },
+    {
+      "id": "mou-recruitment",
+      "label": "MOU recruitment",
+      "country": "thailand",
+      "origin": "core",
+      "domainGroup": "mou",
+      "queries": [
+        "MOU process Myanmar workers recruitment to Thailand",
+        "Thailand Myanmar memorandum of understanding workers steps documents",
+        "Post-arrival and Oriental Training Centre migrant workers Thailand",
+        "Myanmar Thailand MOU worker contract renewal"
+      ],
+      "match": "\\bmou\\b|memorandum of understanding|migrant information|recruitment|migrant workers?|foreign workers?|labour migration|labor migration|แรงงานต่างด้าว|นำเข้าแรงงาน"
+    },
+    {
+      "id": "thai-visa-stay",
+      "label": "Visas and extending stay",
+      "country": "thailand",
+      "origin": "core",
+      "domainGroup": "visa",
+      "queries": [
+        "Thailand non-immigrant visa Myanmar workers before entering Thailand",
+        "Thailand extension of stay TM7 migrant workers",
+        "Thailand re-entry permit migrant workers returning from home",
+        "Thailand immigration document notification of residence TM30"
+      ],
+      "match": "visa|extension of stay|extend.*stay|re.?entry|overstay|residence|\\btm\\.?\\s?(?:6|7|8|30|47)\\b|immigra.*(?:service|procedure)|วีซ่า|ต่ออายุการอยู่ในราชอาณาจักร|ဗီဇာ",
+      "extraQueries": [
+        {
+          "query": "Thailand e-Visa application Ministry of Foreign Affairs Yangon non-immigrant B",
+          "domainGroup": "thaiVisa"
+        }
+      ]
+    },
+    {
+      "id": "thai-labour-rights-minimum-wage",
+      "label": "Labour rights and minimum wage",
+      "country": "thailand",
+      "origin": "core",
+      "domainGroup": "labour",
+      "queries": [
+        "Thailand minimum wage migrant workers",
+        "Thailand Labour Protection Act workers rights wages overtime holidays",
+        "Thailand dismissal severance pay workers",
+        "Thailand migrant workers unpaid wages deductions passport retention"
+      ],
+      "match": "wages?|labou?r protection|workers?['’]? rights|rights.*workers?|overtime|severance|working hours|leave|employment contract|minimum wage|ကာကွယ်|ค่าจ้าง|คุ้มครองแรงงาน|deserv.*rights|labou?r rights"
+    },
+    {
+      "id": "thai-social-security",
+      "label": "Social security",
+      "country": "thailand",
+      "origin": "core",
+      "domainGroup": "social",
+      "queries": [
+        "Thailand social security migrant workers registration benefits",
+        "Thailand Social Security Office unemployment maternity sickness benefits foreign workers",
+        "Thailand social security refund or benefits when leaving work",
+        "Thailand voluntary social security section 39 insured persons"
+      ],
+      "match": "social security|social insurance|social protection|insured|unemployment|pension|ประกันสังคม|လူမှုဖူလုံ",
+      "extraQueries": [
+        {
+          "query": "Social Security Office foreign insured workers Myanmar benefits",
+          "domainGroup": "ss"
+        },
+        {
+          "query": "ประกันสังคม แรงงานต่างด้าว สิทธิประโยชน์",
+          "domainGroup": "ss"
+        },
+        {
+          "query": "Social security compensation for unemployment maternity sickness insured person",
+          "domainGroup": "ss"
+        }
+      ]
+    },
+    {
+      "id": "thai-healthcare",
+      "label": "Healthcare",
+      "country": "thailand",
+      "origin": "core",
+      "domainGroup": "health",
+      "queries": [
+        "Thailand migrant workers health insurance Ministry of Public Health",
+        "Myanmar migrants access healthcare hospital Thailand",
+        "Thailand emergency medical services number 1669",
+        "Thailand migrant maternity vaccination children health services"
+      ],
+      "match": "migrant.*health|health.*migrant|foreign.*health|health.*foreign|hospital|health insurance|medical|clinic|vaccin|emergency medical|migrant health|ต่างด้าว|โรงพยาบาล|ကျန်းမာ",
+      "extraQueries": [
+        {
+          "query": "Migrant Health Insurance Scheme foreign workers Thailand 30 baht card registration",
+          "domainGroup": "healthCore"
+        },
+        {
+          "query": "practical guide migrant workers visiting hospital in Thailand",
+          "domainGroup": "healthCore"
+        }
+      ]
+    },
+    {
+      "id": "myanmar-embassy-bangkok",
+      "label": "Myanmar Embassy in Bangkok",
+      "country": "thailand",
+      "origin": "core",
+      "domainGroup": "embassy",
+      "queries": [
+        "Myanmar Embassy Bangkok announcements Myanmar citizens",
+        "Myanmar Embassy Bangkok passport renewal consular services",
+        "Myanmar Embassy Bangkok labour attaché assisting workers",
+        "ข้อมูล สถานเอกอัครราชทูตเมียนมา กรุงเทพฯ"
+      ],
+      "match": "(?:myanmar|burm|ไทย).*(?:embassy|consul|mission)|(?:embassy|consul|mission).*myanmar|myanmar missions|consular services|myanmar embassy|bangkok.*(?:embassy|labour office)|embassy.*bangkok|သံရုံး",
+      "extraQueries": [
+        {
+          "query": "Myanmar Embassy in Bangkok notice to Myanmar citizens passport renewal mobile team",
+          "domainGroup": "mmPassport"
+        },
+        {
+          "query": "မြန်မာ့သံရုံး ဘန်ကောက် နိုင်ငံသားများအတွက် အသိပေးကြေညာချက်",
+          "domainGroup": "mmPassport"
+        },
+        {
+          "query": "Myanmar Embassy Bangkok labour office worker assistance certificates",
+          "domainGroup": "mmLabour"
+        }
+      ]
+    },
+    {
+      "id": "complaint-hotlines",
+      "label": "Complaint hotlines and help",
+      "country": "thailand",
+      "origin": "core",
+      "domainGroup": "complaints",
+      "queries": [
+        "Thailand Ministry of Labour hotline 1506 migrant workers complaints",
+        "Thailand report unpaid wages labour complaint Department of Labour Protection",
+        "Thailand migrant workers complaint channels hotlines interpretation",
+        "Myanmar labour attaché Thailand workers file complaints"
+      ],
+      "match": "hotline|complain|helpline|1506|1286|1322|1191|1234|assistance cent|worker.*support|support.*workers?|migrant resource|justice|labour attach|important phone|emergency|สายด่วน|ร้องเรียน|တိုင်ကြား",
+      "extraQueries": [
+        {
+          "query": "แรงงานต่างด้าว ร้องเรียน สายด่วน 1506",
+          "domainGroup": "complaints"
+        }
+      ]
+    },
+    {
+      "id": "thai-90-day-reporting",
+      "label": "90-day reporting",
+      "country": "thailand",
+      "origin": "lift",
+      "domainGroup": "visa",
+      "queries": [
+        "Thailand 90-day reporting TM47 online Immigration Bureau",
+        "Thailand migrant workers notify address every 90 days",
+        "Thailand immigration 90 day report by mail online deadlines"
+      ],
+      "match": "90|ninety|tm\\s?\\.?\\s?47|notification of.*(?:residence|address)|รายงานตัว|แจ้งที่พัก"
+    },
+    {
+      "id": "thai-housing",
+      "label": "Housing",
+      "country": "thailand",
+      "origin": "lift",
+      "domainGroup": "housing",
+      "queries": [
+        "Thailand rental housing deposit lease consumer protection",
+        "Thailand housing for migrant workers accommodation guidance",
+        "Thailand residential lease rights rent electricity water charges"
+      ],
+      "match": "hous|rent|lease|tenant|accommodat|landlord|เช่า|ที่พัก|ที่อยู่อาศัย"
+    },
+    {
+      "id": "thai-transport",
+      "label": "Transport",
+      "country": "thailand",
+      "origin": "lift",
+      "domainGroup": "transport",
+      "queries": [
+        "Thailand public transport information fares ministry of transport",
+        "Thailand driving licence foreigners Department of Land Transport",
+        "Thailand road safety public bus train passenger guidance"
+      ],
+      "match": "transport|train|bus|railway|driv|licen[cs]e|road|traffic|ขนส่ง|จราจร|ใบขับขี่"
+    },
+    {
+      "id": "thai-phone-internet",
+      "label": "Phone and internet",
+      "country": "thailand",
+      "origin": "lift",
+      "domainGroup": "phone",
+      "queries": [
+        "Thailand NBTC SIM card registration foreigners passport",
+        "Thailand NBTC consumer complaints mobile phone internet services",
+        "Thailand NBTC prevent fraudulent calls SMS consumers"
+      ],
+      "match": "\\bsim\\b|mobile|phone|telecommun|internet|communication|sms|broadband|ซิม|โทรศัพท์|โทรคมนาคม"
+    },
+    {
+      "id": "thai-food-shopping",
+      "label": "Food and shopping",
+      "country": "thailand",
+      "origin": "lift",
+      "domainGroup": "food",
+      "queries": [
+        "Thailand consumer protection complaints buying goods refunds",
+        "Thailand food safety labels food and drug administration",
+        "Thailand nutrition food guidance migrants families"
+      ],
+      "match": "food|consum|nutrition|shop|product safety|อาหาร|ผู้บริโภค|โภชนาการ"
+    },
+    {
+      "id": "thai-child-education",
+      "label": "School and learning for children",
+      "country": "thailand",
+      "origin": "lift",
+      "domainGroup": "education",
+      "queries": [
+        "Thailand education for migrant children enrolment school",
+        "Myanmar migrant children learning centres Thailand UNICEF UNESCO",
+        "Thailand education for all children regardless of nationality documents",
+        "Thailand migrant children education ministry policy"
+      ],
+      "match": "educat|school|learn|student|child.*(?:rights|development)|การศึกษา|นักเรียน|เรียน|ပညာ"
+    },
+    {
+      "id": "thai-language-learning",
+      "label": "Learning Thai",
+      "country": "thailand",
+      "origin": "lift",
+      "domainGroup": "education",
+      "queries": [
+        "Thailand Thai language courses for foreigners ministry of education",
+        "Thai language learning migrant workers Thailand ILO IOM",
+        "Thailand non-formal education learning Thai language adults"
+      ],
+      "match": "thai language|language learning|learn.*thai|language training|language course|learn.*language|teaching thai|literacy|ภาษาไทย|การเรียนภาษา",
+      "extraQueries": [
+        {
+          "query": "learn Thai language beginners lessons ministry",
+          "domainGroup": "lang"
+        }
+      ],
+      "allowExcerptMatch": false
+    },
+    {
+      "id": "skills-training",
+      "label": "Skills and vocational training",
+      "country": "thailand",
+      "origin": "lift",
+      "domainGroup": "skills",
+      "queries": [
+        "Thailand Department of Skill Development vocational training courses",
+        "Myanmar migrant workers skills development training Thailand ILO IOM",
+        "Myanmar vocational training returning workers"
+      ],
+      "match": "skills?|training|vocational|courses?|apprentic|พัฒนาฝีมือ|ฝึกอบรม|အတတ်ပညာ"
+    },
+    {
+      "id": "employment-contracts",
+      "label": "Employment contracts and recruitment fees",
+      "country": "thailand",
+      "origin": "lift",
+      "domainGroup": "mou",
+      "queries": [
+        "Thailand migrant worker employment contract read before signing",
+        "Myanmar overseas employment recruitment service fees agencies limits",
+        "ILO fair recruitment migrant workers Thailand recruitment fees",
+        "Thailand employer retention migrant worker passport documents"
+      ],
+      "match": "contract|recruit|fees?|broker|employment agenc|fair employment|passport retention|workers?['’]? rights|employer obligations|สัญญา|ค่าธรรมเนียม|စာချုပ်"
+    },
+    {
+      "id": "banking-savings",
+      "label": "Banking, pay and savings",
+      "country": "thailand",
+      "origin": "lift",
+      "domainGroup": "money",
+      "queries": [
+        "Thailand opening bank account migrant workers foreigners Bank of Thailand",
+        "Thailand financial consumer complaints debt loans Bank of Thailand",
+        "Myanmar migrants financial inclusion Thailand IOM"
+      ],
+      "match": "bank account|financial inclusion|financial consumer|financial literacy|savings?|loans?|debts?|financial services|banking|payment|money|เงินฝาก|เปิดบัญชี|หนี้"
+    },
+    {
+      "id": "myanmar-overseas-employment",
+      "label": "Myanmar overseas employment and agencies",
+      "country": "myanmar",
+      "origin": "myanmar-side",
+      "domainGroup": "mmWork",
+      "queries": [
+        "Myanmar Ministry of Labour overseas employment agencies list",
+        "Myanmar Law Relating to Overseas Employment workers going abroad",
+        "Myanmar overseas employment agency complaint cancellation licence",
+        "မြန်မာနိုင်ငံ အလုပ်သမားဝန်ကြီးဌာန ပင်လယ်ရပ်ခြား အလုပ်အကိုင်အေဂျင်စီ"
+      ],
+      "match": "overseas|abroad|employment agenc|oversea|migrant|migration|foreign employment|labour.*employment|labou?r & employment|notification 108|ပင်လယ်ရပ်ခြား|နိုင်ငံရပ်ခြား|အေဂျင်စီ|oversea-agency",
+      "extraQueries": [
+        {
+          "query": "Department of Labour overseas employment procedures Myanmar workers abroad",
+          "domainGroup": "mmLabour"
+        }
+      ],
+      "preferred": [
+        {
+          "url": "https://www.mol.gov.mm/wp-content/uploads/2026/11/Migration-23-10-2026.pdf",
+          "title": "List of Overseas Employment Agencies (23 October 2026)"
+        }
+      ]
+    },
+    {
+      "id": "myanmar-owic",
+      "label": "Overseas worker identification cards",
+      "country": "myanmar",
+      "origin": "myanmar-side",
+      "domainGroup": "mmWork",
+      "queries": [
+        "Myanmar overseas worker identification card OWIC application",
+        "Myanmar OWIC renewal fee requirements workers Thailand",
+        "Myanmar OWIC online individual workers",
+        "ပင်လယ်ရပ်ခြား အလုပ်သမား အထောက်အထားကတ် OWIC"
+      ],
+      "match": "owic|overseas worker.*(?:card|identification)|identification card|အလုပ်သမား.*ကတ်|အိုင်ဒီကတ်",
+      "extraQueries": [
+        {
+          "query": "ပင်လယ်ရပ်ခြားအလုပ်သမား အိုင်ဒီကတ် ထုတ်ယူရန် လျှောက်ထားခြင်း",
+          "domainGroup": "mmLabour"
+        }
+      ]
+    },
+    {
+      "id": "myanmar-passports-ci-pj",
+      "label": "Passports, CI and PJ documents",
+      "country": "myanmar",
+      "origin": "myanmar-side",
+      "domainGroup": "mmPass",
+      "queries": [
+        "Myanmar passport application renewal official passport issuing office",
+        "Myanmar PJ passport overseas workers apply renew",
+        "Myanmar certificate of identity CI migrant workers Thailand convert to passport",
+        "Myanmar lost passport replacement travelling abroad"
+      ],
+      "match": "passport|certificate of identity|\\bci\\b|\\bpj\\b|travel document|နိုင်ငံကူးလက်မှတ်",
+      "extraQueries": [
+        {
+          "query": "နိုင်ငံကူးလက်မှတ် သက်တမ်းတိုးရန် လုပ်ထုံးလုပ်နည်း",
+          "domainGroup": "mmPassport"
+        }
+      ],
+      "preferred": [
+        {
+          "url": "https://www.passport.gov.mm/",
+          "title": "Myanmar Passport Issuing Office"
+        },
+        {
+          "url": "https://www.mofa.gov.mm/passport-renewal/",
+          "title": "Myanmar passport renewal information"
+        }
+      ]
+    },
+    {
+      "id": "myanmar-consulates-thailand",
+      "label": "Myanmar consulates in Thailand",
+      "country": "myanmar",
+      "origin": "myanmar-side",
+      "domainGroup": "embassy",
+      "queries": [
+        "Myanmar consulate general Chiang Mai services",
+        "Myanmar consulate Ranong Mae Sot Myanmar workers",
+        "Myanmar missions consulates in Thailand addresses labour offices"
+      ],
+      "match": "(?:consul|embassy|mission).*(?:myanmar|chiang mai|ranong|mae sot)|(?:myanmar|chiang mai|ranong|mae sot).*(?:consul|embassy|mission)|consular services|myanmar missions|ကောင်စစ်",
+      "extraQueries": [
+        {
+          "query": "မြန်မာ ကောင်စစ်ဝန်ချုပ်ရုံး ချင်းမိုင် ရနောင်း မဲဆောက်",
+          "domainGroup": "mmPassport"
+        }
+      ]
+    },
+    {
+      "id": "pre-departure",
+      "label": "Preparing to leave Myanmar",
+      "country": "myanmar",
+      "origin": "myanmar-side",
+      "domainGroup": "predep",
+      "queries": [
+        "Myanmar pre-departure orientation training overseas workers",
+        "Myanmar workers preparing to travel to Thailand documents checklist",
+        "Myanmar medical examination overseas workers before departure",
+        "IOM ILO pre-departure information Myanmar migrant workers Thailand"
+      ],
+      "match": "pre.?departure|before.*(?:travel|leav|depart)|orientation|prepar.*(?:migrat|travel|work)|guide.*migrant|migrant information|migrant.*guide|overseas workers?|overseas job|medical examination|ထွက်ခွာ|သင်တန်း",
+      "extraQueries": [
+        {
+          "query": "Myanmar overseas workers pre-departure orientation course Ministry of Labour",
+          "domainGroup": "mmLabour"
+        },
+        {
+          "query": "guide for Myanmar workers before leaving for Thailand IOM ILO",
+          "domainGroup": "un"
+        }
+      ]
+    },
+    {
+      "id": "official-remittances",
+      "label": "Sending money to Myanmar through banks",
+      "country": "myanmar",
+      "origin": "myanmar-side",
+      "domainGroup": "money",
+      "queries": [
+        "Myanmar overseas workers remit money official banking channels",
+        "Central Bank of Myanmar licensed remittance businesses",
+        "Thailand Myanmar cross-border remittances Bank of Thailand",
+        "Myanmar family remittance requirements PJ passport renewal"
+      ],
+      "match": "remit|remitt|money transfer|transfer.*money|send.*money|foreign workers.*(?:payment|transfer)|ငွေလွှဲ|ငွေပေးပို့",
+      "extraQueries": [
+        {
+          "query": "နိုင်ငံရပ်ခြားရောက် မြန်မာအလုပ်သမားများ ဘဏ်စနစ်မှတစ်ဆင့် ငွေလွှဲခြင်း",
+          "domainGroup": "remitCore"
+        },
+        {
+          "query": "foreign workers Thailand transfer money abroad bank international remittance",
+          "domainGroup": "remitCore"
+        }
+      ],
+      "preferred": [
+        {
+          "url": "https://www.cbm.gov.mm/content/6049",
+          "title": "List of Remittance Business Licensees — Central Bank of Myanmar"
+        }
+      ]
+    },
+    {
+      "id": "ilo-iom-migration-guidance",
+      "label": "ILO and IOM migration guidance",
+      "country": "both",
+      "origin": "myanmar-side",
+      "domainGroup": "un",
+      "queries": [
+        "ILO IOM information for Myanmar migrant workers going to Thailand",
+        "IOM Myanmar information guide migrants rights",
+        "ILO migrant workers resource centre Thailand Myanmar",
+        "IOM Myanmar preventing trafficking and irregular migration"
+      ],
+      "match": "(?:myanmar|thailand|burm).*(?:migrant|migrat|worker|traffick)|(?:migrant|migrat|worker|traffick).*(?:myanmar|thailand|burm)|iom myanmar|myanmar.*ilo"
+    },
+    {
+      "id": "return-to-myanmar",
+      "label": "Returning to Myanmar",
+      "country": "both",
+      "origin": "additional",
+      "domainGroup": "retour",
+      "queries": [
+        "Myanmar migrant workers return home from Thailand procedures",
+        "Thailand migrant worker departure re-entry permit leaving temporarily",
+        "IOM assistance Myanmar returning migrants reintegration"
+      ],
+      "match": "return|reintegrat|repatri|re.?entry|ပြန်"
+    },
+    {
+      "id": "birth-family-documents",
+      "label": "Birth registration and family documents",
+      "country": "both",
+      "origin": "additional",
+      "domainGroup": "family",
+      "queries": [
+        "Thailand birth registration children of migrant parents",
+        "Thailand civil registration foreign residents birth death marriage documents",
+        "Myanmar embassy birth certificate registration children abroad"
+      ],
+      "match": "birth|civil regist|marriage|death regist|family regist|stateless|สูติ|แจ้งเกิด|เกิด"
+    },
+    {
+      "id": "workplace-injury",
+      "label": "Workplace injuries and conditions",
+      "country": "thailand",
+      "origin": "additional",
+      "domainGroup": "labour",
+      "queries": [
+        "Thailand workmen compensation fund workplace injury migrant workers",
+        "Thailand occupational health and safety migrant workers",
+        "ILO migrant workers fishing seafood construction Thailand working conditions"
+      ],
+      "match": "injur|accident|compensation|occupational|workplace|working conditions|working hours|heat stress|fishing|labour protection|labor protection"
+    },
+    {
+      "id": "women-vulnerable-workers",
+      "label": "Support for women and families",
+      "country": "both",
+      "origin": "additional",
+      "domainGroup": "women",
+      "queries": [
+        "Thailand support services women migrant workers violence",
+        "Thailand domestic workers migrant rights protection",
+        "Myanmar women migrant workers maternity rights Thailand"
+      ],
+      "match": "women|woman|gender|domestic work|maternity|violen|pregnan"
+    },
+    {
+      "id": "trafficking-protection",
+      "label": "Recognising exploitation and getting help",
+      "country": "both",
+      "origin": "additional",
+      "domainGroup": "traffick",
+      "queries": [
+        "Myanmar human trafficking hotline assistance overseas employment",
+        "Thailand anti human trafficking migrant workers assistance hotline",
+        "IOM Myanmar online employment fraud victims assistance"
+      ],
+      "match": "traffick|forced labou?r|exploitat|fraud|smuggl|decept|false promise|migrant protection"
+    },
+    {
+      "id": "myanmar-health-and-support",
+      "label": "Health and support in Myanmar",
+      "country": "myanmar",
+      "origin": "myanmar-side",
+      "domainGroup": "people",
+      "queries": [
+        "Myanmar health services disease prevention WHO information for people",
+        "Myanmar children vaccination education UNICEF information",
+        "Myanmar food assistance humanitarian support WFP UNHCR IOM"
+      ],
+      "match": "myanmar|burma"
+    }
+  ],
+  "notices": {
+    "days": 90,
+    "queries": [
+      {
+        "topic": "thai-work-permit",
+        "query": "Thailand announcement e-WorkPermit foreign workers migrant workers",
+        "domainGroup": "notices"
+      },
+      {
+        "topic": "thai-work-permit",
+        "query": "ประกาศกระทรวงแรงงาน ขยายระยะเวลาการอนุญาตทำงานแรงงานต่างด้าว",
+        "domainGroup": "notices"
+      },
+      {
+        "topic": "mou-recruitment",
+        "query": "Thailand Myanmar MOU migrant workers new announcement",
+        "domainGroup": "notices"
+      },
+      {
+        "topic": "mou-recruitment",
+        "query": "Thailand department of employment foreign workers registration extension",
+        "domainGroup": "notices"
+      },
+      {
+        "topic": "thai-visa-stay",
+        "query": "Thailand immigration announcement migrant workers extension of stay",
+        "domainGroup": "notices"
+      },
+      {
+        "topic": "thai-visa-stay",
+        "query": "Thailand cabinet resolution Myanmar migrant workers stay and work",
+        "domainGroup": "notices"
+      },
+      {
+        "topic": "thai-labour-rights-minimum-wage",
+        "query": "Thailand minimum wage announcement labour protection Myanmar workers",
+        "domainGroup": "notices"
+      },
+      {
+        "topic": "thai-social-security",
+        "query": "Thailand social security announcement migrant workers",
+        "domainGroup": "notices"
+      },
+      {
+        "topic": "thai-healthcare",
+        "query": "Thailand health insurance migrant workers announcement Ministry of Public Health",
+        "domainGroup": "notices"
+      },
+      {
+        "topic": "myanmar-embassy-bangkok",
+        "query": "Myanmar Embassy Bangkok announcement citizens Thailand",
+        "domainGroup": "notices"
+      },
+      {
+        "topic": "myanmar-embassy-bangkok",
+        "query": "မြန်မာသံရုံး ဘန်ကောက် သတိပေးကြေညာချက်",
+        "domainGroup": "mmPass"
+      },
+      {
+        "topic": "myanmar-consulates-thailand",
+        "query": "Myanmar consulate Chiang Mai Ranong Mae Sot announcement",
+        "domainGroup": "notices"
+      },
+      {
+        "topic": "complaint-hotlines",
+        "query": "Thailand migrant labour complaints assistance new measures",
+        "domainGroup": "notices"
+      },
+      {
+        "topic": "myanmar-overseas-employment",
+        "query": "Myanmar Ministry of Labour overseas employment announcement Thailand",
+        "domainGroup": "mmWork"
+      },
+      {
+        "topic": "myanmar-owic",
+        "query": "Myanmar OWIC overseas worker identification card new notice",
+        "domainGroup": "mmWork"
+      },
+      {
+        "topic": "myanmar-passports-ci-pj",
+        "query": "Myanmar passport CI PJ workers in Thailand announcement",
+        "domainGroup": "mmPass"
+      },
+      {
+        "topic": "myanmar-passports-ci-pj",
+        "query": "ယာယီနိုင်ငံကူးလက်မှတ် CI PJ ထိုင်းနိုင်ငံ ကြေညာချက်",
+        "domainGroup": "mmPass"
+      },
+      {
+        "topic": "official-remittances",
+        "query": "Myanmar overseas workers remittance Thailand new notice",
+        "domainGroup": "notices"
+      },
+      {
+        "topic": "ilo-iom-migration-guidance",
+        "query": "ILO IOM Myanmar workers Thailand news",
+        "domainGroup": "notices"
+      },
+      {
+        "topic": "thai-child-education",
+        "query": "Thailand Myanmar migrant children education health assistance",
+        "domainGroup": "notices"
+      },
+      {
+        "topic": "return-to-myanmar",
+        "query": "Myanmar migrants return from Thailand repatriation announcement",
+        "domainGroup": "notices"
+      },
+      {
+        "topic": "trafficking-protection",
+        "query": "Myanmar Thailand trafficking migrant workers warning",
+        "domainGroup": "notices"
+      },
+      {
+        "topic": "pre-departure",
+        "query": "Myanmar workers leaving for Thailand border crossing new rules",
+        "domainGroup": "notices"
+      },
+      {
+        "topic": "thai-visa-stay",
+        "query": "Thailand immigration changes 90-day reporting foreign residents",
+        "domainGroup": "notices"
+      },
+      {
+        "topic": "myanmar-health-and-support",
+        "query": "Myanmar health vaccination humanitarian assistance people in Myanmar",
+        "domainGroup": "people"
+      },
+      {
+        "topic": "thai-work-permit",
+        "query": "ประกาศ ต่ออายุใบอนุญาตทำงาน แรงงานต่างด้าว ชาวเมียนมา",
+        "domainGroup": "nThaiLabour"
+      },
+      {
+        "topic": "thai-visa-stay",
+        "query": "สำนักงานตรวจคนเข้าเมือง ประกาศ แรงงานต่างด้าว ต่ออายุการอยู่ในราชอาณาจักร",
+        "domainGroup": "nImmigration"
+      },
+      {
+        "topic": "thai-social-security",
+        "query": "ประกันสังคม แจ้งสิทธิ ผู้ประกันตนต่างด้าว",
+        "domainGroup": "nThaiLabour"
+      },
+      {
+        "topic": "thai-labour-rights-minimum-wage",
+        "query": "ค่าจ้างขั้นต่ำ ประกาศ แรงงานต่างด้าว",
+        "domainGroup": "nThaiLabour"
+      },
+      {
+        "topic": "myanmar-owic",
+        "query": "အလုပ်သမားဝန်ကြီးဌာန ကြေညာချက် ပင်လယ်ရပ်ခြား အလုပ်သမားများ",
+        "domainGroup": "nMM"
+      },
+      {
+        "topic": "myanmar-passports-ci-pj",
+        "query": "နိုင်ငံကူးလက်မှတ် သက်တမ်းတိုးခြင်း အသိပေးချက်",
+        "domainGroup": "nMM"
+      },
+      {
+        "topic": "myanmar-embassy-bangkok",
+        "query": "Myanmar citizens in Thailand embassy passport services notice",
+        "domainGroup": "nMM"
+      },
+      {
+        "topic": "official-remittances",
+        "query": "နိုင်ငံခြားရောက် အလုပ်သမားများ ငွေလွှဲပေးပို့ရန် အသိပေးချက်",
+        "domainGroup": "nMM"
+      },
+      {
+        "topic": "mou-recruitment",
+        "query": "Myanmar workers to Thailand MOU new procedures",
+        "domainGroup": "nUN"
+      },
+      {
+        "topic": "ilo-iom-migration-guidance",
+        "query": "IOM Thailand migrant workers information services",
+        "domainGroup": "nUN"
+      },
+      {
+        "topic": "complaint-hotlines",
+        "query": "แรงงานต่างด้าว รับเรื่องร้องเรียน สวัสดิการแรงงาน",
+        "domainGroup": "nThaiLabour"
+      },
+      {
+        "topic": "return-to-myanmar",
+        "query": "Myanmar workers in Thailand return home re-entry",
+        "domainGroup": "nMM"
+      }
+    ],
+    "excludeTitle": "ceremony|celebrat|commemorat|festival|nansen|award|speaks? with the power|speaking with the power|turning lived experience|gambling|telecom fraud|military servants|foreign ministers|bilateral meeting|receives .*chief|meets .*ambassador|holds talks|riyadh|student .* engineering|seeks usd|อินฟลูเอนเซอร์|စစ်မှုထမ်း|ผลการปฏิบัติงาน|scam-linked|illegal foreign entry|deputy chief|sends a delegation|เกร็ดความรู้|บริการอื่นๆ|ตรวจร้านทำเล็บ|กรมสอบสวน|DSI|จับกุม|จับคุม|ส่งความสุข|sales|ห้ามต่างชาติขายของ|south and south-east asia route report|training on fair recruitment for implementing partners"
+  },
+  "excludeTitle": "courtesy call|religious title|peace ceremony|receives? a delegation|receives? .*minister|delegation led by|paid a call|new year greeting|\\blanna expo\\b|influencer|privacy notice|annual report|quarterly briefing|labou?r market journal|border trade|ကျည်ဆန်|အင်ဖလူ|ambassador.*met with|h\\.e\\. u |birthday|bhumbibol|bhumibol adulya|actuarial|workshop report|final workshop|focus group discussion|dfor migrants|emergency preparedness forum|contact information|^thailand$|mol visits|foreign vehicle|samui hospital|koh samui|seeks usd|celebrat"
+}
