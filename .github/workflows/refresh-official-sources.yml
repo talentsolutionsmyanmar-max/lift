@@ -43,12 +43,14 @@ jobs:
 
       - name: Refresh official sources
         if: steps.key.outputs.present == 'true'
+        id: refresh
+        continue-on-error: true
         env:
           EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
         run: node scripts/refresh-sources.mjs
 
       - name: Keep previous data when only fetch timestamps changed
-        if: steps.key.outputs.present == 'true'
+        if: steps.key.outputs.present == 'true' && steps.refresh.outcome == 'success'
         id: changed
         run: |
           node --input-type=module <<'EOF'
@@ -73,7 +75,7 @@ jobs:
           EOF
 
       - name: Rebuild offline bundle
-        if: steps.key.outputs.present == 'true' && steps.changed.outputs.changed == 'true'
+        if: steps.key.outputs.present == 'true' && steps.refresh.outcome == 'success' && steps.changed.outputs.changed == 'true'
         run: node scripts/build-offline.cjs
 
       - name: Run tests
@@ -112,3 +114,9 @@ jobs:
             exit 1
           fi
           gh pr merge "$NUMBER" --squash
+
+      - name: Fail if refresh failed
+        if: steps.refresh.outcome == 'failure'
+        run: |
+          echo "Official sources refresh failed after recording billed spend, if any."
+          exit 1

@@ -7,6 +7,7 @@
     "concurrency": 4,
     "maxCalls": 214,
     "retries": 2,
+    "costEstimatePerCall": 0.007,
     "dailySpendLimit": 18,
     "cumulativeSpendLimit": 2450
   },
@@ -982,6 +983,7 @@
       "id": "ilo-iom-migration-guidance",
       "label": "ILO and IOM migration guidance",
       "country": "myanmar",
+      "countries": ["myanmar", "thailand"],
       "origin": "myanmar-side",
       "domainGroup": "un",
       "queries": [
@@ -994,6 +996,7 @@
       "id": "return-to-myanmar",
       "label": "Returning to Myanmar",
       "country": "myanmar",
+      "countries": ["myanmar", "thailand"],
       "origin": "additional",
       "domainGroup": "retour",
       "queries": [
@@ -1042,6 +1045,7 @@
       "id": "trafficking-protection",
       "label": "Recognising exploitation and getting help",
       "country": "thailand",
+      "countries": ["thailand", "myanmar"],
       "origin": "additional",
       "domainGroup": "traffick",
       "queries": [
@@ -1054,6 +1058,7 @@
       "id": "myanmar-health-and-support",
       "label": "Health and support in Myanmar",
       "country": "myanmar",
+      "noticeAudience": "general",
       "origin": "myanmar-side",
       "domainGroup": "people",
       "queries": [
@@ -1096,6 +1101,7 @@
       "id": "thai-weather-disaster",
       "label": "Weather and disaster alerts in Thailand",
       "country": "thailand",
+      "noticeAudience": "general",
       "origin": "lift",
       "domainGroup": "disasterTh",
       "guides": [
@@ -1546,6 +1552,7 @@
       "id": "myanmar-disaster-alerts",
       "label": "Disaster and emergency alerts in Myanmar",
       "country": "myanmar",
+      "noticeAudience": "general",
       "origin": "myanmar-side",
       "domainGroup": "mmDisaster",
       "guides": [
@@ -1561,6 +1568,7 @@
       "id": "myanmar-hospitals",
       "label": "Hospitals and clinics in Myanmar",
       "country": "myanmar",
+      "noticeAudience": "general",
       "origin": "myanmar-side",
       "domainGroup": "mmHealth",
       "guides": [

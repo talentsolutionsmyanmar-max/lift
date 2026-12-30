@@ -126,6 +126,17 @@ test('topic labels stay English and the Myanmar-side note is not shown on the fu
  assert.match(malaysia,/Work permits in Malaysia/);
  assert.doesNotMatch(malaysia,/Work permits and e-WorkPermit/);
  assert.match(malaysia,/value="malaysia" selected/);
+ const thailand=sources.renderCatalog([],'','','thailand');
+ assert.match(thailand,/ILO and IOM migration guidance/);
+ const myanmar=sources.renderCatalog([],'','','myanmar');
+ assert.match(myanmar,/ILO and IOM migration guidance/);
+ const ilo=sources.filterSources([{topic:'ilo-iom-migration-guidance',title:'IOM guide for workers',url:'https://www.iom.int/guide',publishedDate:'2026-12-01T00:00:00Z'}],'','thailand');
+ assert.equal(ilo.length,1);
+ const healthJapan=sources.renderCatalog([],'','healthcare','japan');
+ assert.match(healthJapan,/Health and support in Myanmar/);
+ assert.doesNotMatch(healthJapan,/value="japan" selected/);
+ assert.match(healthJapan,/data-official-topic="thai-healthcare"/);
+ assert.doesNotMatch(healthJapan,/data-official-topic="jp-ssw"/);
  const ngo=sources.renderItems([{topic:'ngo-support-thailand',title:'Migrant worker help',url:'https://mapfoundationcm.org/a',domain:'mapfoundationcm.org',publishedDate:'2026-12-01T00:00:00Z',kind:'ngo',excerpt:'Help for Myanmar workers in Thailand.'}],'More');
  assert.match(ngo,/NGO · /);
  assert.match(ngo,/Help for Myanmar workers in Thailand/);

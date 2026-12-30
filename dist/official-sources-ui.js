@@ -91,6 +91,7 @@ document.addEventListener('click',event=>{
  if(!guide)return;
  officialGuide=guide.dataset.officialGuide;
  officialTopic='';
+ if(officialDestination&&!LiftOfficialSources.topicsForGuide(officialGuide).some(t=>LiftOfficialSources.topicMatchesDestination(t,officialDestination)))officialDestination='';
 });
 
 async function loadOfficialData(){

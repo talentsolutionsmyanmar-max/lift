@@ -154,6 +154,84 @@ test('budget guard stops remaining searches after daily spend exceeds $18',async
  assert.equal(result.sources.length,0);
 });
 
+test('budget guard reserves estimated cost before concurrent searches',async()=>{
+ const {refresh}=await import('../scripts/refresh-sources.mjs');
+ let inflight=0;
+ let maxInflight=0;
+ let calls=0;
+ const wide={
+  ...config,
+  search:{...config.search,concurrency:4,maxCalls:10,retries:0,costEstimatePerCall:0.007},
+  topics:[{id:'work',label:'Work permits',country:'thailand',domainGroup:'main',queries:['q1','q2','q3','q4'],match:'work.?permit'}],
+  notices:{days:90,queries:[]}
+ };
+ const result=await refresh(wide,{
+  now,
+  apiKey:'test-key',
+  wait:async()=>{},
+  spendLedger:{version:1,cumulative:17.99,days:{'2026-12-30':17.99}},
+  spendLimits:{dailyLimit:18,cumulativeLimit:2450},
+  fetch:async()=>{
+   calls++;
+   inflight++;
+   maxInflight=Math.max(maxInflight,inflight);
+   await new Promise(resolve=>setTimeout(resolve,30));
+   inflight--;
+   return new Response(JSON.stringify({
+    results:[{title:'Myanmar workers work permit notice',url:'https://www.mol.go.th/a',publishedDate:'2026-12-20T00:00:00Z',highlights:['work permit announcement']}],
+    costDollars:{total:0.007}
+   }),{status:200});
+  }
+ });
+ assert.equal(result.stats.stoppedReason,'daily-spend-limit');
+ assert.equal(calls,1);
+ assert.equal(maxInflight,1);
+ assert.equal(result.incomplete,true);
+});
+
+test('failed refresh still records billed spend on the thrown error',async()=>{
+ const {refresh,persistSpend}=await import('../scripts/refresh-sources.mjs');
+ let n=0;
+ await assert.rejects(async()=>{
+  try{
+   await refresh({...config,search:{...config.search,concurrency:1,retries:0}},{
+    now,apiKey:'test-key',wait:async()=>{},
+    fetch:async()=>{
+     n++;
+     if(n===1)return response([{title:'Myanmar workers work permit notice',url:'https://www.mol.go.th/a',publishedDate:'2026-12-20T00:00:00Z'}]);
+     return new Response('fail',{status:500});
+    }
+   });
+  }catch(error){
+   assert.ok(error.stats.costDollars>0);
+   assert.ok(error.stats.calls>=1);
+   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'lift-spend-'));
+   const spendPath=path.join(dir,'exa-spend.json');
+   persistSpend(spendPath,{version:1,cumulative:0,days:{}},{dailyLimit:18,cumulativeLimit:2450},error.stats,now);
+   const written=JSON.parse(fs.readFileSync(spendPath,'utf8'));
+   assert.ok(written.cumulative>0);
+   assert.equal(written.days['2026-12-30'],written.cumulative);
+   throw error;
+  }
+ });
+});
+
+test('general Myanmar disaster notices do not need migration keywords',async()=>{
+ const {refresh}=await import('../scripts/refresh-sources.mjs');
+ const disaster={
+  ...config,
+  officialDomains:{'moi.gov.mm':'Myanmar Ministry of Information'},
+  domainGroups:{main:['moi.gov.mm']},
+  topics:[{id:'myanmar-disaster-alerts',label:'Disaster alerts',country:'myanmar',noticeAudience:'general',domainGroup:'main',queries:['Myanmar disaster'],match:'disaster|emergency|flood|cyclone'}],
+  notices:{days:90,queries:[{topic:'myanmar-disaster-alerts',query:'Myanmar disaster emergency official announcement',domainGroup:'main'}]}
+ };
+ const result=await refresh(disaster,{now,apiKey:'test-key',wait:async()=>{},fetch:async()=>response([
+  {title:'Cyclone warning for coastal regions of Myanmar',url:'https://www.moi.gov.mm/cyclone',publishedDate:'2026-12-20T00:00:00Z',highlights:['Official emergency warning for coastal townships']}
+ ])});
+ assert.equal(result.notices.length,1);
+ assert.equal(result.notices[0].topic,'myanmar-disaster-alerts');
+});
+
 test('NGO publishers are tagged ngo and excerpts come from highlights or text',async()=>{
  const {refresh}=await import('../scripts/refresh-sources.mjs');
  const ngo={

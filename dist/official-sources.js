@@ -137,12 +137,12 @@
   {id:'myanmar-consulates-thailand',label:"Myanmar consulates in Thailand",country:'thailand',guides:["leaving"]},
   {id:'pre-departure',label:"Preparing to leave Myanmar",country:'myanmar',guides:["leaving"]},
   {id:'official-remittances',label:"Sending money to Myanmar through banks",country:'myanmar',guides:["leaving"]},
-  {id:'ilo-iom-migration-guidance',label:"ILO and IOM migration guidance",country:'myanmar',guides:["leaving"]},
-  {id:'return-to-myanmar',label:"Returning to Myanmar",country:'myanmar',guides:[]},
+  {id:'ilo-iom-migration-guidance',label:"ILO and IOM migration guidance",country:'myanmar',countries:['myanmar','thailand'],guides:["leaving"]},
+  {id:'return-to-myanmar',label:"Returning to Myanmar",country:'myanmar',countries:['myanmar','thailand'],guides:[]},
   {id:'birth-family-documents',label:"Birth registration and family documents",country:'thailand',guides:["documents"]},
   {id:'workplace-injury',label:"Workplace injuries and conditions",country:'thailand',guides:["work"]},
   {id:'women-vulnerable-workers',label:"Support for women and families",country:'thailand',guides:["family"]},
-  {id:'trafficking-protection',label:"Recognising exploitation and getting help",country:'thailand',guides:[]},
+  {id:'trafficking-protection',label:"Recognising exploitation and getting help",country:'thailand',countries:['thailand','myanmar'],guides:[]},
   {id:'myanmar-health-and-support',label:"Health and support in Myanmar",country:'myanmar',guides:["healthcare"]},
   {id:'pink-card-nv',label:"Pink card and NV documents",country:'thailand',guides:["documents"]},
   {id:'thai-overstay',label:"Overstay, fines and leaving",country:'thailand',guides:["documents"]},
@@ -262,13 +262,29 @@
   const dest=destinations.find(d=>d.id===id);
   return dest?dest.countries:[];
  }
+ function topicCountries(topic){
+  if(Array.isArray(topic?.countries)&&topic.countries.length)return topic.countries;
+  return topic?.country?[topic.country]:[];
+ }
  function topicMatchesDestination(topic,destinationId){
   if(!destinationId)return true;
-  return destinationCountries(destinationId).includes(topic.country);
+  const dest=destinationCountries(destinationId);
+  return topicCountries(topic).some(c=>dest.includes(c));
  }
  function recordCountry(item){
   if(item&&item.country)return item.country;
   return (topics.find(t=>t.id===item?.topic)||{}).country||'';
+ }
+ function recordCountries(item){
+  if(Array.isArray(item?.countries)&&item.countries.length)return item.countries;
+  const topic=topics.find(t=>t.id===item?.topic);
+  if(topic)return topicCountries(topic);
+  return item?.country?[item.country]:[];
+ }
+ function recordMatchesDestination(item,destinationId){
+  if(!destinationId)return true;
+  const dest=destinationCountries(destinationId);
+  return recordCountries(item).some(c=>dest.includes(c));
  }
  function usableRecord(record){
   if(!record||typeof record!=='object')return null;
@@ -280,16 +296,17 @@
   const host=new URL(url).hostname.replace(/^www\./,'');
   const domainKey=officialDomain(url);
   const kind=record.kind==='ngo'||publisherKind(domainKey)==='ngo'?'ngo':'official';
-  return {topic:String(record.topic||''),title,url,domain:host,publishedDate:record.publishedDate||null,excerpt,kind,country:String(record.country||recordCountry(record)||'')};
+  const countries=recordCountries(record);
+  return {topic:String(record.topic||''),title,url,domain:host,publishedDate:record.publishedDate||null,excerpt,kind,country:String(record.country||recordCountry(record)||''),countries};
  }
  function filterSources(records,topicId,destinationId){
   const list=Array.isArray(records)?records:[];
-  return list.map(usableRecord).filter(item=>item&&(!topicId||item.topic===topicId)&&(!destinationId||destinationCountries(destinationId).includes(recordCountry(item))));
+  return list.map(usableRecord).filter(item=>item&&(!topicId||item.topic===topicId)&&recordMatchesDestination(item,destinationId));
  }
  function filterNotices(records,topicId,now,destinationId){
   const list=Array.isArray(records)?records:[];
   const current=now||new Date();
-  return list.map(usableRecord).filter(item=>item&&isRecentNotice(item.publishedDate,current)&&(!topicId||item.topic===topicId)&&(!destinationId||destinationCountries(destinationId).includes(recordCountry(item))))
+  return list.map(usableRecord).filter(item=>item&&isRecentNotice(item.publishedDate,current)&&(!topicId||item.topic===topicId)&&recordMatchesDestination(item,destinationId))
    .sort((a,b)=>Date.parse(b.publishedDate)-Date.parse(a.publishedDate));
  }
  function topicLabel(id){return (topics.find(t=>t.id===id)||{}).label||id;}
@@ -322,10 +339,12 @@
   return `<section class="content-card official-sources" data-official-guide="${escapeText(guideId)}"><h2>${escapeText(copy.officialSources)}</h2><p>${escapeText(guide.label)}</p>${blocks}<p class="dialog-note" data-user-content>${escapeText(copy.disclaimer)}</p></section>`;
  }
 function renderCatalog(sources,selectedTopic,selectedGuide,selectedDestination){
-  const destinationId=selectedDestination&&destinations.some(d=>d.id===selectedDestination)?selectedDestination:'';
+  let destinationId=selectedDestination&&destinations.some(d=>d.id===selectedDestination)?selectedDestination:'';
+  const requestedGuide=!selectedTopic&&selectedGuide&&guides.some(g=>g.id===selectedGuide)?selectedGuide:'';
+  if(requestedGuide&&destinationId&&!topicsForGuide(requestedGuide).some(t=>topicMatchesDestination(t,destinationId)))destinationId='';
   const available=topics.filter(t=>topicMatchesDestination(t,destinationId));
   const topicId=selectedTopic&&available.some(t=>t.id===selectedTopic)?selectedTopic:'';
-  const guideId=!topicId&&selectedGuide&&guides.some(g=>g.id===selectedGuide)?selectedGuide:'';
+  const guideId=!topicId&&requestedGuide?requestedGuide:'';
   const guide=guideId?guides.find(g=>g.id===guideId):null;
   const topicChoices=available;
   const options=['<option value="">'+escapeText(copy.allTopics)+'</option>']
