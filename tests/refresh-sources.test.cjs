@@ -248,7 +248,7 @@ test('general notices keep local official alerts without naming the country',asy
   officialDomains:{'tmd.go.th':'Thailand Meteorological Department','moi.gov.mm':'Myanmar Ministry of Information'},
   domainGroups:{main:['tmd.go.th','moi.gov.mm']},
   topics:[
-   {id:'thai-weather-disaster',label:'Weather',country:'thailand',noticeAudience:'general',domainGroup:'main',queries:['Thailand storm'],match:'disaster|flood|storm|earthquake|warning|เตือนภัย|พายุ|น้ำท่วม|อุตุ|ฝนตกหนัก'},
+   {id:'thai-weather-disaster',label:'Weather',country:'thailand',noticeAudience:'general',domainGroup:'main',queries:['Thailand storm'],match:'disaster|flood|storm|earthquake|warning|เตือนภัย|พายุ|น้ำท่วม|ฝนตกหนัก'},
    {id:'myanmar-hospitals',label:'Hospitals',country:'myanmar',noticeAudience:'general',domainGroup:'main',queries:['Myanmar hospital'],match:'hospital|clinic|health|mohs|ဆေး'}
   ],
   notices:{days:90,queries:[
@@ -263,7 +263,8 @@ test('general notices keep local official alerts without naming the country',asy
   ]);
   if(body.query.includes('พายุ')||body.query.includes('storm')||body.query.includes('flood'))return response([
    {title:'Flash flood warning for Songkhla and Nakhon Si Thammarat',url:'https://www.tmd.go.th/flood',publishedDate:'2026-12-20T00:00:00Z',highlights:['Official warning for coastal districts']},
-   {title:'ประกาศกรมอุตุนิยมวิทยา เรื่อง พายุฤดูร้อนบริเวณประเทศไทยตอนบน',url:'https://www.tmd.go.th/storm',publishedDate:'2026-12-21T00:00:00Z',highlights:['ประกาศกรมอุตุนิยมวิทยา พายุฤดูร้อน']}
+   {title:'ประกาศกรมอุตุนิยมวิทยา เรื่อง พายุฤดูร้อนบริเวณประเทศไทยตอนบน',url:'https://www.tmd.go.th/storm',publishedDate:'2026-12-21T00:00:00Z',highlights:['ประกาศกรมอุตุนิยมวิทยา พายุฤดูร้อน']},
+   {title:'ประกาศกรมอุตุนิยมวิทยา เรื่อง การเริ่มต้นฤดูหนาวของประเทศไทย',url:'https://www.tmd.go.th/winter',publishedDate:'2026-12-22T00:00:00Z',highlights:['ประกาศกรมอุตุนิยมวิทยา ฤดูหนาว']}
   ]);
   return response([]);
  }});
@@ -271,6 +272,8 @@ test('general notices keep local official alerts without naming the country',asy
  assert.ok(notices.includes('https://www.tmd.go.th/flood'));
  assert.ok(notices.includes('https://www.tmd.go.th/storm'));
  assert.ok(notices.includes('https://www.moi.gov.mm/hospital'));
+ assert.ok(!notices.includes('https://www.tmd.go.th/winter'));
+ assert.ok(result.dropped.some(d=>d.url==='https://www.tmd.go.th/winter'&&d.reason==='notice-topic-mismatch'));
 });
 
 test('NGO publishers are tagged ngo and excerpts come from highlights or text',async()=>{
