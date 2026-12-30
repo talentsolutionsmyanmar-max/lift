@@ -134,6 +134,15 @@ test('dry-run plans calls without contacting Exa',async()=>{
  assert.equal(report.cumulativeSpendLimit,2450);
 });
 
+test('weather and hospital topics have notice searches within the call cap',async()=>{
+ const {buildJobs}=await import('../scripts/refresh-sources.mjs');
+ const full=JSON.parse(fs.readFileSync(path.join(__dirname,'../data/exa/topics.json'),'utf8'));
+ const jobs=buildJobs(full,now);
+ assert.ok(jobs.some(j=>j.kind==='notice'&&j.topic==='thai-weather-disaster'));
+ assert.ok(jobs.some(j=>j.kind==='notice'&&j.topic==='myanmar-hospitals'));
+ assert.ok(jobs.length<=full.search.maxCalls);
+});
+
 test('budget guard stops remaining searches after daily spend exceeds $18',async()=>{
  const {refresh}=await import('../scripts/refresh-sources.mjs');
  const tight={...config,search:{...config.search,concurrency:1,maxCalls:10}};

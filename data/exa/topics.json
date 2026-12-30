@@ -1912,6 +1912,16 @@
         "domainGroup": "mmDisaster"
       },
       {
+        "topic": "thai-weather-disaster",
+        "query": "Thailand disaster flood storm official warning announcement",
+        "domainGroup": "disasterTh"
+      },
+      {
+        "topic": "myanmar-hospitals",
+        "query": "Myanmar hospital clinic health services official announcement",
+        "domainGroup": "mmHealth"
+      },
+      {
         "topic": "thai-overstay",
         "query": "Thailand immigration overstay migrant workers announcement",
         "domainGroup": "nImmigration"

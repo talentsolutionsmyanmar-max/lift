@@ -338,13 +338,20 @@
   const blocks=topicIds.map(id=>renderTopicBlock(id,sources)).join('');
   return `<section class="content-card official-sources" data-official-guide="${escapeText(guideId)}"><h2>${escapeText(copy.officialSources)}</h2><p>${escapeText(guide.label)}</p>${blocks}<p class="dialog-note" data-user-content>${escapeText(copy.disclaimer)}</p></section>`;
  }
-function renderCatalog(sources,selectedTopic,selectedGuide,selectedDestination){
+function resolveFilters(selectedTopic,selectedGuide,selectedDestination,prefer){
   let destinationId=selectedDestination&&destinations.some(d=>d.id===selectedDestination)?selectedDestination:'';
-  const requestedGuide=!selectedTopic&&selectedGuide&&guides.some(g=>g.id===selectedGuide)?selectedGuide:'';
-  if(requestedGuide&&destinationId&&!topicsForGuide(requestedGuide).some(t=>topicMatchesDestination(t,destinationId)))destinationId='';
+  let guideId=!selectedTopic&&selectedGuide&&guides.some(g=>g.id===selectedGuide)?selectedGuide:'';
+  if(guideId&&destinationId&&!topicsForGuide(guideId).some(t=>topicMatchesDestination(t,destinationId))){
+   if(prefer==='destination')guideId='';
+   else destinationId='';
+  }
   const available=topics.filter(t=>topicMatchesDestination(t,destinationId));
   const topicId=selectedTopic&&available.some(t=>t.id===selectedTopic)?selectedTopic:'';
-  const guideId=!topicId&&requestedGuide?requestedGuide:'';
+  if(topicId)guideId='';
+  return {destinationId,guideId,topicId,available};
+ }
+function renderCatalog(sources,selectedTopic,selectedGuide,selectedDestination,prefer){
+  const {destinationId,guideId,topicId,available}=resolveFilters(selectedTopic,selectedGuide,selectedDestination,prefer);
   const guide=guideId?guides.find(g=>g.id===guideId):null;
   const topicChoices=available;
   const options=['<option value="">'+escapeText(copy.allTopics)+'</option>']
@@ -365,6 +372,6 @@ function renderCatalog(sources,selectedTopic,selectedGuide,selectedDestination){
  }
  function renderUnavailable(){return `<section class="content-card official-sources" data-official-fallback><h2>${escapeText(copy.officialSources)}</h2><p>${escapeText(copy.unavailable)}</p></section>`;}
  function renderMountPlaceholder(kind){return `<div class="official-mount" data-official-mount="${escapeText(kind)}"><p class="dialog-note">${escapeText(copy.officialSources)}</p></div>`;}
- const api={officialDomains,topics,guides,destinations,copy,NOTICE_DAYS,PREVIEW_COUNT,escapeText,officialDomain,allowedHttpsUrl,formatPublishedDate,isRecentNotice,usableRecord,filterSources,filterNotices,topicLabel,topicsForGuide,topicMatchesDestination,destinationCountries,renderItems,renderTopicBlock,renderGuide,renderCatalog,renderNotices,renderUnavailable,renderMountPlaceholder};
+ const api={officialDomains,topics,guides,destinations,copy,NOTICE_DAYS,PREVIEW_COUNT,escapeText,officialDomain,allowedHttpsUrl,formatPublishedDate,isRecentNotice,usableRecord,filterSources,filterNotices,topicLabel,topicsForGuide,topicMatchesDestination,destinationCountries,resolveFilters,renderItems,renderTopicBlock,renderGuide,renderCatalog,renderNotices,renderUnavailable,renderMountPlaceholder};
  if(typeof module==='object'&&module.exports)module.exports=api;else root.LiftOfficialSources=api;
 })(typeof window==='undefined'?globalThis:window);

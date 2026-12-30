@@ -2366,13 +2366,20 @@ reserveWorkflowNavigation();
   const blocks=topicIds.map(id=>renderTopicBlock(id,sources)).join('');
   return `<section class="content-card official-sources" data-official-guide="${escapeText(guideId)}"><h2>${escapeText(copy.officialSources)}</h2><p>${escapeText(guide.label)}</p>${blocks}<p class="dialog-note" data-user-content>${escapeText(copy.disclaimer)}</p></section>`;
  }
-function renderCatalog(sources,selectedTopic,selectedGuide,selectedDestination){
+function resolveFilters(selectedTopic,selectedGuide,selectedDestination,prefer){
   let destinationId=selectedDestination&&destinations.some(d=>d.id===selectedDestination)?selectedDestination:'';
-  const requestedGuide=!selectedTopic&&selectedGuide&&guides.some(g=>g.id===selectedGuide)?selectedGuide:'';
-  if(requestedGuide&&destinationId&&!topicsForGuide(requestedGuide).some(t=>topicMatchesDestination(t,destinationId)))destinationId='';
+  let guideId=!selectedTopic&&selectedGuide&&guides.some(g=>g.id===selectedGuide)?selectedGuide:'';
+  if(guideId&&destinationId&&!topicsForGuide(guideId).some(t=>topicMatchesDestination(t,destinationId))){
+   if(prefer==='destination')guideId='';
+   else destinationId='';
+  }
   const available=topics.filter(t=>topicMatchesDestination(t,destinationId));
   const topicId=selectedTopic&&available.some(t=>t.id===selectedTopic)?selectedTopic:'';
-  const guideId=!topicId&&requestedGuide?requestedGuide:'';
+  if(topicId)guideId='';
+  return {destinationId,guideId,topicId,available};
+ }
+function renderCatalog(sources,selectedTopic,selectedGuide,selectedDestination,prefer){
+  const {destinationId,guideId,topicId,available}=resolveFilters(selectedTopic,selectedGuide,selectedDestination,prefer);
   const guide=guideId?guides.find(g=>g.id===guideId):null;
   const topicChoices=available;
   const options=['<option value="">'+escapeText(copy.allTopics)+'</option>']
@@ -2393,7 +2400,7 @@ function renderCatalog(sources,selectedTopic,selectedGuide,selectedDestination){
  }
  function renderUnavailable(){return `<section class="content-card official-sources" data-official-fallback><h2>${escapeText(copy.officialSources)}</h2><p>${escapeText(copy.unavailable)}</p></section>`;}
  function renderMountPlaceholder(kind){return `<div class="official-mount" data-official-mount="${escapeText(kind)}"><p class="dialog-note">${escapeText(copy.officialSources)}</p></div>`;}
- const api={officialDomains,topics,guides,destinations,copy,NOTICE_DAYS,PREVIEW_COUNT,escapeText,officialDomain,allowedHttpsUrl,formatPublishedDate,isRecentNotice,usableRecord,filterSources,filterNotices,topicLabel,topicsForGuide,topicMatchesDestination,destinationCountries,renderItems,renderTopicBlock,renderGuide,renderCatalog,renderNotices,renderUnavailable,renderMountPlaceholder};
+ const api={officialDomains,topics,guides,destinations,copy,NOTICE_DAYS,PREVIEW_COUNT,escapeText,officialDomain,allowedHttpsUrl,formatPublishedDate,isRecentNotice,usableRecord,filterSources,filterNotices,topicLabel,topicsForGuide,topicMatchesDestination,destinationCountries,resolveFilters,renderItems,renderTopicBlock,renderGuide,renderCatalog,renderNotices,renderUnavailable,renderMountPlaceholder};
  if(typeof module==='object'&&module.exports)module.exports=api;else root.LiftOfficialSources=api;
 })(typeof window==='undefined'?globalThis:window);
 </script>
@@ -5113,12 +5120,13 @@ let officialTopic='';
 let officialGuide='';
 let officialNoticeTopic='';
 let officialDestination='';
+let officialPrefer='guide';
 const officialPages=['./data/official-sources.json','./data/notices-baseline.json'];
 
 function officialMountHtml(kind){
  if(officialLoadState==='missing')return LiftOfficialSources.renderUnavailable();
  if(officialLoadState!=='ready')return `<section class="content-card official-sources"><h2>${LiftOfficialSources.escapeText(officialCopy.officialSources)}</h2><p class="dialog-note">${LiftOfficialSources.escapeText(officialCopy.loading)}</p></section>`;
- if(kind==='catalog')return LiftOfficialSources.renderCatalog(officialSourcesData,officialTopic,officialGuide,officialDestination);
+ if(kind==='catalog')return LiftOfficialSources.renderCatalog(officialSourcesData,officialTopic,officialGuide,officialDestination,officialPrefer);
  if(kind==='notices')return LiftOfficialSources.renderNotices(officialNoticesData,officialNoticeTopic,undefined,officialDestination);
  if(kind==='notices-preview')return LiftOfficialSources.renderNotices(officialNoticesData,officialNoticeTopic,undefined,officialDestination);
  if(LiftOfficialSources.guides.some(g=>g.id===kind))return LiftOfficialSources.renderGuide(kind,officialSourcesData);
@@ -5169,7 +5177,9 @@ route=function(){
 
 document.addEventListener('change',event=>{
  if(event.target.id==='official-destination-filter'){
+  officialPrefer='destination';
   officialDestination=event.target.value;
+  if(officialGuide&&!LiftOfficialSources.topicsForGuide(officialGuide).some(t=>LiftOfficialSources.topicMatchesDestination(t,officialDestination)))officialGuide='';
   if(officialTopic){
    const topic=LiftOfficialSources.topics.find(t=>t.id===officialTopic);
    if(!topic||!LiftOfficialSources.topicMatchesDestination(topic,officialDestination))officialTopic='';
@@ -5184,7 +5194,7 @@ document.addEventListener('change',event=>{
  }
  if(event.target.id==='official-topic-filter'){
   const value=event.target.value;
-  if(value.startsWith('guide:')){officialGuide=value.slice(6);officialTopic='';}
+  if(value.startsWith('guide:')){officialPrefer='guide';officialGuide=value.slice(6);officialTopic='';}
   else{officialTopic=value;officialGuide='';}
   fillOfficialMounts();
   document.getElementById('official-topic-filter')?.focus();
@@ -5193,8 +5203,9 @@ document.addEventListener('change',event=>{
  if(event.target.id==='official-notice-filter'){officialNoticeTopic=event.target.value;fillOfficialMounts();document.getElementById('official-notice-filter')?.focus();}
 });
 document.addEventListener('click',event=>{
- const guide=event.target.closest('[data-official-guide]');
+ const guide=event.target.closest('a[data-official-guide]');
  if(!guide)return;
+ officialPrefer='guide';
  officialGuide=guide.dataset.officialGuide;
  officialTopic='';
  if(officialDestination&&!LiftOfficialSources.topicsForGuide(officialGuide).some(t=>LiftOfficialSources.topicMatchesDestination(t,officialDestination)))officialDestination='';
