@@ -91,11 +91,16 @@ jobs:
           fi
           git commit -m "Refresh official sources and notices"
           git push -u origin lift/official-sources-refresh --force-with-lease
-          NUMBER=$(gh pr list --base main --head talentsolutionsmyanmar-max:lift/official-sources-refresh --json number --jq '.[0].number')
+          # gh pr list --head takes a branch name only; owner:branch is not supported.
+          NUMBER=$(gh pr list --base main --head lift/official-sources-refresh --json number --jq '.[0].number')
           if [ -z "$NUMBER" ]; then
             gh pr create --base main --head lift/official-sources-refresh \
               --title "Refresh official sources and notices" \
               --body "Scheduled Exa refresh of static official source and notice JSON. Tests in this workflow passed. This pull request changes only generated data and may be merged automatically."
-            NUMBER=$(gh pr list --base main --head talentsolutionsmyanmar-max:lift/official-sources-refresh --json number --jq '.[0].number')
+            NUMBER=$(gh pr list --base main --head lift/official-sources-refresh --json number --jq '.[0].number')
+          fi
+          if [ -z "$NUMBER" ]; then
+            echo "Could not resolve the official-sources refresh pull request."
+            exit 1
           fi
           gh pr merge "$NUMBER" --squash
